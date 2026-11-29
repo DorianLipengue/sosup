@@ -1,0 +1,8 @@
+CODES DE PREMIÈRE CONNEXION SOSUP (à noter puis à changer dans Configuration > Codes d'accès)
+
+Technicien : T-VCAQRQPN
+Directeur   : D-FT6E48YJ
+Agent démo  : A-Q87HSR
+Élève démo  : E-YWS8E4
+
+Supprimez l'agent et l'élève de démonstration avant la mise en service réelle.

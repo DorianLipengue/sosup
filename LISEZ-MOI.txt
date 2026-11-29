@@ -1,0 +1,171 @@
+SOSUP – MISE EN LIGNE AVEC DONNÉES PARTAGÉES
+==============================================
+
+COMMENT ÇA MARCHE
+-----------------
+  Téléphone / PC  --->  Apache2 (pages + HTTPS)  --->  server.py (127.0.0.1:3000)  --->  /opt/sosup/data/
+                        sert index.html               vérifie les codes              db.json + blobs/ + backups/
+                        relaie /api/...               applique les droits par rôle
+
+  * index.html NE CHANGE PAS : il contient déjà tout ce qu'il faut pour parler au serveur.
+  * Les codes sont vérifiés uniquement côté serveur. Chaque rôle ne reçoit que ses données
+    (un élève ne voit que son dossier ; un agent ne voit jamais les codes technicien/directeur).
+  * Le serveur Python n'écoute qu'en interne (127.0.0.1) : il n'est pas joignable depuis Internet.
+    Seul Apache est exposé.
+
+
+ÉTAPE 1 – ENVOYER LES FICHIERS AVEC MOBAXTERM
+---------------------------------------------
+ 1. Ouvrir la session SSH de votre serveur dans MobaXterm.
+ 2. Dans le terminal, créer un dossier de travail :
+
+        mkdir -p ~/sosup-install
+
+ 3. Dans le panneau de gauche (onglet SFTP), aller dans  ~/sosup-install  puis glisser-déposer
+    ces 4 fichiers :  server.py  install.sh  sosup.service  apache-sosup.conf
+    (déposez aussi votre index.html si vous voulez pouvoir tester sans Apache, facultatif).
+ 4. Sécurité Windows : corriger d'éventuelles fins de ligne Windows, puis installer :
+
+        cd ~/sosup-install
+        sed -i 's/\r$//' install.sh server.py sosup.service apache-sosup.conf
+        sudo bash install.sh
+
+    Le script installe tout, démarre le service, et AFFICHE LES CODES de première connexion.
+    Notez-les (ils sont aussi dans  /opt/sosup/data/codes-initiaux.txt).
+
+
+ÉTAPE 2 – BRANCHER APACHE SUR L'API
+-----------------------------------
+ 1. Repérer le fichier de votre site :
+
+        ls /etc/apache2/sites-enabled/
+
+ 2. L'ouvrir (remplacez NOM.conf) :
+
+        sudo nano /etc/apache2/sites-enabled/NOM.conf
+
+ 3. À l'intérieur du bloc  <VirtualHost ...> ... </VirtualHost>,  coller les lignes du fichier
+    apache-sosup.conf  (ProxyPreserveHost, ProxyTimeout, ProxyPass, ProxyPassReverse).
+    Dans nano : Ctrl+O puis Entrée pour enregistrer, Ctrl+X pour quitter.
+    Si vous avez un bloc HTTP (:80) ET un bloc HTTPS (:443), collez dans les deux.
+
+ 4. Vérifier puis recharger Apache :
+
+        sudo apache2ctl configtest
+        sudo systemctl reload apache2
+
+    "Syntax OK" doit s'afficher. Si une erreur parle de "ProxyPass", faites :
+        sudo a2enmod proxy proxy_http headers && sudo systemctl restart apache2
+
+
+ÉTAPE 3 – TESTER
+----------------
+ Sur le serveur :
+
+        curl -s http://127.0.0.1:3000/api/health          # direct   -> {"ok": true}
+        curl -s http://127.0.0.1/api/health               # via Apache -> {"ok": true}
+
+ Sur un téléphone (même Wi-Fi) : ouvrir  http://ADRESSE-DU-SERVEUR/  puis se connecter avec
+ le code technicien. Créez un élève / un agent, ouvrez le site sur un 2e téléphone avec le code de cet
+ élève : les deux appareils voient les mêmes données (mise à jour automatique toutes les 8 secondes).
+
+ Trouver l'adresse IP du serveur :   hostname -I
+
+
+ÉTAPE 4 – PREMIÈRE MISE EN SERVICE
+----------------------------------
+ 1. Connexion avec le code TECHNICIEN  ->  menu Configuration  ->  "Codes d'accès" :
+    remplacez les codes technicien et directeur par les vôtres, puis Enregistrer.
+ 2. Supprimez l'agent et l'élève "DEMO" (menus Agents / Élèves).
+ 3. Supprimez le fichier des codes de départ :   sudo rm /opt/sosup/data/codes-initiaux.txt
+ 4. Créez vos agents et vos élèves.
+
+
+HTTPS (FORTEMENT RECOMMANDÉ DÈS QUE LE SITE EST SUR INTERNET)
+-------------------------------------------------------------
+ Sans HTTPS, les codes de connexion circulent en clair sur le réseau. Il faut un nom de domaine
+ qui pointe vers votre serveur, puis :
+
+        sudo apt install -y certbot python3-certbot-apache
+        sudo certbot --apache -d votre-domaine.exemple
+
+ Ensuite, dans le bloc <VirtualHost *:443> créé par certbot, ajoutez la ligne :
+
+        RequestHeader set X-Forwarded-Proto "https"
+
+ (elle permet au serveur de marquer le cookie de session "Secure"). Puis :
+        sudo apache2ctl configtest && sudo systemctl reload apache2
+
+ Pare-feu (si ufw est actif) :   sudo ufw allow 'Apache Full'
+ Ne JAMAIS ouvrir le port 3000 : il doit rester interne.
+
+
+COMMANDES DU QUOTIDIEN
+----------------------
+        sudo systemctl status sosup            # le serveur tourne-t-il ?
+        sudo systemctl restart sosup           # le redémarrer
+        sudo journalctl -u sosup -f            # suivre les journaux en direct (Ctrl+C pour sortir)
+        sudo journalctl -u sosup --since today | grep "Code incorrect"    # tentatives ratées
+
+ Code technicien oublié :
+        sudo -u sosup python3 /opt/sosup/server.py --codes
+
+ Modifier index.html : remplacez simplement le fichier dans le dossier de votre site Apache.
+ Il n'y a rien à redémarrer, et les données ne sont pas touchées.
+
+ Mettre à jour server.py : redéposer le nouveau fichier dans ~/sosup-install puis  sudo bash install.sh
+ (les données sont conservées).
+
+
+SAUVEGARDES
+-----------
+ * Automatiques : 1 archive par jour dans  /opt/sosup/data/backups/  (les 30 dernières sont gardées).
+   Une archive est aussi créée avant chaque Import et chaque Réinitialisation.
+ * Immédiate :   sudo -u sosup python3 /opt/sosup/server.py --backup
+ * Depuis l'application : Configuration > Maintenance > Exporter (JSON) (fichier complet, avec les pièces jointes).
+   Téléchargez-en une régulièrement et conservez-la HORS du serveur (clé USB, autre ordinateur).
+ * Copier les sauvegardes sur votre PC : MobaXterm, panneau SFTP, dossier /opt/sosup/data/backups
+   (si l'accès est refusé :  sudo cp -r /opt/sosup/data/backups ~/ && sudo chown -R $USER ~/backups ).
+
+ Restaurer une archive du dossier backups/ :
+
+        sudo systemctl stop sosup
+        sudo -u sosup bash -c 'cd /opt/sosup/data && rm -rf blobs && tar xzf backups/NOM-DE-L-ARCHIVE.tar.gz'
+        sudo systemctl start sosup
+
+
+DÉPANNAGE
+---------
+ "Serveur injoignable" à la connexion
+     -> Apache ne relaie pas /api : refaire l'ÉTAPE 2 (le bloc doit être dans le bon VirtualHost).
+ Erreur 502 / 503 sur /api/...
+     -> le service est arrêté :  sudo systemctl restart sosup   puis   sudo journalctl -u sosup -n 50
+ "Trop de tentatives" alors que le code est bon
+     -> 3 codes faux de la même adresse IP bloquent cette IP 15 minutes. Redémarrer lève le blocage :
+        sudo systemctl restart sosup
+ Page blanche / ancienne version
+     -> vider le cache du navigateur (Ctrl+F5).
+ Toutes les personnes sont déconnectées d'un coup
+     -> normal après un redémarrage du serveur (les sessions sont en mémoire) : se reconnecter.
+
+
+RÉGLAGES (facultatif) – variables dans /etc/systemd/system/sosup.service, section [Service]
+-----------------------------------------------------------------------------------------
+        Environment=SOSUP_MAX_TRIES=3         essais de code ratés avant blocage (par adresse IP)
+        Environment=SOSUP_LOCK_MIN=15         durée du blocage en minutes
+        Environment=SOSUP_SESSION_MIN=30      inactivité avant fermeture de session
+        Environment=SOSUP_BACKUP_KEEP=30      nombre de sauvegardes quotidiennes conservées
+        Environment=SOSUP_DEMO=0              ne pas créer d'agent/élève de démonstration (1re installation)
+ Puis :   sudo systemctl daemon-reload && sudo systemctl restart sosup
+ (Réseau mobile : plusieurs téléphones peuvent partager la même adresse IP publique. Si des élèves
+  se bloquent mutuellement, augmentez SOSUP_MAX_TRIES, par exemple à 6.)
+
+
+POINTS DE SÉCURITÉ À CONNAÎTRE
+------------------------------
+ * Un numéro de Bac est un secret faible (suite de chiffres devinable). Le blocage par IP limite les
+   essais, mais pour un usage à grande échelle, prévoir un 2e élément (ex. date de naissance).
+ * Un agent voit les dossiers de tous les élèves, donc leurs numéros de Bac : ne confiez un compte
+   agent qu'à des personnes de confiance, et bloquez-le dès qu'il n'est plus utile.
+ * Les codes sont stockés en clair dans data/db.json (l'interface technicien doit pouvoir les afficher).
+   Le dossier data/ n'est lisible que par le compte "sosup" ; ne le placez jamais dans le dossier web d'Apache.

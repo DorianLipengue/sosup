@@ -1,0 +1,26 @@
+[Unit]
+Description=SOSUP - serveur de donnees partagees
+After=network.target
+
+[Service]
+Type=simple
+User=sosup
+Group=sosup
+WorkingDirectory=/opt/sosup
+Environment=SOSUP_HOST=127.0.0.1
+Environment=SOSUP_PORT=3000
+Environment=SOSUP_DATA=/opt/sosup/data
+Environment=SOSUP_STATIC=/opt/sosup/public
+ExecStart=/usr/bin/python3 /opt/sosup/server.py
+Restart=always
+RestartSec=3
+
+# Durcissement : le serveur ne peut écrire que dans son dossier data/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/sosup/data
+
+[Install]
+WantedBy=multi-user.target

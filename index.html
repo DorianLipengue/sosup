@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>SOSUP – Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</title>
+<style>
+
+  :root {
+    --green-deep: #0a5c36;
+    --green-mid: #1a8754;
+    --green-light: #28a85a;
+    --gold: #c9a227;
+    --gold-light: #f0c444;
+    --navy: #0d1f3c;
+    --white: #ffffff;
+    --off-white: #f5f7f2;
+    --gray-light: #e8ede4;
+    --gray-mid: #9aab92;
+    --red-alert: #c0392b;
+    --blue-info: #1565c0;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(10,92,54,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif; background: var(--off-white); min-height: 100vh; overflow-x: hidden; }
+
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== HERO ===== */
+  #screen-accueil {
+    background: linear-gradient(135deg, #0a5c36 0%, #0d1f3c 60%, #1a8754 100%);
+    position: relative; overflow: hidden;
+  }
+  #screen-accueil::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='%23ffffff08' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23ffffff05' stroke-width='1'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .accueil-bg-shapes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+  .shape-circle { position: absolute; border-radius: 50%; opacity: 0.07; background: var(--gold-light); animation: float 6s ease-in-out infinite; }
+  .shape-circle:nth-child(1) { width:320px; height:320px; top:-80px; right:-80px; animation-delay:0s; }
+  .shape-circle:nth-child(2) { width:180px; height:180px; bottom:60px; left:-40px; animation-delay:2s; }
+  .shape-circle:nth-child(3) { width:100px; height:100px; top:40%; left:30%; animation-delay:4s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+  .accueil-header { display:flex; align-items:center; justify-content:space-between; padding:22px 40px; position:relative; z-index:2; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .logo-area { display:flex; align-items:center; gap:14px; }
+  .logo-icon { width:52px; height:52px; background:var(--gold); border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',Georgia,'Times New Roman',serif; font-size:22px; color:var(--navy); font-weight:700; box-shadow:0 4px 14px rgba(201,162,39,0.4); }
+  .logo-text { color:white; }
+  .logo-text .abbr { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:900; font-size:22px; letter-spacing:3px; }
+  .logo-text .full-name { font-size:10px; color:rgba(255,255,255,0.65); margin-top:2px; max-width:360px; line-height:1.3; }
+  .fb-badge { display:flex; align-items:center; gap:8px; background:rgba(24,119,242,0.25); border:1px solid rgba(24,119,242,0.5); border-radius:24px; padding:6px 14px; color:white; font-size:13px; cursor:pointer; transition:background 0.2s; text-decoration:none; }
+  .fb-badge:hover { background:rgba(24,119,242,0.45); }
+  .fb-badge svg { width:18px; height:18px; }
+  .clock-display { color:rgba(255,255,255,0.8); text-align:right; font-size:13px; }
+  .clock-time { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:20px; font-weight:700; color:var(--gold-light); }
+
+  .accueil-body { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; position:relative; z-index:2; }
+  .accueil-card { background:rgba(255,255,255,0.07); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:50px 48px; max-width:520px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+  .accueil-card h2 { font-family:'Playfair Display',Georgia,'Times New Roman',serif; color:var(--gold-light); font-size:28px; margin-bottom:8px; text-align:center; }
+  .accueil-card p.sub { color:rgba(255,255,255,0.6); font-size:13px; text-align:center; margin-bottom:32px; line-height:1.5; }
+  .mission-badge { background:rgba(201,162,39,0.15); border:1px solid rgba(201,162,39,0.3); border-radius:8px; padding:10px 16px; margin-bottom:28px; text-align:center; color:var(--gold-light); font-size:12px; line-height:1.5; }
+  .mission-badge strong { font-weight:700; }
+  .input-group { margin-bottom:20px; }
+  .input-group label { display:block; color:rgba(255,255,255,0.75); font-size:13px; margin-bottom:6px; }
+  .input-group input { width:100%; padding:13px 16px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white; font-size:15px; outline:none; transition:border 0.2s; font-family:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif; }
+  .input-group input::placeholder { color:rgba(255,255,255,0.35); }
+  .input-group input:focus { border-color:var(--gold); background:rgba(255,255,255,0.15); }
+  .btn-primary { width:100%; padding:14px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:15px; border:none; border-radius:10px; cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; letter-spacing:1px; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,162,39,0.4); }
+  .btn-primary:active { transform:translateY(0); }
+  .error-msg { background:rgba(192,57,43,0.2); border:1px solid rgba(192,57,43,0.5); color:#ff8a7a; border-radius:8px; padding:10px 14px; font-size:13px; margin-top:12px; display:none; }
+  .error-msg.show { display:block; }
+  .accueil-footer { padding:16px 40px 24px; text-align:center; position:relative; z-index:2; border-top:1px solid rgba(255,255,255,0.08); }
+  .reclamation-note { color:rgba(255,255,255,0.55); font-size:12px; margin-bottom:8px; }
+  .reclamation-note a { color:var(--gold-light); }
+  .creator-note { color:rgba(255,255,255,0.3); font-size:11px; }
+
+  /* ===== APP SHELL ===== */
+  .app-shell { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  .topbar { background:linear-gradient(90deg,var(--green-deep),var(--navy)); padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 12px rgba(0,0,0,0.2); flex-shrink:0; z-index:100; }
+  .topbar-left { display:flex; align-items:center; gap:14px; }
+  .topbar-logo { background:var(--gold); border-radius:8px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',Georgia,'Times New Roman',serif; font-weight:700; color:var(--navy); font-size:15px; }
+  .topbar-title { color:white; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; }
+  .topbar-subtitle { color:rgba(255,255,255,0.55); font-size:11px; }
+  .topbar-right { display:flex; align-items:center; gap:16px; }
+  .topbar-clock { color:rgba(255,255,255,0.7); font-size:12px; text-align:right; }
+  .topbar-clock .ttime { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:16px; font-weight:700; color:var(--gold-light); }
+  .btn-logout { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:white; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px; transition:background 0.2s; }
+  .btn-logout:hover { background:rgba(255,255,255,0.2); }
+  .main-layout { display:flex; flex:1; overflow:hidden; }
+  .sidebar { width:240px; background:white; border-right:1px solid var(--gray-light); display:flex; flex-direction:column; flex-shrink:0; overflow-y:auto; }
+  .sidebar-user { padding:20px 16px; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; }
+  .user-avatar { width:70px; height:70px; border-radius:50%; overflow:hidden; margin:0 auto 10px; border:3px solid var(--gold); background:var(--gray-mid); display:flex; align-items:center; justify-content:center; font-size:28px; color:white; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; }
+  .user-name { color:white; font-weight:700; font-size:14px; }
+  .user-role { color:rgba(255,255,255,0.65); font-size:11px; margin-top:2px; }
+  .user-status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--gold-light); margin-right:4px; }
+  .online-indicator { display:inline-block; width:8px; height:8px; border-radius:50%; background:#2ecc71; margin-right:4px; }
+  .offline-indicator { display:inline-block; width:8px; height:8px; border-radius:50%; background:#95a5a6; margin-right:4px; }
+  .sidebar-nav { padding:12px 0; flex:1; }
+  .nav-section-label { padding:8px 16px; color:var(--gray-mid); font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+  .nav-item { display:flex; align-items:center; gap:10px; padding:11px 18px; color:#4a5568; font-size:13.5px; cursor:pointer; transition:all 0.18s; border-left:3px solid transparent; margin:1px 0; }
+  .nav-item:hover { background:var(--gray-light); color:var(--green-deep); }
+  .nav-item.active { background:#e8f5ee; color:var(--green-deep); border-left-color:var(--green-mid); font-weight:600; }
+  .nav-item svg { width:17px; height:17px; flex-shrink:0; }
+  .content-area { flex:1; overflow-y:auto; padding:28px 32px; background:var(--off-white); }
+
+  /* ===== CARDS ===== */
+  .card { background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; margin-bottom:20px; }
+  .card-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--gray-light); }
+  .card-icon { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--green-light),var(--green-mid)); display:flex; align-items:center; justify-content:center; }
+  .card-icon svg { width:20px; height:20px; color:white; }
+  .card-title { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; color:var(--navy); }
+  .card-subtitle { font-size:12px; color:var(--gray-mid); }
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .info-item label { display:block; font-size:11px; color:var(--gray-mid); font-weight:600; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:3px; }
+  .info-item span { font-size:14px; color:var(--navy); font-weight:600; }
+
+  /* ===== STATUS BADGES ===== */
+  .status-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700; }
+  .status-attente { background:#fff3cd; color:#856404; }
+  .status-traitement { background:#cce5ff; color:#004085; }
+  .status-traite { background:#d4edda; color:#155724; }
+  .status-admis { background:#d4edda; color:#155724; }
+  .status-admissible { background:#fff3cd; color:#856404; }
+  .status-ajourne { background:#f8d7da; color:#721c24; }
+  .status-blocked { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+
+  /* ===== NOTES TABLE ===== */
+  .notes-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .notes-table th { background:var(--green-deep); color:white; padding:10px 14px; text-align:left; font-size:12px; }
+  .notes-table td { padding:10px 14px; border-bottom:1px solid var(--gray-light); }
+  .notes-table tr:hover td { background:var(--gray-light); }
+  .avg-row td { font-weight:700; background:#e8f5ee; color:var(--green-deep); }
+
+  /* ===== BUTTONS ===== */
+  .btn { padding:9px 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:600; transition:all 0.18s; border:none; display:inline-flex; align-items:center; gap:7px; }
+  .btn-green { background:var(--green-mid); color:white; }
+  .btn-green:hover { background:var(--green-deep); }
+  .btn-gold { background:var(--gold); color:var(--navy); }
+  .btn-gold:hover { background:var(--gold-light); }
+  .btn-red { background:var(--red-alert); color:white; }
+  .btn-red:hover { background:#a93226; }
+  .btn-outline { background:white; color:var(--green-deep); border:1.5px solid var(--green-mid); }
+  .btn-outline:hover { background:var(--gray-light); }
+  .btn-sm { padding:6px 14px; font-size:12px; }
+  .btn-blue { background:var(--blue-info); color:white; }
+  .btn-blue:hover { background:#0d47a1; }
+  .btn:disabled { opacity:0.45; cursor:not-allowed; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .btn-orange { background:#e67e22; color:white; }
+  .btn-orange:hover { background:#d35400; }
+
+  /* ===== FORMS ===== */
+  .form-group { margin-bottom:16px; }
+  .form-group label { display:block; font-size:12.5px; font-weight:600; color:#4a5568; margin-bottom:5px; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 13px; border:1.5px solid var(--gray-light); border-radius:8px; font-size:14px; font-family:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif; outline:none; transition:border 0.2s; background:white; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--green-mid); }
+  .form-group textarea { resize:vertical; min-height:80px; }
+
+  /* ===== VOEUX SECTION ===== */
+  .voeu-card { border:1.5px solid var(--gray-light); border-radius:10px; padding:16px 20px; margin-bottom:12px; position:relative; }
+  .voeu-label { position:absolute; top:-11px; left:14px; background:white; padding:0 8px; font-size:11px; font-weight:700; color:var(--green-mid); letter-spacing:1px; }
+
+  /* ===== DOCUMENT UPLOAD ===== */
+  .upload-zone { border:2px dashed var(--gray-mid); border-radius:10px; padding:20px; text-align:center; cursor:pointer; transition:border 0.2s; background:var(--off-white); }
+  .upload-zone:hover { border-color:var(--green-mid); background:#e8f5ee; }
+  .upload-zone p { font-size:13px; color:var(--gray-mid); margin-top:8px; }
+
+  /* ===== MESSAGES ===== */
+  .msg-container { display:flex; flex-direction:column; height:400px; }
+  .msg-list { flex:1; overflow-y:auto; padding:14px; background:var(--off-white); border-radius:10px; margin-bottom:12px; }
+  .msg-bubble { max-width:75%; padding:10px 14px; border-radius:14px; margin-bottom:10px; font-size:13.5px; line-height:1.5; }
+  .msg-bubble.sent { background:var(--green-mid); color:white; margin-left:auto; border-bottom-right-radius:4px; }
+  .msg-bubble.received { background:white; border:1px solid var(--gray-light); color:var(--navy); border-bottom-left-radius:4px; }
+  .msg-meta { font-size:10px; opacity:0.65; margin-top:4px; }
+  .msg-input-row { display:flex; gap:10px; }
+  .msg-input-row input { flex:1; padding:10px 14px; border:1.5px solid var(--gray-light); border-radius:24px; font-size:14px; outline:none; }
+  .msg-input-row input:focus { border-color:var(--green-mid); }
+
+  /* ===== NOTIFICATIONS (in-app) ===== */
+  .notif-item { background:white; border-left:4px solid var(--green-mid); border-radius:8px; padding:12px 16px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+  .notif-item.unread { background:#e8f5ee; border-left-color:var(--gold); }
+  .notif-item .ntitle { font-weight:700; font-size:13px; color:var(--navy); }
+  .notif-item .ntext { font-size:12.5px; color:#4a5568; margin-top:3px; }
+  .notif-item .ndate { font-size:11px; color:var(--gray-mid); margin-top:4px; }
+  .notif-badge { background:var(--red-alert); color:white; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; margin-left:6px; vertical-align:middle; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1000; align-items:center; justify-content:center; }
+  .modal-overlay.show { display:flex; }
+  .modal-box { background:white; border-radius:16px; padding:32px; max-width:560px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.3); max-height:85vh; overflow-y:auto; }
+  .modal-box h3 { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:18px; color:var(--navy); margin-bottom:16px; }
+  .modal-close { float:right; background:none; border:none; font-size:20px; cursor:pointer; color:var(--gray-mid); margin-top:-8px; }
+
+  /* ===== TOAST NOTIFICATION ===== */
+  .notif { position:fixed; top:20px; right:20px; z-index:2000; background:var(--green-deep); color:white; padding:14px 20px; border-radius:10px; font-size:13.5px; max-width:320px; box-shadow:0 8px 24px rgba(0,0,0,0.25); display:none; transform:translateX(20px); opacity:0; transition:all 0.3s; }
+  .notif.show { display:block; transform:translateX(0); opacity:1; }
+  .notif.error { background:var(--red-alert); }
+
+  /* ===== AGENT LIST ===== */
+  .agent-row { display:flex; align-items:center; gap:14px; padding:14px 18px; border-bottom:1px solid var(--gray-light); transition:background 0.15s; }
+  .agent-row:hover { background:var(--off-white); }
+  .agent-avatar-sm { width:44px; height:44px; border-radius:50%; background:var(--green-mid); display:flex; align-items:center; justify-content:center; color:white; font-size:17px; font-weight:700; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; flex-shrink:0; }
+  .agent-info { flex:1; min-width:0; }
+  .agent-info .aname { font-weight:700; font-size:14px; color:var(--navy); }
+  .agent-info .arole { font-size:12px; color:var(--gray-mid); }
+
+  /* ===== TABS ===== */
+  .tab-bar { display:flex; gap:4px; margin-bottom:20px; background:white; padding:5px; border-radius:10px; box-shadow:var(--shadow); flex-wrap:wrap; }
+  .tab-btn { flex:1; padding:9px 14px; border:none; background:none; border-radius:7px; font-size:13px; font-family:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif; cursor:pointer; color:var(--gray-mid); font-weight:600; transition:all 0.18s; }
+  .tab-btn.active { background:var(--green-mid); color:white; }
+  .tab-pane { display:none; }
+  .tab-pane.active { display:block; }
+
+  /* ===== FILE ATTACHMENTS ===== */
+  .file-item { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--off-white); border-radius:8px; margin-bottom:8px; }
+  .file-icon { width:32px; height:32px; background:var(--green-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .file-icon svg { color:white; width:16px; height:16px; }
+  .file-info { flex:1; min-width:0; }
+  .file-info .fname { font-size:13px; font-weight:600; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .file-info .fmeta { font-size:11px; color:var(--gray-mid); }
+
+  /* ===== DEADLINE ALERT ===== */
+  .deadline-banner { background:linear-gradient(135deg,#e74c3c,#c0392b); color:white; border-radius:10px; padding:14px 20px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+  .deadline-banner.info { background:linear-gradient(135deg,#1565c0,#0d47a1); }
+  .deadline-banner.warning { background:linear-gradient(135deg,#e67e22,#d35400); }
+  .deadline-banner svg { width:22px; height:22px; flex-shrink:0; }
+  .deadline-banner .dl-title { font-weight:700; font-size:14px; }
+  .deadline-banner .dl-text { font-size:12px; opacity:0.9; margin-top:2px; }
+
+  /* ===== PRESENCE INDICATOR ===== */
+  .presence-tag { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+  .presence-online { background:#d4edda; color:#155724; }
+  .presence-offline { background:var(--gray-light); color:#4a5568; }
+  .presence-dot-green { width:7px; height:7px; border-radius:50%; background:#2ecc71; display:inline-block; }
+  .presence-dot-gray { width:7px; height:7px; border-radius:50%; background:#95a5a6; display:inline-block; }
+
+  /* ===== ELEVE CARD ===== */
+  .eleve-profile-card { display:flex; gap:20px; background:linear-gradient(135deg,var(--green-deep) 0%,var(--navy) 100%); border-radius:14px; padding:22px 26px; color:white; margin-bottom:20px; }
+  .eleve-photo { width:80px; height:80px; border-radius:50%; overflow:hidden; border:3px solid var(--gold); flex-shrink:0; background:var(--gray-mid); display:flex; align-items:center; justify-content:center; font-size:30px; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; color:white; }
+  .eleve-details h3 { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:18px; font-weight:900; letter-spacing:0.5px; }
+  .eleve-details .detail-row { font-size:13px; color:rgba(255,255,255,0.75); margin-top:5px; }
+  .eleve-details .detail-row strong { color:var(--gold-light); margin-right:4px; }
+
+  .blocked-banner { background:linear-gradient(135deg,#c0392b,#a93226); color:white; padding:14px 20px; border-radius:10px; margin-bottom:16px; text-align:center; font-weight:700; font-size:14px; }
+
+  @media (max-width:768px) { .sidebar{display:none;} .content-area{padding:16px;} .accueil-card{padding:30px 22px;} .info-grid{grid-template-columns:1fr;} }
+
+  /* ===== ÉTATS DÉSACTIVÉS (verrouillage connexion) ===== */
+  .btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+  .input-group input:disabled { opacity:.6; cursor:not-allowed; }
+  @supports (height:100dvh) { .app-shell { height:100dvh; } }
+  /* ===== MOBILE / TÉLÉPHONE : le menu devient une barre horizontale défilante ===== */
+  @media (max-width:768px) {
+    .accueil-header { padding:14px 16px; flex-wrap:wrap; gap:10px; }
+    .accueil-body { padding-left:12px; padding-right:12px; }
+    .topbar { padding:0 12px; height:56px; }
+    .topbar-subtitle, .topbar-clock div:not(.ttime) { display:none; }
+    .topbar-right { gap:8px; }
+    .main-layout { flex-direction:column; }
+    .sidebar { display:flex; width:100%; flex-direction:row; border-right:none; border-bottom:1px solid var(--gray-light); overflow-x:auto; overflow-y:hidden; flex-shrink:0; -webkit-overflow-scrolling:touch; }
+    .sidebar-user { display:none; }
+    .sidebar-nav { display:flex; flex-direction:row; padding:0; flex:none; }
+    .nav-section-label { display:none; }
+    .nav-item { white-space:nowrap; border-left:none; border-bottom:3px solid transparent; padding:12px 14px; }
+    .nav-item.active { border-bottom-color:var(--green-mid); }
+    .card { padding:18px 14px; overflow-x:auto; }
+    .content-area { padding:12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== ACCUEIL ===================== -->
+<div id="screen-accueil" class="screen active">
+  <div class="accueil-bg-shapes">
+    <div class="shape-circle"></div><div class="shape-circle"></div><div class="shape-circle"></div>
+  </div>
+  <div class="accueil-header">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">
+        <div class="abbr">SOSUP</div>
+        <div class="full-name">Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <a href="#" class="fb-badge" onclick="return false;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        SOSUP Facebook
+      </a>
+      <div class="clock-display">
+        <div class="clock-time" id="accueil-clock">--:--:--</div>
+        <div id="accueil-date">-- -- ----</div>
+      </div>
+    </div>
+  </div>
+  <div class="accueil-body">
+    <div class="accueil-card">
+      <h2>🎓 Bienvenue sur SOSUP</h2>
+      <p class="sub">Saisissez votre code ou numéro de baccalauréat pour accéder à votre espace personnel.</p>
+      <div class="mission-badge">
+        <strong>Mission :</strong> Orientation des Bacheliers, BEPC (entrée en 2nde) et CEP (entrée en 6e)
+      </div>
+      <div class="input-group">
+        <label>Code d'accès / Numéro de baccalauréat</label>
+        <input type="password" id="login-code" placeholder="Entrez votre code ou numéro..." autocomplete="off" maxlength="64" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">➔ &nbsp;Accéder à mon espace</button>
+      <div class="error-msg" id="login-error">❌ Code introuvable ou compte bloqué. Veuillez réessayer.</div>
+      <p style="font-size:11px;color:rgba(255,255,255,0.35);text-align:center;margin-top:16px;">Saisissez votre numéro de bac, votre code d'accès selon votre profil.</p>
+    </div>
+  </div>
+  <div class="accueil-footer">
+    <div class="reclamation-note">⚠️ Les revendications se font via l'adresse mail : <a href="mailto:sosup@gmail.com">sosup@gmail.com</a> &nbsp;|&nbsp; Chaque élève ne dispose que d'une seule revendication.</div>
+    <div class="creator-note">Créé par : <strong>DorianLip</strong> &nbsp;|&nbsp; Niveau : L2 Génie Logiciel &nbsp;|&nbsp; Date de création : 09/10/2026</div>
+  </div>
+</div>
+
+<!-- ===================== ESPACE ÉLÈVE ===================== -->
+<div id="screen-eleve" class="screen">
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">S</div>
+        <div><div class="topbar-title">SOSUP</div><div class="topbar-subtitle">Espace Élève</div></div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock">
+          <div class="ttime" id="eleve-clock">--:--</div>
+          <div id="eleve-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
+        </div>
+        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+      </div>
+    </div>
+    <div class="main-layout">
+      <div class="sidebar">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="eleve-avatar-sb">?</div>
+          <div class="user-name" id="eleve-name-sb">—</div>
+          <div class="user-role"><span class="user-status-dot"></span>Élève</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;" id="eleve-email-sb">—</div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="nav-section-label">Mon dossier</div>
+          <div class="nav-item active" onclick="eleveShowPanel('dashboard')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Tableau de bord
+          </div>
+          <div class="nav-item" onclick="eleveShowPanel('notifications')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            Notifications <span id="eleve-notif-badge"></span>
+          </div>
+          <div class="nav-item" onclick="eleveShowPanel('notes')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Mes notes
+          </div>
+          <div class="nav-item" onclick="eleveShowPanel('voeux')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            Mes vœux
+          </div>
+          <div class="nav-item" onclick="eleveShowPanel('docs')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Documents
+          </div>
+          <div class="nav-item" onclick="eleveShowPanel('attestation')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            Attestation
+          </div>
+        </div>
+      </div>
+      <div class="content-area" id="eleve-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ESPACE AGENT ===================== -->
+<div id="screen-agent" class="screen">
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">S</div>
+        <div><div class="topbar-title">SOSUP</div><div class="topbar-subtitle">Espace Agent</div></div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock">
+          <div class="ttime" id="agent-clock">--:--</div>
+          <div id="agent-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
+        </div>
+        <div id="agent-msg-badge" style="background:var(--gold);color:var(--navy);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;display:none;" onclick="agentShowPanel('messages')">💬 Messages</div>
+        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+      </div>
+    </div>
+    <div class="main-layout">
+      <div class="sidebar">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="agent-avatar-sb">A</div>
+          <div class="user-name" id="agent-name-sb">—</div>
+          <div class="user-role"><span class="user-status-dot"></span>Agent SOSUP</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;" id="agent-presence-sb">—</div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="nav-section-label">Gestion</div>
+          <div class="nav-item active" onclick="agentShowPanel('dashboard')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            Tableau de bord
+          </div>
+          <div class="nav-item" onclick="agentShowPanel('eleves')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            Dossiers élèves
+          </div>
+          <div class="nav-item" onclick="agentShowPanel('messages')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            Messagerie interne
+          </div>
+          <div class="nav-item" onclick="agentShowPanel('xgest')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Import XGEST
+          </div>
+        </div>
+      </div>
+      <div class="content-area" id="agent-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ESPACE TECH/DIRECTEUR ===================== -->
+<div id="screen-tech" class="screen">
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">S</div>
+        <div><div class="topbar-title">SOSUP</div><div class="topbar-subtitle" id="tech-role-label">Espace Technicien</div></div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock">
+          <div class="ttime" id="tech-clock">--:--</div>
+          <div id="tech-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
+        </div>
+        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+      </div>
+    </div>
+    <div class="main-layout">
+      <div class="sidebar">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="tech-avatar-sb">T</div>
+          <div class="user-name" id="tech-name-sb">—</div>
+          <div class="user-role"><span class="user-status-dot"></span><span id="tech-role-sb">Technicien</span></div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="nav-section-label">Administration</div>
+          <div class="nav-item active" onclick="techShowPanel('dashboard')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            Tableau de bord
+          </div>
+          <div class="nav-item" onclick="techShowPanel('agents')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Gestion agents
+          </div>
+          <div class="nav-item" onclick="techShowPanel('eleves')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            Gestion élèves
+          </div>
+          <div class="nav-item" onclick="techShowPanel('deadlines')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Délais & Alertes
+          </div>
+          <div class="nav-item" onclick="techShowPanel('presence')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Présences
+          </div>
+          <div class="nav-item" onclick="techShowPanel('reset')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Réinitialisation
+          </div>
+          <div class="nav-item" onclick="techShowPanel('messages')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            Messagerie
+          </div>
+          <div class="nav-item" onclick="techShowPanel('xgest')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Import XGEST
+          </div>
+          <div class="nav-item" onclick="techShowPanel('orientations')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Orientations PDF
+          </div>
+          <div class="nav-item" onclick="techShowPanel('reclamations')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            Réclamations
+          </div>
+          <div class="nav-item" onclick="techShowPanel('config')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Configuration
+          </div>
+        </div>
+      </div>
+      <div class="content-area" id="tech-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="notif" id="notif"></div>
+
+<script>
+// ===================== STATE =====================
+const MAX_FILE = 2 * 1024 * 1024;       // taille max d'une pièce jointe (2 Mo)
+
+// ---- Sécurité : échappement HTML (idempotent) et validation d'identifiants ----
+function clean(v) {
+  const dec = {'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"};
+  return String(v == null ? '' : v)
+    .replace(/&(amp|lt|gt|quot|#39);/g, m => dec[m])
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function isSafeId(v) { return /^[A-Za-z0-9_-]{1,40}$/.test(String(v)); }
+const ID_ERR = 'Identifiant invalide : lettres, chiffres, - et _ uniquement (40 max).';
+function codeInUse(db, code, except) {
+  if (code === except) return false;
+  return !!(db.eleves[code] || db.agents[code] || db.tech.code === code || db.directeur.code === code);
+}
+
+// ===================== DONNÉES PARTAGÉES : synchronisation avec le serveur =====================
+// Le serveur est la référence. Le navigateur garde un cache (memDB) et n'envoie que les différences.
+let memDB = null, serverSnap = null, serverRev = 0, localVersion = 0;
+let syncBusy = false, syncDirty = false, pollTimer = null, retryTimer = null, flushTimer = null;
+const jclone = o => JSON.parse(JSON.stringify(o));
+const sameJSON = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function emptyDB() {
+  return {eleves:{}, agents:{}, tech:{code:'',nom:'',role:''}, directeur:{code:'',nom:'',role:''},
+          messages:[], reclamations:[], deadlines:{voeuxEleves:null, traitement:null}};
+}
+function getDB() {                       // copie de travail (les fonctions modifient puis appellent saveDB)
+  const d = jclone(memDB || emptyDB());
+  if (!d.deadlines) d.deadlines = {voeuxEleves:null, traitement:null};
+  if (!d.reclamations) d.reclamations = [];
+  return d;
+}
+function saveDB(db) { memDB = db; localVersion++; scheduleFlush(); return true; }
+
+async function api(path, body) {
+  const opt = {credentials:'same-origin', headers:{'X-SOSUP':'1'}};
+  if (body !== undefined) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  let j = null; try { j = await r.json(); } catch(e) {}
+  return {ok:r.ok, status:r.status, data:j || {}};
+}
+
+// ---- Différences entre l'état local et l'état du serveur ----
+function eleveDiff(c, s) {
+  const d = {};
+  for (const k of Object.keys(c)) { if (k === 'docs' || k === 'notifications') continue; if (!sameJSON(c[k], s[k])) d[k] = c[k]; }
+  const cd = c.docs || [], sb = (s.docs || []).map(x => x.blob), cb = cd.filter(x => x.blob).map(x => x.blob);
+  const dadd = cd.filter(x => !x.blob && x.dataUrl).map(x => ({nom:x.nom, type:x.type, dataUrl:x.dataUrl}));
+  const ddel = sb.filter(b => !cb.includes(b));
+  if (dadd.length || ddel.length) d.docs = {add:dadd, del:ddel};
+  const sn = s.notifications || [], cn = c.notifications || [], sIds = new Set(sn.map(n => n.id));
+  const nadd = cn.filter(n => !sIds.has(n.id)).map(n => ({title:n.title, text:n.text, from:n.from}));
+  const read = sn.some(n => !n.read && (cn.find(x => x.id === n.id) || {}).read);
+  if (nadd.length || read) d.notifications = {add:nadd, read:read};
+  return Object.keys(d).length ? d : null;
+}
+function computePatch(cur, snap) {
+  const p = {}, pe = {};
+  for (const n of Object.keys(cur.eleves)) {
+    const s = snap.eleves[n];
+    if (!s) { pe[n] = cur.eleves[n]; continue; }
+    const d = eleveDiff(cur.eleves[n], s); if (d) pe[n] = d;
+  }
+  for (const n of Object.keys(snap.eleves)) if (!cur.eleves[n]) pe[n] = null;
+  if (Object.keys(pe).length) p.eleves = pe;
+  const pa = {};
+  for (const c of Object.keys(cur.agents)) {
+    const a = cur.agents[c], s = snap.agents[c];
+    if (!s) { pa[c] = {code:c, nom:a.nom, role:a.role, initiales:a.initiales, blocked:!!a.blocked}; continue; }
+    const d = {}; ['nom','role','initiales','blocked'].forEach(k => { if (!sameJSON(a[k], s[k])) d[k] = a[k]; });
+    if (Object.keys(d).length) pa[c] = d;
+  }
+  for (const c of Object.keys(snap.agents)) if (!cur.agents[c]) pa[c] = null;
+  if (Object.keys(pa).length) p.agents = pa;
+  for (const who of ['tech','directeur']) {
+    const d = {}; if (cur[who].code !== snap[who].code) d.code = cur[who].code; if (cur[who].nom !== snap[who].nom) d.nom = cur[who].nom;
+    if (Object.keys(d).length) p[who] = d;
+  }
+  if (!sameJSON(cur.deadlines, snap.deadlines)) p.deadlines = cur.deadlines;
+  const sm = new Map((snap.messages || []).map(m => [m.id, m]));
+  const madd = cur.messages.filter(m => !sm.has(m.id)).map(m => ({to:m.to, text:m.text,
+    fichier:(m.fichier && m.fichier.dataUrl) ? {nom:m.fichier.nom, type:m.fichier.type, dataUrl:m.fichier.dataUrl} : null}));
+  const mread = cur.messages.filter(m => m.read && sm.has(m.id) && !sm.get(m.id).read).map(m => m.id);
+  const mclear = (snap.messages || []).length > 0 && cur.messages.length === 0;
+  const mm = {}; if (madd.length) mm.add = madd; if (mread.length) mm.read = mread; if (mclear) mm.clear = true;
+  if (Object.keys(mm).length) p.messages = mm;
+  return p;
+}
+const isEmptyPatch = p => Object.keys(p).length === 0;
+function hasPending() { return !!(memDB && serverSnap && !isEmptyPatch(computePatch(memDB, serverSnap))); }
+
+// ---- Envoi / réception ----
+function scheduleFlush() { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 150); }
+function scheduleRetry() { clearTimeout(retryTimer); retryTimer = setTimeout(flush, 5000); }
+async function flush() {
+  if (!memDB || !serverSnap) return;
+  if (syncBusy) { syncDirty = true; return; }
+  const patch = computePatch(memDB, serverSnap);
+  if (isEmptyPatch(patch)) return;
+  syncBusy = true;
+  try {
+    const r = await api('/api/patch', patch);
+    if (r.status === 401) { sessionLost(); return; }
+    if (!r.ok) showNotif('⚠️ ' + (r.status === 403 ? 'Action non autorisée.' : (r.data.error || 'Erreur du serveur.')), true);
+    setOffline(false);
+    const changed = await pull(true);   // adopte l'état officiel (corrige aussi ce que le serveur a refusé)
+    if (changed) rerender();
+  } catch(e) { setOffline(true); scheduleRetry(); }
+  finally { syncBusy = false; if (syncDirty) { syncDirty = false; flush(); } }
+}
+async function pull(force) {
+  const v = localVersion;
+  const r = await api('/api/state' + (force ? '' : '?rev=' + serverRev));
+  if (r.status === 401) { sessionLost(); return false; }
+  if (!r.ok || r.data.unchanged) return false;
+  if (localVersion !== v) return false;           // une modification locale est survenue : on ne l'écrase pas
+  const changed = !sameJSON(memDB, r.data.db);
+  memDB = r.data.db; serverSnap = jclone(r.data.db); serverRev = r.data.rev;
+  return changed;
+}
+async function pollTick() {
+  if (!currentUser || syncBusy || document.hidden) return;
+  if (hasPending()) { flush(); return; }
+  try { const changed = await pull(false); setOffline(false); if (changed) rerender(); }
+  catch(e) { setOffline(true); }
+}
+function startPolling() { stopPolling(); pollTimer = setInterval(pollTick, 8000); }
+function stopPolling() { clearInterval(pollTimer); clearTimeout(retryTimer); clearTimeout(flushTimer); pollTimer = null; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollTick(); });
+function rerender() {                              // rafraîchit l'écran sans gêner une saisie ou une fenêtre ouverte
+  try {
+    if (!currentUser || !currentRole) return;
+    if (document.getElementById('modal-overlay').classList.contains('show')) return;
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    if (currentRole === 'eleve') { eleveShowPanel(currentPanel); updateEleveNotifBadge(); }
+    else if (currentRole === 'agent') agentShowPanel(currentPanel);
+    else techShowPanel(currentPanel);
+  } catch(e) { console.warn('rerender', e); }
+}
+function setOffline(off) {
+  let el = document.getElementById('sync-status');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'sync-status';
+    el.style.cssText = 'position:fixed;bottom:12px;left:12px;background:#b45309;color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;z-index:3000;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+    el.textContent = '⚠️ Connexion au serveur perdue – modifications en attente';
+    document.body.appendChild(el);
+  }
+  el.style.display = off ? 'block' : 'none';
+}
+function sessionLost() {
+  if (!currentUser) return;
+  closeModal(); doLogoutLocal(); showNotif('Session expirée. Veuillez vous reconnecter.', true);
+}
+
+// ---- Pièces jointes : chargées à la demande depuis le serveur ----
+async function loadDocData(doc) {
+  if (!doc) return null;
+  if (doc.dataUrl) return doc.dataUrl;
+  if (!doc.blob) return null;
+  try { const r = await api('/api/blob/' + doc.blob); return r.ok ? r.data.dataUrl : null; } catch(e) { return null; }
+}
+function triggerDownload(dataUrl, name) {
+  const a = document.createElement('a'); a.href = dataUrl; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+async function downloadMsgFile(blob) {
+  const m = (memDB ? memDB.messages : []).find(x => x.fichier && x.fichier.blob === blob);
+  const du = await loadDocData({blob});
+  if (!du || !m) { showNotif('Fichier non disponible.', true); return; }
+  triggerDownload(du, m.fichier.nom.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'"));
+}
+
+let currentUser = null;
+let currentRole = null;
+let currentPanel = 'dashboard';
+
+// ===================== CLOCK =====================
+function updateClocks() {
+  const now = new Date();
+  const time = now.toLocaleTimeString('fr-FR');
+  const date = now.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  ['accueil-clock','eleve-clock','agent-clock','tech-clock'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.textContent=time;
+  });
+  ['accueil-date','eleve-date','agent-date','tech-date'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.textContent=date;
+  });
+}
+setInterval(updateClocks,1000);
+updateClocks();
+
+// ===================== SÉCURITÉ CONNEXION : blocage après 3 essais =====================
+const GUARD_KEY = 'SOSUP_LOGIN_GUARD', MAX_TRIES = 3, LOCK_MS = 15 * 60 * 1000;
+let memGuard = {n:0, until:0}, lockTimer = null;
+function getGuard() {
+  try { const g = JSON.parse(localStorage.getItem(GUARD_KEY)); if (g && typeof g.n === 'number' && typeof g.until === 'number') return g; } catch(e) {}
+  return memGuard;
+}
+function setGuard(g) { memGuard = g; try { localStorage.setItem(GUARD_KEY, JSON.stringify(g)); } catch(e) {} }
+function lockRemaining() { return Math.max(0, getGuard().until - Date.now()); }
+function fmtRemaining(ms) {
+  const sec = Math.ceil(ms / 1000), m = Math.floor(sec / 60);
+  return m > 0 ? m + ' min ' + String(sec % 60).padStart(2,'0') + ' s' : sec + ' s';
+}
+function refreshLockUI() {
+  const err = document.getElementById('login-error'), inp = document.getElementById('login-code');
+  const btn = document.querySelector('#screen-accueil .btn-primary');
+  if (!err || !inp || !btn) return;
+  const rem = lockRemaining();
+  if (rem > 0) {
+    inp.disabled = true; btn.disabled = true;
+    err.textContent = '🔒 Trop de tentatives. Accès bloqué encore ' + fmtRemaining(rem) + '.';
+    err.classList.add('show');
+    if (!lockTimer) lockTimer = setInterval(refreshLockUI, 1000);
+  } else {
+    if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+    if (inp.disabled) { inp.disabled = false; btn.disabled = false; err.classList.remove('show'); setGuard({n:0, until:0}); inp.focus(); }
+  }
+}
+// ===================== LOGIN =====================
+let loginBusy = false;
+async function handleLogin() {
+  if (loginBusy) return;
+  if (lockRemaining() > 0) { refreshLockUI(); return; }
+  const inp = document.getElementById('login-code'), err = document.getElementById('login-error');
+  const code = inp.value.trim();
+  err.classList.remove('show');
+  if (!code) { err.textContent = '⚠️ Veuillez saisir votre code.'; err.classList.add('show'); return; }
+  loginBusy = true;
+  try {
+    const r = await api('/api/login', {code});
+    if (r.status === 429) { setGuard({n:0, until:Date.now() + (r.data.retry || 900) * 1000}); inp.value = ''; refreshLockUI(); return; }
+    if (r.status === 401) {
+      inp.value = ''; const left = r.data.left;
+      err.textContent = '❌ Code introuvable.' + (left ? ' Il vous reste ' + left + ' tentative' + (left > 1 ? 's' : '') + '.' : '');
+      err.classList.add('show'); return;
+    }
+    if (r.status === 403) {
+      err.textContent = r.data.role === 'agent' ? '🚫 Ce compte agent est bloqué. Contactez l\'administration.' : '🚫 Votre compte est bloqué. Contactez sosup@gmail.com';
+      err.classList.add('show'); return;
+    }
+    if (!r.ok) { err.textContent = '⚠️ Erreur du serveur. Réessayez.'; err.classList.add('show'); return; }
+    setGuard({n:0, until:0});
+    memDB = null; serverRev = 0;
+    await pull(true);
+    if (!memDB) throw new Error('état indisponible');
+    const role = r.data.role, ref = r.data.ref;
+    currentRole = role; currentPanel = 'dashboard';
+    inp.value = '';
+    if (role === 'eleve') { currentUser = memDB.eleves[ref]; showScreen('screen-eleve'); initEleveSpace(); }
+    else if (role === 'agent') { currentUser = memDB.agents[ref]; showScreen('screen-agent'); initAgentSpace(); }
+    else {
+      currentUser = memDB[role]; showScreen('screen-tech');
+      document.getElementById('tech-role-label').textContent = role === 'tech' ? 'Espace Technicien' : 'Espace Directeur Général';
+      document.getElementById('tech-role-sb').textContent = role === 'tech' ? 'Technicien' : 'Directeur Général';
+      initTechSpace();
+    }
+    lastActivity = Date.now();
+    startPolling();
+  } catch(e) {
+    console.warn(e);
+    err.textContent = '⚠️ Serveur injoignable. Vérifiez la connexion réseau.'; err.classList.add('show');
+  } finally { loginBusy = false; }
+}
+
+document.getElementById('login-code').addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); });
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function doLogoutLocal() {
+  currentUser = null; currentRole = null; currentPanel = 'dashboard';
+  memDB = null; serverSnap = null; serverRev = 0; localVersion++; syncBusy = false; syncDirty = false;
+  stopPolling(); setOffline(false);
+  document.getElementById('login-code').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  pendingMsgFile = null;
+  showScreen('screen-accueil');
+  refreshLockUI();
+}
+function logout() {
+  let patch = null;
+  if (memDB && serverSnap) { try { patch = computePatch(memDB, serverSnap); } catch(e) {} }
+  doLogoutLocal();
+  (async () => { try { if (patch && !isEmptyPatch(patch)) await api('/api/patch', patch); await api('/api/logout', {}); } catch(e) {} })();
+}
+
+// ===================== NOTIFICATIONS =====================
+function showNotif(msg, isError=false) {
+  const n=document.getElementById('notif');
+  n.textContent=msg;
+  n.className='notif show'+(isError?' error':'');
+  setTimeout(()=>n.className='notif',3200);
+}
+function openModal(html) {
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('show'); }
+
+// ===================== HELPERS =====================
+function getMention(moy) {
+  if(moy>=16) return 'Excellent';
+  if(moy>=13) return 'Bien';
+  if(moy>=12) return 'Assez-Bien';
+  if(moy>=10) return 'Passable';
+  return '—';
+}
+function getStatutBadgeClass(statut) {
+  if(statut.includes('Admis')&&statut.includes('1er')) return 'status-admis';
+  if(statut.includes('Admis')) return 'status-admis';
+  if(statut.includes('admissible')||statut.includes('2nd TOUR')) return 'status-admissible';
+  if(statut.includes('Ajourné')) return 'status-ajourne';
+  return 'status-admis';
+}
+function getDossierBadge(status) {
+  if(status==='attente') return '<span class="status-badge status-attente">⏳ En attente</span>';
+  if(status==='traitement') return '<span class="status-badge status-traitement">🔄 En traitement</span>';
+  if(status==='traite') return '<span class="status-badge status-traite">✅ Traité</span>';
+  return '';
+}
+function statCard(label,val,icon,bg,color) {
+  return `<div style="background:${bg};border-radius:12px;padding:20px;text-align:center;box-shadow:var(--shadow);">
+    <div style="font-size:32px;">${icon}</div>
+    <div style="font-size:28px;font-weight:900;color:${color};font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">${val}</div>
+    <div style="font-size:13px;color:${color};font-weight:600;">${label}</div>
+  </div>`;
+}
+function renderNotesTable(notes) {
+  let html=`<table class="notes-table"><thead><tr><th>Matière</th><th>Note /20</th><th>Coefficient</th></tr></thead><tbody>`;
+  notes.forEach(n=>{ if(!n.isMoyenne) html+=`<tr><td>${n.matiere}</td><td>${n.note.toFixed(2)}</td><td>${n.coef}</td></tr>`; });
+  const moy=notes.find(n=>n.isMoyenne);
+  if(moy) html+=`<tr class="avg-row"><td>${moy.matiere}</td><td>${moy.note.toFixed(2)}</td><td>${moy.coef}</td></tr>`;
+  html+=`</tbody></table>`;
+  return html;
+}
+
+// Deadline banner helper
+function getDeadlineBanner(db) {
+  const dl = db.deadlines;
+  let html = '';
+  if(dl && dl.voeuxEleves) {
+    html += `<div class="deadline-banner warning">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div><div class="dl-title">⏰ Délai de soumission des vœux</div><div class="dl-text">Date limite : <strong>${dl.voeuxEleves}</strong></div></div>
+    </div>`;
+  }
+  return html;
+}
+function getAgentDeadlineBanner(db) {
+  const dl = db.deadlines;
+  let html = '';
+  if(dl && dl.traitement) {
+    html += `<div class="deadline-banner info">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div><div class="dl-title">📋 Délai de traitement des dossiers</div><div class="dl-text">Tous les dossiers doivent être traités avant le : <strong>${dl.traitement}</strong></div></div>
+    </div>`;
+  }
+  return html;
+}
+
+// ===================== ESPACE ÉLÈVE =====================
+function initEleveSpace() {
+  const el=currentUser;
+  document.getElementById('eleve-avatar-sb').textContent=(el.prenom[0]+el.nom[0]).toUpperCase();
+  document.getElementById('eleve-name-sb').textContent=el.nom+' '+el.prenom;
+  document.getElementById('eleve-email-sb').textContent=el.email;
+  updateEleveNotifBadge();
+  eleveShowPanel('dashboard');
+}
+
+function updateEleveNotifBadge() {
+  const db=getDB();
+  const el=db.eleves[currentUser.num];
+  const unread=(el.notifications||[]).filter(n=>!n.read).length;
+  const badge=document.getElementById('eleve-notif-badge');
+  if(badge) badge.innerHTML=unread>0?`<span class="notif-badge">${unread}</span>`:'';
+}
+
+function eleveShowPanel(panel) {
+  currentPanel=panel;
+  document.querySelectorAll('#screen-eleve .nav-item').forEach(i=>i.classList.remove('active'));
+  const idx=['dashboard','notifications','notes','voeux','docs','attestation'];
+  const navItems=document.querySelectorAll('#screen-eleve .nav-item');
+  navItems[idx.indexOf(panel)]?.classList.add('active');
+  const db=getDB();
+  const el=db.eleves[currentUser.num];
+  currentUser=el;
+  const content=document.getElementById('eleve-content');
+  if(panel==='dashboard') content.innerHTML=eleveRenderDashboard(el);
+  if(panel==='notifications') { content.innerHTML=eleveRenderNotifications(el); markNotificationsRead(); }
+  if(panel==='notes') content.innerHTML=eleveRenderNotes(el);
+  if(panel==='voeux') content.innerHTML=eleveRenderVoeux(el);
+  if(panel==='docs') content.innerHTML=eleveRenderDocs(el);
+  if(panel==='attestation') content.innerHTML=eleveRenderAttestation(el);
+}
+
+function markNotificationsRead() {
+  const db=getDB();
+  (db.eleves[currentUser.num].notifications||[]).forEach(n=>n.read=true);
+  saveDB(db);
+  updateEleveNotifBadge();
+}
+
+function eleveRenderDashboard(el) {
+  const db=getDB();
+  const initiales=(el.prenom[0]+el.nom[0]).toUpperCase();
+  const blockedBanner=el.blocked?`<div class="blocked-banner">🚫 Votre compte est en lecture seule. Contactez SOSUP pour plus d'informations.</div>`:'';
+  return `
+    ${blockedBanner}
+    ${getDeadlineBanner(db)}
+    <div class="eleve-profile-card">
+      <div class="eleve-photo">${initiales}</div>
+      <div class="eleve-details">
+        <h3>${el.nom} ${el.prenom}</h3>
+        <div class="detail-row"><strong>Numéro de Bac :</strong> ${el.num}</div>
+        <div class="detail-row"><strong>Sexe :</strong> ${el.sexe==='M'?'Masculin':'Féminin'}</div>
+        <div class="detail-row"><strong>Né(e) le :</strong> ${el.naissance} à ${el.lieuNaissance}</div>
+        <div class="detail-row"><strong>Lycée :</strong> ${el.lycee}</div>
+        <div class="detail-row"><strong>Série :</strong> ${el.serie}</div>
+        <div class="detail-row"><strong>Année Bac :</strong> ${el.annee}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div class="card" style="margin:0;">
+        <div class="card-header">
+          <div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div><div class="card-title">Résultat</div><div class="card-subtitle">Baccalauréat ${el.annee}</div></div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:36px;font-weight:900;color:var(--green-mid);font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">${el.moyenneGenerale.toFixed(2)}<span style="font-size:16px;color:var(--gray-mid)">/20</span></div>
+          <div style="margin:8px 0;"><span class="status-badge ${getStatutBadgeClass(el.statut)}">${el.statut}</span></div>
+          <div style="font-size:13px;color:var(--gray-mid);">Mention : <strong style="color:var(--navy);">${el.mention}</strong></div>
+        </div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div class="card-header">
+          <div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg></div>
+          <div><div class="card-title">Dossier</div><div class="card-subtitle">État de traitement</div></div>
+        </div>
+        <div style="text-align:center;padding:10px 0;">
+          ${getDossierBadge(el.dossierStatus)}
+          ${el.voeuxBrouillon&&!el.voeux?'<div style="font-size:12px;color:var(--gold);margin-top:8px;">📝 Brouillon de vœux enregistré</div>':''}
+          ${el.voeux?`<div style="font-size:12px;color:var(--gray-mid);margin-top:10px;">Vœux soumis</div>`:'<div style="font-size:12px;color:var(--gray-mid);margin-top:10px;">Aucun vœu soumis</div>'}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="card-title">Informations importantes</div></div></div>
+      <p style="font-size:13.5px;color:#4a5568;line-height:1.7;">
+        📧 Votre email enregistré : <strong>${el.email}</strong><br>
+        📝 Les revendications via : <a href="mailto:sosup@gmail.com" style="color:var(--green-mid);">sosup@gmail.com</a> (1 revendication autorisée)<br>
+        📄 3 attestations d'inscription/préinscription requises au format PDF ou image.<br>
+        🔒 Une fois vos vœux soumis définitivement, vous ne pouvez plus les modifier.
+      </p>
+    </div>`;
+}
+
+function eleveRenderNotifications(el) {
+  const notifs=(el.notifications||[]).slice().reverse();
+  let html=`<div class="card">
+    <div class="card-header">
+      <div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></div>
+      <div><div class="card-title">Mes notifications</div><div class="card-subtitle">${notifs.length} notification(s)</div></div>
+    </div>`;
+  if(notifs.length===0) {
+    html+='<div style="text-align:center;padding:30px;color:var(--gray-mid);">🔔 Aucune notification pour le moment.</div>';
+  } else {
+    notifs.forEach(n=>{
+      html+=`<div class="notif-item ${n.read?'':'unread'}">
+        <div class="ntitle">${n.title||'Message de SOSUP'}</div>
+        <div class="ntext">${n.text}</div>
+        <div class="ndate">📅 ${n.date} — De : ${n.from||'Agent SOSUP'}</div>
+      </div>`;
+    });
+  }
+  html+='</div>';
+  return html;
+}
+
+function eleveRenderNotes(el) {
+  const db=getDB();
+  let html=`<div class="card">
+    ${getDeadlineBanner(db)}
+    <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><div class="card-title">Mes Notes – Série : ${el.serie}</div><div class="card-subtitle">Baccalauréat ${el.annee}</div></div></div>
+    <h4 style="color:var(--green-deep);margin-bottom:10px;">1er Tour</h4>
+    ${renderNotesTable(el.notes1erTour)}`;
+  if(el.notes2ndTour) { html+=`<h4 style="color:var(--blue-info);margin:18px 0 10px;">2nd Tour</h4>${renderNotesTable(el.notes2ndTour)}`; }
+  html+=`<div style="margin-top:18px;padding:14px;background:#e8f5ee;border-radius:8px;">
+    <strong>Statut final :</strong> <span class="status-badge ${getStatutBadgeClass(el.statut)}">${el.statut}</span>
+    &nbsp;&nbsp;<strong>Mention :</strong> ${el.mention}
+    &nbsp;&nbsp;<strong>Moyenne :</strong> <span style="color:var(--green-deep);font-weight:700;">${el.moyenneGenerale.toFixed(2)}/20</span>
+  </div></div>`;
+  return html;
+}
+
+function eleveRenderVoeux(el) {
+  const db=getDB();
+  const blocked=el.blocked;
+  if(el.voeux) {
+    return `<div class="card">
+      <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5"/></svg></div>
+      <div><div class="card-title">Mes Vœux</div><div class="card-subtitle">${getDossierBadge(el.dossierStatus)}</div></div></div>
+      ${getDeadlineBanner(db)}
+      <div style="background:#fff3cd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#856404;">
+        ⚠️ Vos vœux ont été soumis définitivement. Attendez la réponse des agents SOSUP.
+      </div>
+      <div class="voeu-card"><span class="voeu-label">VOEU G1 – GABON</span><div style="padding-top:6px;"><strong>${el.voeux.g1||'—'}</strong></div></div>
+      <div class="voeu-card"><span class="voeu-label">VOEU G2 – GABON</span><div style="padding-top:6px;"><strong>${el.voeux.g2||'—'}</strong></div></div>
+      <div class="voeu-card"><span class="voeu-label">VOEU EX – ÉTRANGER</span><div style="padding-top:6px;"><strong>${el.voeux.ex||'—'}</strong></div></div>
+      <p style="font-size:12px;color:var(--gray-mid);margin-top:12px;">Seuls les agents SOSUP peuvent modifier vos vœux après soumission.</p>
+    </div>`;
+  }
+
+  const brouillon=el.voeuxBrouillon||{};
+  const isBrouillon=!!el.voeuxBrouillon;
+  const readOnly=blocked?'disabled':'' ;
+
+  return `<div class="card">
+    <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
+    <div><div class="card-title">Formuler mes 3 Vœux</div><div class="card-subtitle">2 au Gabon (G1, G2) + 1 à l'étranger (EX)</div></div></div>
+    ${getDeadlineBanner(db)}
+    ${isBrouillon?'<div style="background:#e8f5ee;border:1px solid var(--green-mid);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--green-deep);">📝 Brouillon enregistré. Vous pouvez modifier avant soumission définitive.</div>':''}
+    <div style="background:#cce5ff;border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#004085;">ℹ️ Vous pouvez sauvegarder un brouillon. Une fois soumis définitivement, plus de modification possible.</div>
+    ${blocked?'<div class="blocked-banner">🚫 Votre compte est en lecture seule. Modification non autorisée.</div>':''}
+    <div class="voeu-card"><span class="voeu-label">VOEU G1 – GABON (1er choix)</span>
+      <div class="form-group" style="margin-top:10px;margin-bottom:0"><input type="text" id="voeu-g1" value="${brouillon.g1||''}" placeholder="Ex: Université Omar Bongo – Licence Informatique" ${readOnly}></div>
+    </div>
+    <div class="voeu-card"><span class="voeu-label">VOEU G2 – GABON (2ème choix)</span>
+      <div class="form-group" style="margin-top:10px;margin-bottom:0"><input type="text" id="voeu-g2" value="${brouillon.g2||''}" placeholder="Ex: USTM – DUT Génie Civil" ${readOnly}></div>
+    </div>
+    <div class="voeu-card"><span class="voeu-label">VOEU EX – ÉTRANGER</span>
+      <div class="form-group" style="margin-top:10px;margin-bottom:0"><input type="text" id="voeu-ex" value="${brouillon.ex||''}" placeholder="Ex: Université Paris-Saclay – Master Sciences" ${readOnly}></div>
+    </div>
+    ${!blocked?`<div class="btn-row">
+      <button class="btn btn-outline" onclick="eleveSaveBrouillon()">💾 Sauvegarder brouillon</button>
+      <button class="btn btn-green" onclick="eleveSubmitVoeux()">✔ Soumettre définitivement</button>
+    </div>`:''}
+  </div>`;
+}
+
+function eleveSaveBrouillon() {
+  const g1=clean(document.getElementById('voeu-g1')?.value.trim());
+  const g2=clean(document.getElementById('voeu-g2')?.value.trim());
+  const ex=clean(document.getElementById('voeu-ex')?.value.trim());
+  const db=getDB();
+  db.eleves[currentUser.num].voeuxBrouillon={g1,g2,ex,dateSave:new Date().toLocaleString('fr-FR')};
+  saveDB(db);
+  currentUser=db.eleves[currentUser.num];
+  showNotif('📝 Brouillon enregistré !');
+  eleveShowPanel('voeux');
+}
+
+function eleveSubmitVoeux() {
+  const g1=clean(document.getElementById('voeu-g1')?.value.trim());
+  const g2=clean(document.getElementById('voeu-g2')?.value.trim());
+  const ex=clean(document.getElementById('voeu-ex')?.value.trim());
+  if(!g1||!g2||!ex){showNotif('Veuillez remplir les 3 vœux.',true);return;}
+  if(!confirm('Confirmer la soumission définitive de vos vœux ? Cette action est irréversible.')) return;
+  const db=getDB();
+  db.eleves[currentUser.num].voeux={g1,g2,ex,dateSubmit:new Date().toLocaleString('fr-FR')};
+  db.eleves[currentUser.num].voeuxBrouillon=null;
+  db.eleves[currentUser.num].dossierStatus='traitement';
+  db.messages.push({
+    id:Date.now(),from:'system',fromLabel:'SYSTÈME',to:'agents',toLabel:'Agents SOSUP',
+    text:`L'élève ${currentUser.nom} ${currentUser.prenom} (N° ${currentUser.num}) a soumis ses 3 vœux d'orientation.`,
+    date:new Date().toLocaleString('fr-FR'),read:false,fichier:null
+  });
+  saveDB(db);
+  currentUser=db.eleves[currentUser.num];
+  showNotif('✅ Vœux soumis avec succès !');
+  eleveShowPanel('voeux');
+}
+
+function eleveRenderDocs(el) {
+  const db=getDB();
+  const locked=el.voeux!==null;
+  const blocked=el.blocked;
+  let html=`<div class="card">
+    <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+    <div><div class="card-title">Attestations d'inscription / préinscription</div><div class="card-subtitle">3 attestations requises (PDF ou image)</div></div></div>
+    ${getDeadlineBanner(db)}
+    ${locked?'<div style="background:#fff3cd;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#856404;">⚠️ Dossier soumis – suppression des documents non autorisée.</div>':''}
+    <p style="font-size:13px;color:#4a5568;margin-bottom:16px;">Veuillez joindre vos <strong>3 attestations d'inscription ou de préinscription</strong> (1 par vœu). Format accepté : PDF, JPG, PNG.</p>`;
+  if(el.docs.length>0) {
+    el.docs.forEach((d,i)=>{
+      html+=`<div class="file-item">
+        <div class="file-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+        <div class="file-info"><div class="fname">${d.nom}</div><div class="fmeta">${d.type} – ${d.date}</div></div>
+        <button class="btn btn-sm btn-outline" onclick="eleveViewDoc(${i})">👁 Voir</button>
+        ${!locked&&!blocked?`<button class="btn btn-sm btn-red" onclick="eleveDeleteDoc(${i})">🗑</button>`:''}
+      </div>`;
+    });
+  } else {
+    html+='<p style="color:var(--gray-mid);font-size:13px;margin-bottom:16px;">Aucune attestation téléversée.</p>';
+  }
+  if(!locked&&!blocked&&el.docs.length<3) {
+    html+=`<div class="upload-zone" onclick="document.getElementById('doc-upload').click()">
+      <svg width="40" height="40" fill="none" stroke="var(--gray-mid)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+      <p>Ajouter une attestation d'inscription / préinscription<br><small>(PDF, JPG, PNG – max 3)</small></p>
+    </div>
+    <input type="file" id="doc-upload" style="display:none;" accept=".pdf,.jpg,.jpeg,.png" onchange="eleveUploadDoc(event)">`;
+  } else if(!locked&&!blocked) {
+    html+='<p style="color:var(--green-mid);font-weight:600;font-size:13px;">✅ 3 attestations téléversées.</p>';
+  }
+  html+='</div>';
+  return html;
+}
+
+function eleveDeleteDoc(i) {
+  if(!confirm('Supprimer ce document ?')) return;
+  const db=getDB();
+  db.eleves[currentUser.num].docs.splice(i,1);
+  saveDB(db);
+  currentUser=db.eleves[currentUser.num];
+  showNotif('Document supprimé.');
+  eleveShowPanel('docs');
+}
+
+async function eleveViewDoc(i) {
+  const db=getDB();
+  const doc=db.eleves[currentUser.num].docs[i];
+  const du=await loadDocData(doc);
+  if(!du){showNotif('Aperçu non disponible.',true);return;}
+  openModal(`<h3>📄 ${doc.nom}</h3>
+    <div style="margin-top:14px;text-align:center;">
+      ${doc.type.includes('image')?`<img src="${du}" style="max-width:100%;border-radius:8px;">`:`<iframe src="${du}" style="width:100%;height:400px;border:none;border-radius:8px;"></iframe>`}
+    </div>
+    <div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">⬇ Télécharger</a></div>`);
+}
+
+function eleveUploadDoc(event) {
+  const file=event.target.files[0];
+  if(!file) return;
+  const allowed=['application/pdf','image/jpeg','image/jpg','image/png'];
+  if(!allowed.includes(file.type)){showNotif('Format non accepté.',true);return;}
+  if(file.size>MAX_FILE){showNotif('Fichier trop volumineux (2 Mo maximum).',true);event.target.value='';return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const db=getDB();
+    db.eleves[currentUser.num].docs.push({nom:clean(file.name),type:file.type,date:new Date().toLocaleDateString('fr-FR'),dataUrl:e.target.result});
+    if(!saveDB(db)){ db.eleves[currentUser.num].docs.pop(); saveDB(db); showNotif('Espace de stockage plein : fichier non enregistré.',true); return; }
+    currentUser=db.eleves[currentUser.num];
+    showNotif('✅ Attestation téléversée !');
+    eleveShowPanel('docs');
+  };
+  reader.readAsDataURL(file);
+}
+
+function eleveRenderAttestation(el) {
+  if(!el.attestation) {
+    return `<div class="card">
+      <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+      <div><div class="card-title">Attestation d'Orientation</div></div></div>
+      <div style="text-align:center;padding:40px 0;">
+        <div style="font-size:48px;margin-bottom:12px;">📋</div>
+        <p style="color:var(--gray-mid);font-size:14px;">Votre attestation n'est pas encore disponible.<br>Elle sera délivrée après traitement de votre dossier.</p>
+        <div style="margin-top:16px;">${getDossierBadge(el.dossierStatus)}</div>
+      </div>
+    </div>`;
+  }
+  return `<div class="card">
+    <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+    <div><div class="card-title">Attestation d'Orientation</div><div class="card-subtitle" style="color:var(--green-mid);">✅ Disponible</div></div></div>
+    <div style="background:#d4edda;border-radius:8px;padding:14px 18px;margin-bottom:18px;">
+      <strong style="color:#155724;">🎉 Votre attestation a été émise !</strong><br>
+      <span style="font-size:13px;color:#155724;">Orientation : <strong>${el.attestation.orientation}</strong></span><br>
+      <span style="font-size:12px;color:#155724;">Émise le : ${el.attestation.dateEmission} par ${el.attestation.agentNom}</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="eleveViewAttestation()">👁 Visualiser</button>
+      <button class="btn btn-gold" onclick="eleveDownloadAttestation()">⬇ Télécharger</button>
+    </div>
+  </div>`;
+}
+
+function eleveViewAttestation() {
+  const db=getDB(); const el=db.eleves[currentUser.num];
+  const html=generateAttestationHTML(el);
+  openModal(`<h3>📄 Attestation d'Orientation</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="eleveDownloadAttestation()">⬇ Télécharger</button></div>`);
+}
+function eleveDownloadAttestation() { const db=getDB(); downloadAttestationPDF(db.eleves[currentUser.num]); }
+
+// ===================== ESPACE AGENT =====================
+function initAgentSpace() {
+  const a=currentUser;
+  const initiales=a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('agent-avatar-sb').textContent=initiales;
+  document.getElementById('agent-name-sb').textContent=a.nom;
+  document.getElementById('agent-presence-sb').textContent='🟢 Connecté maintenant';
+  agentShowPanel('dashboard');
+  const db=getDB();
+  const unread=db.messages.filter(m=>(m.to==='agents'||m.to===a.code)&&!m.read);
+  if(unread.length>0) {
+    const b=document.getElementById('agent-msg-badge');
+    b.style.display='block';
+    b.textContent=`💬 ${unread.length} message(s)`;
+  }
+}
+
+function agentShowPanel(panel) {
+  currentPanel=panel;
+  document.querySelectorAll('#screen-agent .nav-item').forEach(i=>i.classList.remove('active'));
+  const map={dashboard:0,eleves:1,messages:2,xgest:3};
+  const navItems=document.querySelectorAll('#screen-agent .nav-item');
+  if(map[panel]!==undefined) navItems[map[panel]]?.classList.add('active');
+  const content=document.getElementById('agent-content');
+  const db=getDB();
+  if(panel==='dashboard') content.innerHTML=agentRenderDashboard(db);
+  if(panel==='eleves') content.innerHTML=agentRenderEleves(db);
+  if(panel==='messages') content.innerHTML=renderMessages(db,'agent');
+  if(panel==='xgest') content.innerHTML=renderXGEST();
+}
+
+function agentRenderDashboard(db) {
+  const eleves=Object.values(db.eleves);
+  const nbTraitement=eleves.filter(e=>e.dossierStatus==='traitement').length;
+  const nbTraite=eleves.filter(e=>e.dossierStatus==='traite').length;
+  const nbAttente=eleves.filter(e=>e.dossierStatus==='attente').length;
+  return `<h2 style="font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--navy);margin-bottom:20px;">Tableau de bord Agent</h2>
+    ${getAgentDeadlineBanner(db)}
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+      ${statCard('En attente',nbAttente,'⏳','#fff3cd','#856404')}
+      ${statCard('En traitement',nbTraitement,'🔄','#cce5ff','#004085')}
+      ${statCard('Dossiers traités',nbTraite,'✅','#d4edda','#155724')}
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Actions rapides</div></div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="agentShowPanel('eleves')">📂 Dossiers élèves</button>
+        <button class="btn btn-gold" onclick="agentShowPanel('messages')">💬 Messagerie</button>
+      </div>
+    </div>`;
+}
+
+function agentRenderEleves(db) {
+  const eleves=Object.values(db.eleves);
+  let html=`<div class="card"><div class="card-header"><div class="card-title">Dossiers des élèves</div><div class="card-subtitle">${eleves.length} élève(s)</div></div>`;
+  eleves.forEach(el=>{
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm">${el.prenom[0]}${el.nom[0]}</div>
+      <div class="agent-info">
+        <div class="aname">${el.nom} ${el.prenom} ${el.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="arole">N° ${el.num} | ${el.serie} | ${getDossierBadge(el.dossierStatus)}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">👁 Voir</button>
+        <button class="btn btn-sm btn-green" onclick="agentEditVoeux('${el.num}')">✏️ Vœux</button>
+        <button class="btn btn-sm btn-gold" onclick="agentSendAttestation('${el.num}')">📤 Attestation</button>
+        ${el.attestation?`<button class="btn btn-sm btn-outline" onclick="agentViewAttestationAgent('${el.num}')">📄 Voir att.</button><button class="btn btn-sm btn-outline" onclick="agentDownloadAttestation('${el.num}')">⬇ PDF</button><button class="btn btn-sm btn-red" onclick="agentDeleteAttestation('${el.num}')">🗑</button>`:''}
+        <button class="btn btn-sm btn-blue" onclick="agentSendRemarque('${el.num}')">💬 Remarque</button>
+        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">📎 Docs(${el.docs.length})</button>`:''}
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+function agentViewAttestationAgent(num) {
+  const db=getDB(); const el=db.eleves[num];
+  if(!el.attestation){showNotif('Aucune attestation disponible.',true);return;}
+  const html=generateAttestationHTML(el);
+  openModal(`<h3>📄 Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="agentDownloadAttestation('${num}');closeModal()">⬇ Télécharger</button></div>`);
+}
+function agentDownloadAttestation(num) { const db=getDB(); downloadAttestationPDF(db.eleves[num]); }
+
+function agentSendRemarque(num) {
+  const db=getDB(); const el=db.eleves[num];
+  openModal(`<h3>💬 Envoyer une remarque à ${el.nom} ${el.prenom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Titre</label><input type="text" id="rq-title" placeholder="Ex: Mise à jour de votre dossier"></div>
+    <div class="form-group"><label>Remarque / Message</label><textarea id="rq-text" placeholder="Écrivez votre remarque..." rows="4"></textarea></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="agentConfirmRemarque('${num}')">📤 Envoyer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button></div>`);
+}
+function agentConfirmRemarque(num) {
+  const title=clean(document.getElementById('rq-title').value.trim());
+  const text=clean(document.getElementById('rq-text').value.trim());
+  if(!text){showNotif('Rédigez un message.',true);return;}
+  const db=getDB();
+  if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
+  db.eleves[num].notifications.push({
+    id:Date.now(),title:title||'Remarque de l\'agent',text,
+    from:currentUser.nom,date:new Date().toLocaleString('fr-FR'),read:false
+  });
+  saveDB(db);
+  closeModal();
+  showNotif('✅ Remarque envoyée à l\'élève !');
+}
+
+function agentViewDocs(num) {
+  const db=getDB(); const el=db.eleves[num];
+  let html=`<h3>📎 Documents de ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;">`;
+  if(el.docs.length===0) html+='<p style="color:var(--gray-mid);">Aucun document.</p>';
+  el.docs.forEach((d,i)=>{
+    html+=`<div class="file-item">
+      <div class="file-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+      <div class="file-info"><div class="fname">${d.nom}</div><div class="fmeta">${d.date}</div></div>
+      <button class="btn btn-sm btn-outline" onclick="agentViewDocSingle('${num}',${i})">👁</button>
+      <button class="btn btn-sm btn-red" onclick="agentDeleteDocEleve('${num}',${i})">🗑</button>
+    </div>`;
+  });
+  html+='</div>';
+  openModal(html);
+}
+
+function agentDeleteDocEleve(num,i) {
+  if(!confirm('Supprimer ce document ?')) return;
+  const db=getDB();
+  db.eleves[num].docs.splice(i,1);
+  saveDB(db);
+  closeModal();
+  showNotif('Document supprimé.');
+  agentShowPanel('eleves');
+}
+
+async function agentViewDocSingle(num,i) {
+  const db=getDB(); const doc=db.eleves[num].docs[i];
+  const du=await loadDocData(doc);
+  if(!du){showNotif('Document non disponible.',true);return;}
+  closeModal();
+  openModal(`<h3>📄 ${doc.nom}</h3><div style="margin-top:14px;">${doc.type.includes('image')?`<img src="${du}" style="max-width:100%;border-radius:8px;">`:`<iframe src="${du}" style="width:100%;height:380px;border:none;border-radius:8px;"></iframe>`}</div><div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">⬇ Télécharger</a></div>`);
+}
+
+function agentViewEleve(num) {
+  const db=getDB(); const el=db.eleves[num];
+  let html=`<h3>Dossier : ${el.nom} ${el.prenom}</h3>
+    <div style="margin:14px 0;line-height:1.8;">
+      <strong>Nom :</strong> ${el.nom} | <strong>Prénom :</strong> ${el.prenom}<br>
+      <strong>Sexe :</strong> ${el.sexe} | <strong>N° Bac :</strong> ${el.num}<br>
+      <strong>Série :</strong> ${el.serie} – Année ${el.annee}<br>
+      <strong>Né(e) le :</strong> ${el.naissance} à ${el.lieuNaissance}<br>
+      <strong>Lycée :</strong> ${el.lycee} | <strong>Email :</strong> ${el.email}<br>
+      <strong>Statut :</strong> ${el.statut} | <strong>Mention :</strong> ${el.mention}
+    </div>
+    <h4 style="color:var(--green-deep);margin-bottom:8px;">Notes 1er Tour</h4>
+    ${renderNotesTable(el.notes1erTour)}
+    ${el.notes2ndTour?`<h4 style="color:var(--blue-info);margin:14px 0 8px;">Notes 2nd Tour</h4>${renderNotesTable(el.notes2ndTour)}`:''}
+    ${el.voeux?`<h4 style="margin:14px 0 8px;">Vœux soumis</h4><p><strong>G1:</strong> ${el.voeux.g1}</p><p><strong>G2:</strong> ${el.voeux.g2}</p><p><strong>EX:</strong> ${el.voeux.ex}</p>`:'<p style="color:var(--gray-mid);">Aucun vœu soumis.</p>'}`;
+  openModal(html);
+}
+
+function agentEditVoeux(num) {
+  const db=getDB(); const el=db.eleves[num];
+  openModal(`<h3>✏️ Modifier les vœux – ${el.nom} ${el.prenom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Vœu G1 (Gabon)</label><input type="text" id="ag-g1" value="${el.voeux?.g1||''}"></div>
+    <div class="form-group"><label>Vœu G2 (Gabon)</label><input type="text" id="ag-g2" value="${el.voeux?.g2||''}"></div>
+    <div class="form-group"><label>Vœu EX (Étranger)</label><input type="text" id="ag-ex" value="${el.voeux?.ex||''}"></div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="agentSaveVoeux('${num}')">💾 Enregistrer</button>
+      <button class="btn btn-outline" onclick="agentDeleteVoeux('${num}')">🗑 Supprimer</button>
+    </div>`);
+}
+function agentSaveVoeux(num) {
+  const g1=clean(document.getElementById('ag-g1').value.trim());
+  const g2=clean(document.getElementById('ag-g2').value.trim());
+  const ex=clean(document.getElementById('ag-ex').value.trim());
+  const db=getDB();
+  db.eleves[num].voeux={g1,g2,ex,dateSubmit:new Date().toLocaleString('fr-FR')};
+  db.eleves[num].dossierStatus='traitement';
+  saveDB(db); closeModal(); showNotif('✅ Vœux mis à jour !'); agentShowPanel('eleves');
+}
+function agentDeleteVoeux(num) {
+  if(!confirm('Supprimer les vœux ?')) return;
+  const db=getDB();
+  db.eleves[num].voeux=null; db.eleves[num].dossierStatus='attente';
+  saveDB(db); closeModal(); showNotif('Vœux supprimés.'); agentShowPanel('eleves');
+}
+
+function agentSendAttestation(num) {
+  const db=getDB(); const el=db.eleves[num];
+  if(el.attestation){showNotif('Attestation déjà envoyée. Supprimez d\'abord.',true);return;}
+  openModal(`<h3>📤 Envoyer l'attestation – ${el.nom} ${el.prenom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Orientation finale</label><input type="text" id="att-orient" value="${el.voeux?.g1||''}" placeholder="Orientation attribuée"></div>
+    <div class="form-group"><label>Remarques (optionnel)</label><textarea id="att-note" placeholder="Notes..."></textarea></div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="agentConfirmSendAttestation('${num}')">📤 Envoyer</button>
+      <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
+    </div>`);
+}
+function agentConfirmSendAttestation(num) {
+  const orient=clean(document.getElementById('att-orient').value.trim());
+  const note=clean(document.getElementById('att-note').value.trim());
+  if(!orient){showNotif('Indiquez l\'orientation finale.',true);return;}
+  const db=getDB();
+  db.eleves[num].attestation={
+    orientation:orient,remarques:note,agentNom:currentUser.nom,agentCode:currentUser.code,
+    dateEmission:new Date().toLocaleString('fr-FR'),signature:generateSignature(currentUser.nom)
+  };
+  db.eleves[num].dossierStatus='traite';
+  // Notify student
+  if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
+  db.eleves[num].notifications.push({
+    id:Date.now(),title:'🎉 Attestation d\'orientation disponible',
+    text:`Votre attestation d'orientation a été émise. Orientation attribuée : ${orient}`,
+    from:currentUser.nom,date:new Date().toLocaleString('fr-FR'),read:false
+  });
+  saveDB(db); closeModal(); showNotif('✅ Attestation envoyée !'); agentShowPanel('eleves');
+}
+function agentDeleteAttestation(num) {
+  if(!confirm('Supprimer l\'attestation ?')) return;
+  const db=getDB();
+  db.eleves[num].attestation=null; db.eleves[num].dossierStatus='traitement';
+  saveDB(db); showNotif('Attestation supprimée.'); agentShowPanel('eleves');
+}
+
+// ===================== ATTESTATION PDF =====================
+function generateSignature(nom) {
+  const initiales=nom.split(' ').map(w=>w[0]).join('').substring(0,3);
+  return `${initiales}${Math.floor(Math.random()*9000+1000)}`;
+}
+
+function generateAttestationHTML(el) {
+  const db=getDB();
+  const now=el.attestation?.dateEmission||new Date().toLocaleString('fr-FR');
+  const agent=el.attestation?.agentNom||'—';
+  const orientation=el.attestation?.orientation||'—';
+  const sigAgent=el.attestation?.signature||'—';
+  const sigDir='LJFS-'+Math.floor(Math.random()*9000+1000);
+  const dirNom=db.directeur.nom;
+  return `<!DOCTYPE html><html><head><meta charset='UTF-8'>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Source Sans 3',Arial,sans-serif;background:#f0f4f0;min-height:100vh;padding:30px;}
+    .page{max-width:740px;margin:0 auto;background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.18);}
+    .header-top{background:linear-gradient(135deg,#0a5c36 0%,#0d1f3c 60%,#1a8754 100%);padding:32px 40px;position:relative;overflow:hidden;}
+    .header-top::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,162,39,0.12);}
+    .header-top::before{content:'';position:absolute;bottom:-60px;left:20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.04);}
+    .logo-area{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+    .logo-box{width:56px;height:56px;background:#c9a227;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0d1f3c;flex-shrink:0;}
+    .logo-text-h{color:white;}
+    .logo-abbr{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:4px;color:#f0c444;}
+    .logo-full{font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px;}
+    .doc-title{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:900;color:white;text-align:center;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1;}
+    .doc-subtitle{font-size:12px;color:rgba(255,255,255,0.65);text-align:center;margin-top:4px;position:relative;z-index:1;}
+    .year-badge{display:inline-block;background:rgba(201,162,39,0.3);border:1px solid rgba(201,162,39,0.5);border-radius:20px;padding:4px 16px;font-size:12px;color:#f0c444;margin-top:8px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:700;}
+    .gold-bar{height:5px;background:linear-gradient(90deg,#c9a227,#f0c444,#c9a227);}
+    .body{padding:32px 40px;}
+    .certif-text{font-size:13px;color:#4a5568;text-align:center;margin-bottom:24px;font-style:italic;}
+    .profile-section{display:flex;gap:20px;background:linear-gradient(135deg,#0a5c36,#0d1f3c);border-radius:12px;padding:20px 24px;color:white;margin-bottom:24px;}
+    .profile-initials{width:64px;height:64px;border-radius:50%;background:#c9a227;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0d1f3c;flex-shrink:0;}
+    .profile-info h3{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:900;letter-spacing:0.5px;}
+    .profile-detail{font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;}
+    .profile-detail strong{color:#f0c444;}
+    .section-title{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0a5c36;text-transform:uppercase;letter-spacing:1.5px;border-left:4px solid #c9a227;padding-left:10px;margin:22px 0 12px;}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
+    .info-cell{background:#f5f7f2;border-radius:8px;padding:10px 14px;border-left:3px solid #e8ede4;}
+    .info-cell label{display:block;font-size:10px;color:#9aab92;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
+    .info-cell span{font-size:13.5px;color:#0d1f3c;font-weight:700;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th{background:#0a5c36;color:white;padding:9px 14px;text-align:left;font-size:11.5px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:0.5px;}
+    td{padding:9px 14px;border-bottom:1px solid #e8ede4;}
+    tr:nth-child(even) td{background:#f9fafb;}
+    .avg-row td{background:#e8f5ee!important;font-weight:700;color:#0a5c36;}
+    .orientation-box{background:linear-gradient(135deg,#0a5c36,#1a8754);border-radius:12px;padding:20px 24px;margin:22px 0;text-align:center;position:relative;overflow:hidden;}
+    .orientation-box::before{content:'🎓';position:absolute;top:-10px;right:14px;font-size:60px;opacity:0.12;}
+    .o-label{font-size:12px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px;}
+    .o-value{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:900;color:#f0c444;margin-top:8px;line-height:1.3;}
+    .voeux-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
+    .voeu-tag{background:#0a5c36;color:white;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+    .voeu-val{font-size:13px;color:#0d1f3c;font-weight:600;}
+    .meta-row{background:#f5f7f2;border-radius:8px;padding:12px 16px;font-size:12px;color:#4a5568;margin-bottom:20px;}
+    .signatures{display:flex;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:2px solid #e8ede4;}
+    .sig-box{text-align:center;width:44%;}
+    .sig-role{font-size:11px;color:#9aab92;text-transform:uppercase;letter-spacing:1px;}
+    .sig-name{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0d1f3c;margin-top:4px;}
+    .sig-code{font-family:monospace;font-size:14px;color:#0a5c36;font-weight:700;margin:14px 0 8px;background:#e8f5ee;border-radius:6px;padding:6px 12px;display:inline-block;}
+    .sig-line{border-top:1.5px solid #0a5c36;padding-top:6px;font-size:11px;color:#9aab92;}
+    .footer{background:#0d1f3c;padding:14px 24px;text-align:center;font-size:11px;color:rgba(255,255,255,0.45);}
+    .footer a{color:#c9a227;}
+    .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:80px;color:rgba(10,92,54,0.04);font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;pointer-events:none;z-index:0;letter-spacing:8px;}
+  </style></head><body>
+  <div class="watermark">SOSUP</div>
+  <div class="page">
+    <div class="header-top">
+      <div class="logo-area">
+        <div class="logo-box">S</div>
+        <div class="logo-text-h">
+          <div class="logo-abbr">SOSUP</div>
+          <div class="logo-full">Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</div>
+        </div>
+      </div>
+      <div class="doc-title">Attestation d'Orientation</div>
+      <div class="doc-subtitle">Document officiel et certifié</div>
+      <div style="text-align:center;"><div class="year-badge">Baccalauréat ${el.annee}</div></div>
+    </div>
+    <div class="gold-bar"></div>
+    <div class="body">
+      <p class="certif-text">Le Directeur Général du SOSUP certifie que le/la candidat(e) ci-dessous a été dûment orienté(e) :</p>
+      <div class="profile-section">
+        <div class="profile-initials">${(el.prenom[0]+el.nom[0]).toUpperCase()}</div>
+        <div class="profile-info">
+          <h3>${el.nom} ${el.prenom}</h3>
+          <div class="profile-detail"><strong>N° Bac :</strong> ${el.num} &nbsp;|&nbsp; <strong>Série :</strong> ${el.serie}</div>
+          <div class="profile-detail"><strong>Lycée :</strong> ${el.lycee}</div>
+          <div class="profile-detail" style="margin-top:8px;"><span style="background:rgba(255,255,255,0.15);border-radius:20px;padding:3px 12px;font-size:12px;">${el.statut}</span> &nbsp; Mention : <strong style="color:#f0c444;">${el.mention}</strong> &nbsp; Moy : <strong style="color:#f0c444;">${el.moyenneGenerale.toFixed(2)}/20</strong></div>
+        </div>
+      </div>
+      <div class="section-title">Informations personnelles</div>
+      <div class="info-grid">
+        <div class="info-cell"><label>Sexe</label><span>${el.sexe==='M'?'Masculin':'Féminin'}</span></div>
+        <div class="info-cell"><label>Date de naissance</label><span>${el.naissance}</span></div>
+        <div class="info-cell"><label>Lieu de naissance</label><span>${el.lieuNaissance}</span></div>
+        <div class="info-cell"><label>Année du bac</label><span>${el.annee}</span></div>
+      </div>
+      <div class="section-title">Notes obtenues</div>
+      <table><thead><tr><th>Matière</th><th>Note /20</th><th>Coef.</th></tr></thead><tbody>
+        ${el.notes1erTour.filter(n=>!n.isMoyenne).map(n=>`<tr><td>${n.matiere}</td><td>${n.note.toFixed(2)}</td><td>${n.coef}</td></tr>`).join('')}
+        <tr class="avg-row"><td>Moyenne Générale</td><td>${el.moyenneGenerale.toFixed(2)}</td><td>—</td></tr>
+      </tbody></table>
+      ${el.voeux?`<div class="section-title">Vœux formulés</div>
+        <div class="voeux-row"><div class="voeu-tag">G1</div><div class="voeu-val">${el.voeux.g1}</div></div>
+        <div class="voeux-row"><div class="voeu-tag">G2</div><div class="voeu-val">${el.voeux.g2}</div></div>
+        <div class="voeux-row"><div class="voeu-tag">EX</div><div class="voeu-val">${el.voeux.ex}</div></div>`:''}
+      <div class="orientation-box">
+        <div class="o-label">Orientation Finale Attribuée</div>
+        <div class="o-value">${orientation}</div>
+      </div>
+      <div class="meta-row">📅 Émis le : <strong>${now}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 👔 Agent traitant : <strong>${agent}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 🏛 Directeur : <strong>${dirNom}</strong></div>
+      <div class="signatures">
+        <div class="sig-box">
+          <div class="sig-role">L'Agent Traitant</div>
+          <div class="sig-name">${agent}</div>
+          <div class="sig-code">${sigAgent}</div>
+          <div class="sig-line">${agent}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-role">Le Directeur Général</div>
+          <div class="sig-name">M. ${dirNom}</div>
+          <div class="sig-code">${sigDir}</div>
+          <div class="sig-line">M. ${dirNom}</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">SOSUP – <a href="mailto:sosup@gmail.com">sosup@gmail.com</a> &nbsp;|&nbsp; Ce document est officiel et certifié par le SOSUP.</div>
+  </div>
+  </body></html>`;
+}
+
+function downloadAttestationPDF(el) {
+  const html=generateAttestationHTML(el);
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`Attestation_${el.nom}_${el.prenom}_${el.num}.html`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  showNotif('✅ Attestation téléchargée !');
+}
+
+// ===================== MESSAGES =====================
+function renderMessages(db, role) {
+  const isAdmin=(role==='tech'||role==='directeur');
+  const allAgents=Object.values(db.agents).map(a=>({code:a.code,name:a.nom}));
+  const allEleves=Object.values(db.eleves).map(e=>({num:e.num,name:e.nom+' '+e.prenom}));
+
+  // Who can see what
+  let msgs=[];
+  if(role==='agent') {
+    msgs=db.messages.filter(m=>m.to==='agents'||m.to===currentUser.code||m.from===currentUser.code);
+    db.messages.forEach(m=>{ if(m.to==='agents'||m.to===currentUser.code) m.read=true; });
+    saveDB(db);
+  } else if(isAdmin) {
+    msgs=db.messages;
+  }
+
+  const myCode=currentUser.code||(role==='tech'?db.tech.code:db.directeur.code);
+
+  let recipientOptions='';
+  if(isAdmin) {
+    recipientOptions+=`<option value="agents">Tous les agents</option>`;
+    allAgents.forEach(a=>{ recipientOptions+=`<option value="${a.code}">${a.name}</option>`; });
+    allEleves.forEach(e=>{ recipientOptions+=`<option value="eleve_${e.num}">${e.name} (élève)</option>`; });
+  } else {
+    recipientOptions='<option value="agents">Technicien / Directeur</option>';
+  }
+
+  let html=`<div class="card">
+    <div class="card-header"><div class="card-title">💬 Messagerie Interne SOSUP</div><div class="card-subtitle">Communication entre membres du SOSUP</div></div>
+    <div class="msg-container">
+      <div class="msg-list" id="msg-list">`;
+
+  if(msgs.length===0) { html+='<p style="color:var(--gray-mid);font-size:13px;text-align:center;padding:20px;">Aucun message.</p>'; }
+  else {
+    msgs.forEach(m=>{
+      const isSent=m.from===myCode||m.from===(role==='tech'?'tech':role==='directeur'?'directeur':currentUser.code);
+      html+=`<div><div class="msg-bubble ${isSent?'sent':'received'}">
+        <div>${m.text}</div>
+        ${m.fichier?`<div style="margin-top:6px;"><a href="#" ${m.fichier.blob?`onclick="downloadMsgFile('${m.fichier.blob}');return false;"`:`onclick="return false;"`} style="color:inherit;font-size:12px;">📎 ${m.fichier.nom}</a></div>`:''}
+        <div class="msg-meta">${m.fromLabel} → ${m.toLabel} · ${m.date}</div>
+      </div></div>`;
+    });
+  }
+
+  html+=`</div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <select id="msg-recipient" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--gray-light);font-size:13px;outline:none;">
+          ${recipientOptions}
+        </select>
+      </div>
+      <div class="msg-input-row">
+        <input type="text" id="msg-input" placeholder="Écrire un message...">
+        <label style="cursor:pointer;" title="Joindre un fichier">
+          <span style="background:var(--gray-light);border-radius:8px;padding:8px 12px;font-size:13px;">📎</span>
+          <input type="file" id="msg-file" style="display:none;" onchange="previewMsgFile(event)">
+        </label>
+        <button class="btn btn-green" onclick="sendMessage('${role}')">Envoyer ▶</button>
+      </div>
+      <div id="msg-file-preview" style="font-size:12px;color:var(--green-mid);margin-top:4px;"></div>
+    </div>
+  </div>`;
+  return html;
+}
+
+let pendingMsgFile=null;
+function previewMsgFile(event) {
+  const file=event.target.files[0]; if(!file) return;
+  if(file.size>MAX_FILE){showNotif('Fichier trop volumineux (2 Mo maximum).',true);event.target.value='';return;}
+  const reader=new FileReader();
+  reader.onload=e=>{ pendingMsgFile={nom:clean(file.name),type:clean(file.type),dataUrl:e.target.result}; const p=document.getElementById('msg-file-preview'); if(p) p.textContent='📎 '+file.name; };
+  reader.readAsDataURL(file);
+}
+function sendMessage(role) {
+  const input=document.getElementById('msg-input');
+  const text=clean(input?.value.trim());
+  if(!text&&!pendingMsgFile){showNotif('Entrez un message.',true);return;}
+  const db=getDB();
+  const recipSel=document.getElementById('msg-recipient');
+  const recipVal=recipSel?recipSel.value:'agents';
+  let toLabel='Agents SOSUP';
+  if(recipVal==='agents') toLabel='Tous les agents';
+  else if(recipVal.startsWith('eleve_')) { const num=recipVal.replace('eleve_',''); toLabel='Élève '+num; }
+  else { const ag=db.agents[recipVal]; if(ag) toLabel=ag.nom; }
+
+  let fromCode=currentUser.code||(role==='tech'?'tech':'directeur');
+  let fromLabel=currentUser.nom;
+
+  // If sending to an eleve, also push notification
+  if(recipVal.startsWith('eleve_')) {
+    const num=recipVal.replace('eleve_','');
+    if(db.eleves[num]) {
+      if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
+      db.eleves[num].notifications.push({
+        id:Date.now(),title:'📩 Message de SOSUP',text:text||'(fichier joint)',
+        from:fromLabel,date:new Date().toLocaleString('fr-FR'),read:false
+      });
+    }
+  }
+
+  db.messages.push({
+    id:Date.now(),from:fromCode,fromLabel,to:recipVal,toLabel,
+    text:text||'(fichier joint)',date:new Date().toLocaleString('fr-FR'),read:false,fichier:pendingMsgFile
+  });
+  pendingMsgFile=null; saveDB(db);
+  if(input) input.value='';
+  const prev=document.getElementById('msg-file-preview'); if(prev) prev.textContent='';
+  showNotif('Message envoyé !');
+  if(role==='agent') agentShowPanel('messages'); else techShowPanel('messages');
+}
+
+// ===================== XGEST =====================
+function renderXGEST() {
+  return `<div class="card">
+    <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></div>
+    <div><div class="card-title">Import XGEST – Ministère de l'Éducation</div><div class="card-subtitle">Importer des données depuis le site XGEST</div></div></div>
+    <div style="background:#fff3cd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#856404;">⚠️ Récupère les données depuis le portail XGEST du Ministère de l'Éducation Nationale du Gabon.</div>
+    <div class="form-group"><label>URL XGEST ou code établissement</label><input type="text" placeholder="Ex: https://xgest.education.gouv.ga/..."></div>
+    <div class="form-group"><label>Type de diplôme</label><select><option>Baccalauréat</option><option>BEPC</option><option>CEP</option></select></div>
+    <div class="form-group"><label>Année scolaire</label><input type="text" value="2026"></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="showNotif('Connexion XGEST simulée.')">🔗 Connecter et Importer</button></div>
+  </div>`;
+}
+
+// ===================== ESPACE TECH/DIRECTEUR =====================
+function initTechSpace() {
+  const u=currentUser;
+  document.getElementById('tech-avatar-sb').textContent=u.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('tech-name-sb').textContent=u.nom;
+  techShowPanel('dashboard');
+}
+
+function techShowPanel(panel) {
+  currentPanel=panel;
+  document.querySelectorAll('#screen-tech .nav-item').forEach(i=>i.classList.remove('active'));
+  const map={dashboard:0,agents:1,eleves:2,deadlines:3,presence:4,reset:5,messages:6,xgest:7,orientations:8,reclamations:9,config:10};
+  const navItems=document.querySelectorAll('#screen-tech .nav-item');
+  if(map[panel]!==undefined) navItems[map[panel]]?.classList.add('active');
+  const content=document.getElementById('tech-content');
+  const db=getDB();
+  if(panel==='dashboard') content.innerHTML=techRenderDashboard(db);
+  if(panel==='agents') content.innerHTML=techRenderAgents(db);
+  if(panel==='eleves') content.innerHTML=techRenderEleves(db);
+  if(panel==='deadlines') content.innerHTML=techRenderDeadlines(db);
+  if(panel==='presence') content.innerHTML=techRenderPresence(db);
+  if(panel==='reset') content.innerHTML=techRenderReset();
+  if(panel==='messages') content.innerHTML=renderMessages(db,currentRole);
+  if(panel==='xgest') content.innerHTML=renderXGEST();
+  if(panel==='orientations') content.innerHTML=techRenderOrientations(db);
+  if(panel==='reclamations') content.innerHTML=techRenderReclamations(db);
+  if(panel==='config') content.innerHTML=techRenderConfig(db);
+}
+
+function techRenderDashboard(db) {
+  const eleves=Object.values(db.eleves);
+  const agents=Object.values(db.agents);
+  const blockedEleves=eleves.filter(e=>e.blocked).length;
+  const blockedAgents=agents.filter(a=>a.blocked).length;
+  return `<h2 style="font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--navy);margin-bottom:20px;">Tableau de bord – ${currentRole==='directeur'?'Directeur Général':'Technicien'}</h2>
+    ${getAgentDeadlineBanner(db)}${getDeadlineBanner(db)}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;">
+      ${statCard('Élèves',eleves.length,'🎓','#e8f5ee','#155724')}
+      ${statCard('Agents',agents.length,'👔','#cce5ff','#004085')}
+      ${statCard('Traités',eleves.filter(e=>e.dossierStatus==='traite').length,'✅','#d4edda','#155724')}
+      ${statCard('Bloqués',blockedEleves+blockedAgents,'🚫','#f8d7da','#721c24')}
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Accès rapide</div></div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="techShowPanel('agents')">👔 Agents</button>
+        <button class="btn btn-gold" onclick="techShowPanel('eleves')">🎓 Élèves</button>
+        <button class="btn btn-blue" onclick="techShowPanel('deadlines')">⏰ Délais</button>
+        <button class="btn btn-outline" onclick="techShowPanel('presence')">📊 Présences</button>
+        <button class="btn btn-outline" onclick="techShowPanel('orientations')">📄 Orientations</button>
+        <button class="btn btn-red" onclick="techShowPanel('reset')">🔄 Réinitialiser</button>
+      </div>
+    </div>`;
+}
+
+// ===== DEADLINES =====
+function techRenderDeadlines(db) {
+  const dl=db.deadlines||{};
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#e67e22,#d35400)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div><div class="card-title">Délais & Alertes</div><div class="card-subtitle">Définir les dates limites visibles par agents et élèves</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div style="background:#fff3cd;border-radius:10px;padding:16px;">
+        <div style="font-weight:700;color:#856404;font-size:13px;margin-bottom:4px;">⏰ Délai vœux élèves</div>
+        <div style="font-size:12px;color:#856404;">Actuellement : <strong>${dl.voeuxEleves||'Non défini'}</strong></div>
+      </div>
+      <div style="background:#cce5ff;border-radius:10px;padding:16px;">
+        <div style="font-weight:700;color:#004085;font-size:13px;margin-bottom:4px;">📋 Délai traitement agents</div>
+        <div style="font-size:12px;color:#004085;">Actuellement : <strong>${dl.traitement||'Non défini'}</strong></div>
+      </div>
+    </div>
+    <div class="form-group"><label>📅 Date limite de soumission des vœux (élèves)</label>
+      <input type="datetime-local" id="dl-voeux" value="${dl.voeuxEleves||''}">
+      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Affiché comme alerte sur le tableau de bord et la page vœux des élèves.</p>
+    </div>
+    <div class="form-group"><label>📅 Date limite de traitement des dossiers (agents)</label>
+      <input type="datetime-local" id="dl-traitement" value="${dl.traitement||''}">
+      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Affiché comme alerte sur le tableau de bord des agents.</p>
+    </div>
+    <div class="form-group"><label>📢 Message d'alerte personnalisé (optionnel)</label>
+      <input type="text" id="dl-msg" value="${dl.customMsg||''}" placeholder="Ex: Tous les dossiers doivent être finalisés avant la date...">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="techSaveDeadlines()">💾 Enregistrer les délais</button>
+      <button class="btn btn-red" onclick="techClearDeadlines()">🗑 Effacer les délais</button>
+    </div>
+  </div>`;
+}
+
+function techSaveDeadlines() {
+  const voeuxEleves=document.getElementById('dl-voeux').value;
+  const traitement=document.getElementById('dl-traitement').value;
+  const customMsg=clean(document.getElementById('dl-msg').value.trim());
+  const db=getDB();
+  db.deadlines={
+    voeuxEleves:voeuxEleves?new Date(voeuxEleves).toLocaleString('fr-FR'):null,
+    traitement:traitement?new Date(traitement).toLocaleString('fr-FR'):null,
+    customMsg
+  };
+  // Notify all agents
+  const agentMsg=traitement?`Date limite de traitement des dossiers fixée au : ${new Date(traitement).toLocaleString('fr-FR')}`:'';
+  if(agentMsg) {
+    db.messages.push({id:Date.now(),from:'system',fromLabel:'Administration',to:'agents',toLabel:'Tous les agents',
+      text:agentMsg,date:new Date().toLocaleString('fr-FR'),read:false,fichier:null});
+  }
+  // Notify all eleves
+  const elevMsg=voeuxEleves?`Date limite de soumission de vos vœux fixée au : ${new Date(voeuxEleves).toLocaleString('fr-FR')}`:'';
+  if(elevMsg) {
+    Object.keys(db.eleves).forEach(num=>{
+      if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
+      db.eleves[num].notifications.push({id:Date.now(),title:'⏰ Date limite de vœux',text:elevMsg,from:'Administration SOSUP',date:new Date().toLocaleString('fr-FR'),read:false});
+    });
+  }
+  saveDB(db);
+  showNotif('✅ Délais enregistrés et notifications envoyées !');
+  techShowPanel('deadlines');
+}
+
+function techClearDeadlines() {
+  if(!confirm('Effacer tous les délais ?')) return;
+  const db=getDB(); db.deadlines={voeuxEleves:null,traitement:null,customMsg:''};
+  saveDB(db); showNotif('Délais effacés.'); techShowPanel('deadlines');
+}
+
+// ===== PRESENCE =====
+function techRenderPresence(db) {
+  const agents=Object.values(db.agents);
+  const now=new Date().toLocaleString('fr-FR');
+  let html=`<div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#1565c0,#0d47a1)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div><div class="card-title">Présences & Dernière connexion</div><div class="card-subtitle">Membres administratifs</div></div>
+    </div>
+    <h4 style="color:var(--navy);margin-bottom:12px;">Agents SOSUP</h4>`;
+  agents.forEach(a=>{
+    const isOnline=false; // en production, on pourrait tracker les sessions actives
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm">${a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
+      <div class="agent-info">
+        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked" style="font-size:10px;">🚫 Bloqué</span>':''}</div>
+        <div class="arole">${a.role}</div>
+      </div>
+      <div>
+        ${a.lastSeen
+          ?`<span class="presence-tag presence-offline"><span class="presence-dot-gray"></span>Dernière connexion : ${a.lastSeen}</span>`
+          :`<span class="presence-tag presence-offline"><span class="presence-dot-gray"></span>Jamais connecté</span>`}
+      </div>
+    </div>`;
+  });
+  html+=`<h4 style="color:var(--navy);margin:18px 0 12px;">Technicien & Directeur</h4>`;
+  const admins=[db.tech,db.directeur];
+  admins.forEach(u=>{
+    const isMe=currentUser.nom===u.nom;
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm" style="background:var(--navy);">${u.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}</div>
+      <div class="agent-info">
+        <div class="aname">${u.nom} ${isMe?'<span class="presence-tag presence-online" style="font-size:10px;vertical-align:middle;"><span class="presence-dot-green"></span>En ligne</span>':''}</div>
+        <div class="arole">${u.role}</div>
+      </div>
+      <div>
+        ${u.lastSeen
+          ?`<span class="presence-tag ${isMe?'presence-online':'presence-offline'}"><span class="${isMe?'presence-dot-green':'presence-dot-gray'}"></span>${isMe?'Connecté maintenant':u.lastSeen}</span>`
+          :`<span class="presence-tag presence-offline"><span class="presence-dot-gray"></span>Jamais connecté</span>`}
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+// ===== AGENTS MANAGEMENT =====
+function techRenderAgents(db) {
+  const agents=Object.values(db.agents);
+  let html=`<div class="card">
+    <div class="card-header"><div class="card-title">Gestion des agents SOSUP</div>
+    <button class="btn btn-green btn-sm" onclick="techAddAgentModal()">+ Nouvel agent</button></div>`;
+  agents.forEach(a=>{
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm" style="${a.blocked?'background:var(--red-alert);':''}">${a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
+      <div class="agent-info">
+        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="arole">Code : ${a.code} | ${a.role}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline" onclick="techEditAgent('${a.code}')">✏️ Modifier</button>
+        ${a.blocked
+          ?`<button class="btn btn-sm btn-green" onclick="techUnblockAgent('${a.code}')">🔓 Débloquer</button>`
+          :`<button class="btn btn-sm btn-orange" onclick="techBlockAgent('${a.code}')">🚫 Bloquer</button>`}
+        <button class="btn btn-sm btn-red" onclick="techDeleteAgent('${a.code}')">🗑 Suppr.</button>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+function techBlockAgent(code) {
+  if(!confirm('Bloquer cet agent ? Il ne pourra plus accéder à son compte.')) return;
+  const db=getDB();
+  db.agents[code].blocked=true;
+  saveDB(db); showNotif('Agent bloqué.'); techShowPanel('agents');
+}
+function techUnblockAgent(code) {
+  const db=getDB(); db.agents[code].blocked=false;
+  saveDB(db); showNotif('Agent débloqué.'); techShowPanel('agents');
+}
+
+function techAddAgentModal() {
+  openModal(`<h3>+ Nouvel Agent SOSUP</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Nom complet</label><input type="text" id="new-agent-nom" placeholder="Dr NOM Prénom"></div>
+    <div class="form-group"><label>Code de connexion</label><input type="text" id="new-agent-code" placeholder="Ex: X00X000X"></div>
+    <div class="form-group"><label>Rôle</label><input type="text" id="new-agent-role" value="Agent SOSUP"></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddAgent()">✔ Créer</button></div>`);
+}
+function techConfirmAddAgent() {
+  const nom=clean(document.getElementById('new-agent-nom').value.trim());
+  const code=document.getElementById('new-agent-code').value.trim();
+  const role=clean(document.getElementById('new-agent-role').value.trim());
+  if(!nom||!code){showNotif('Remplissez tous les champs.',true);return;}
+  if(!isSafeId(code)){showNotif(ID_ERR,true);return;}
+  const db=getDB();
+  if(codeInUse(db,code)){showNotif('Code déjà existant.',true);return;}
+  db.agents[code]={code,nom,role,initiales:nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(),blocked:false,lastSeen:null};
+  saveDB(db); closeModal(); showNotif('Agent créé !'); techShowPanel('agents');
+}
+function techEditAgent(code) {
+  const db=getDB(); const a=db.agents[code];
+  openModal(`<h3>✏️ Modifier – ${a.nom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Nom</label><input type="text" id="ea-nom" value="${a.nom}"></div>
+    <div class="form-group"><label>Code</label><input type="text" id="ea-code" value="${a.code}"></div>
+    <div class="form-group"><label>Rôle</label><input type="text" id="ea-role" value="${a.role}"></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="techSaveAgent('${code}')">💾 Enregistrer</button></div>`);
+}
+function techSaveAgent(oldCode) {
+  const nom=clean(document.getElementById('ea-nom').value.trim());
+  const code=document.getElementById('ea-code').value.trim();
+  const role=clean(document.getElementById('ea-role').value.trim());
+  if(!isSafeId(code)){showNotif(ID_ERR,true);return;}
+  const db=getDB(); const old=db.agents[oldCode];
+  if(codeInUse(db,code,oldCode)){showNotif('Code déjà existant.',true);return;}
+  if(code!==oldCode){delete db.agents[oldCode];}
+  db.agents[code]={...old,code,nom,role,initiales:nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()};
+  saveDB(db); closeModal(); showNotif('Agent mis à jour !'); techShowPanel('agents');
+}
+function techDeleteAgent(code) {
+  if(!confirm('Supprimer cet agent ?')) return;
+  const db=getDB(); delete db.agents[code];
+  saveDB(db); showNotif('Agent supprimé.'); techShowPanel('agents');
+}
+
+// ===== ELEVES MANAGEMENT =====
+function techRenderEleves(db) {
+  const eleves=Object.values(db.eleves);
+  let html=`<div class="card">
+    <div class="card-header"><div class="card-title">Gestion des élèves</div>
+    <button class="btn btn-green btn-sm" onclick="techAddEleveModal()">+ Nouvel élève</button></div>`;
+  eleves.forEach(el=>{
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm" style="${el.blocked?'background:var(--red-alert);':''}">${el.prenom[0]}${el.nom[0]}</div>
+      <div class="agent-info">
+        <div class="aname">${el.nom} ${el.prenom} (N° ${el.num}) ${el.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="arole">${el.serie} – ${el.statut} – ${getDossierBadge(el.dossierStatus)}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">👁 Voir</button>
+        <button class="btn btn-sm btn-outline" onclick="techEditEleve('${el.num}')">✏️ Modif.</button>
+        ${el.blocked
+          ?`<button class="btn btn-sm btn-green" onclick="techUnblockEleve('${el.num}')">🔓 Débloquer</button>`
+          :`<button class="btn btn-sm btn-orange" onclick="techBlockEleve('${el.num}')">🚫 Bloquer</button>`}
+        ${el.attestation?`<button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">📄 PDF</button>`:''}
+        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">📎 Docs(${el.docs.length})</button>`:''}
+        <button class="btn btn-sm btn-red" onclick="techDeleteEleve('${el.num}')">🗑</button>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+function techBlockEleve(num) {
+  if(!confirm('Bloquer cet élève ? Il pourra se connecter mais ne pourra plus rien modifier.')) return;
+  const db=getDB(); db.eleves[num].blocked=true;
+  saveDB(db); showNotif('Élève bloqué (lecture seule).'); techShowPanel('eleves');
+}
+function techUnblockEleve(num) {
+  const db=getDB(); db.eleves[num].blocked=false;
+  saveDB(db); showNotif('Élève débloqué.'); techShowPanel('eleves');
+}
+
+function techAddEleveModal() {
+  openModal(`<h3>+ Nouvel Élève</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Numéro de Bac</label><input type="text" id="nel-num"></div>
+    <div class="form-group"><label>Nom (MAJUSCULES)</label><input type="text" id="nel-nom"></div>
+    <div class="form-group"><label>Prénom</label><input type="text" id="nel-prenom"></div>
+    <div class="form-group"><label>Sexe</label><select id="nel-sexe"><option value="M">Masculin</option><option value="F">Féminin</option></select></div>
+    <div class="form-group"><label>Date de naissance</label><input type="text" id="nel-naissance" placeholder="JJ/MM/AAAA"></div>
+    <div class="form-group"><label>Lieu de naissance</label><input type="text" id="nel-lieu"></div>
+    <div class="form-group"><label>Lycée</label><input type="text" id="nel-lycee"></div>
+    <div class="form-group"><label>Série</label><input type="text" id="nel-serie"></div>
+    <div class="form-group"><label>Moyenne générale /20</label><input type="number" id="nel-moy" step="0.01" min="0" max="20"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="nel-email"></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddEleve()">✔ Créer</button></div>`);
+}
+function techConfirmAddEleve() {
+  const num=document.getElementById('nel-num').value.trim();
+  const nom=clean(document.getElementById('nel-nom').value.trim().toUpperCase());
+  const prenom=clean(document.getElementById('nel-prenom').value.trim());
+  const sexe=document.getElementById('nel-sexe').value;
+  const naissance=clean(document.getElementById('nel-naissance').value.trim());
+  const lieu=clean(document.getElementById('nel-lieu').value.trim());
+  const lycee=clean(document.getElementById('nel-lycee').value.trim());
+  const serie=clean(document.getElementById('nel-serie').value.trim());
+  const moy=parseFloat(document.getElementById('nel-moy').value);
+  const email=clean(document.getElementById('nel-email').value.trim());
+  if(!num||!nom||!prenom){showNotif('Remplissez les champs obligatoires.',true);return;}
+  if(!isSafeId(num)){showNotif(ID_ERR,true);return;}
+  if(isNaN(moy)||moy<0||moy>20){showNotif('Moyenne invalide (entre 0 et 20).',true);return;}
+  const db=getDB();
+  if(codeInUse(db,num)){showNotif('Ce numéro existe déjà.',true);return;}
+  let statut=moy>=10?'Admis(e) 1er TOUR':moy>=7.5?'Admissible 2nd TOUR':'Ajourné(e)';
+  db.eleves[num]={
+    num,nom,prenom,sexe,naissance,lieuNaissance:lieu,lycee,serie,annee:'2026',
+    email:email||'non-renseigne@sosup.ga',moyenneGenerale:moy,mention:getMention(moy),statut,
+    notes1erTour:[{matiere:'Matière principale',note:moy,coef:1},{matiere:'Moyenne Générale',note:moy,coef:1,isMoyenne:true}],
+    notes2ndTour:null,voeux:null,voeuxBrouillon:null,docs:[],dossierStatus:'attente',
+    attestation:null,reclamationUsed:false,notifications:[],blocked:false
+  };
+  saveDB(db); closeModal(); showNotif('Élève créé !'); techShowPanel('eleves');
+}
+function techEditEleve(num) {
+  const db=getDB(); const el=db.eleves[num];
+  openModal(`<h3>✏️ Modifier – ${el.nom} ${el.prenom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Nom</label><input type="text" id="eel-nom" value="${el.nom}"></div>
+    <div class="form-group"><label>Prénom</label><input type="text" id="eel-prenom" value="${el.prenom}"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="eel-email" value="${el.email}"></div>
+    <div class="form-group"><label>Série</label><input type="text" id="eel-serie" value="${el.serie}"></div>
+    <div class="form-group"><label>Lycée</label><input type="text" id="eel-lycee" value="${el.lycee}"></div>
+    <div class="form-group"><label>Moyenne /20</label><input type="number" id="eel-moy" value="${el.moyenneGenerale}" step="0.01" min="0" max="20"></div>
+    <div class="form-group"><label>Numéro de Bac</label><input type="text" id="eel-num" value="${el.num}"></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="techSaveEleve('${num}')">💾 Enregistrer</button></div>`);
+}
+function techSaveEleve(oldNum) {
+  const nom=clean(document.getElementById('eel-nom').value.trim().toUpperCase());
+  const prenom=clean(document.getElementById('eel-prenom').value.trim());
+  const email=clean(document.getElementById('eel-email').value.trim());
+  const serie=clean(document.getElementById('eel-serie').value.trim());
+  const lycee=clean(document.getElementById('eel-lycee').value.trim());
+  const moy=parseFloat(document.getElementById('eel-moy').value);
+  const newNum=document.getElementById('eel-num').value.trim();
+  if(!isSafeId(newNum)){showNotif(ID_ERR,true);return;}
+  if(isNaN(moy)||moy<0||moy>20){showNotif('Moyenne invalide (entre 0 et 20).',true);return;}
+  const db=getDB(); const old=db.eleves[oldNum];
+  if(codeInUse(db,newNum,oldNum)){showNotif('Ce numéro existe déjà.',true);return;}
+  let statut=moy>=10?'Admis(e) 1er TOUR':moy>=7.5?'Admissible 2nd TOUR':'Ajourné(e)';
+  const updated={...old,nom,prenom,email,serie,lycee,moyenneGenerale:moy,mention:getMention(moy),statut,num:newNum};
+  if(newNum!==oldNum){delete db.eleves[oldNum];}
+  db.eleves[newNum]=updated;
+  saveDB(db); closeModal(); showNotif('Élève mis à jour !'); techShowPanel('eleves');
+}
+function techDeleteEleve(num) {
+  if(!confirm('Supprimer définitivement cet élève ?')) return;
+  const db=getDB(); delete db.eleves[num];
+  saveDB(db); showNotif('Élève supprimé.'); techShowPanel('eleves');
+}
+function techDownloadEleve(num) {
+  const db=getDB(); const el=db.eleves[num];
+  if(!el.attestation){showNotif('Aucune attestation disponible.',true);return;}
+  downloadAttestationPDF(el);
+}
+
+function techRenderOrientations(db) {
+  const eleves=Object.values(db.eleves).filter(e=>e.attestation);
+  let html=`<div class="card"><div class="card-header"><div class="card-title">📄 Orientations émises</div><div class="card-subtitle">${eleves.length} attestation(s)</div></div>`;
+  if(eleves.length===0) html+='<p style="color:var(--gray-mid);">Aucune attestation émise.</p>';
+  eleves.forEach(el=>{
+    html+=`<div class="agent-row">
+      <div class="agent-avatar-sm">${el.prenom[0]}${el.nom[0]}</div>
+      <div class="agent-info">
+        <div class="aname">${el.nom} ${el.prenom}</div>
+        <div class="arole">Orientation : ${el.attestation.orientation} | ${el.attestation.dateEmission}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm btn-outline" onclick="techViewAttestation('${el.num}')">👁 Voir</button>
+        <button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">⬇ PDF</button>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+function techViewAttestation(num) {
+  const db=getDB(); const el=db.eleves[num];
+  const html=generateAttestationHTML(el);
+  openModal(`<h3>📄 Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="techDownloadEleve('${num}');closeModal()">⬇ Télécharger</button></div>`);
+}
+
+function techRenderReset() {
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,var(--red-alert),#e74c3c)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
+      <div><div class="card-title">Réinitialisation du système</div><div class="card-subtitle" style="color:var(--red-alert);">⚠️ Action irréversible</div></div>
+    </div>
+    <p style="font-size:14px;color:#4a5568;margin-bottom:20px;">Ces actions effacent définitivement les données. Procédez avec précaution.</p>
+    <div class="btn-row">
+      <button class="btn btn-red" onclick="techResetVoeuxEleves()">🔄 Réinit. vœux élèves</button>
+      <button class="btn btn-red" onclick="techResetAttestations()">🔄 Réinit. attestations</button>
+      <button class="btn btn-red" onclick="techResetMessages()">🔄 Vider messagerie</button>
+      <button class="btn btn-red" onclick="techResetBrouillons()">🔄 Réinit. brouillons</button>
+      <button class="btn btn-red" onclick="techResetAll()">💣 TOUT RÉINITIALISER</button>
+    </div>
+  </div>`;
+}
+function techResetVoeuxEleves() {
+  if(!confirm('Réinitialiser TOUS les vœux et documents des élèves ?')) return;
+  const db=getDB();
+  Object.keys(db.eleves).forEach(k=>{db.eleves[k].voeux=null;db.eleves[k].voeuxBrouillon=null;db.eleves[k].docs=[];db.eleves[k].dossierStatus='attente';});
+  saveDB(db); showNotif('Vœux réinitialisés.');
+}
+function techResetBrouillons() {
+  if(!confirm('Supprimer tous les brouillons de vœux ?')) return;
+  const db=getDB();
+  Object.keys(db.eleves).forEach(k=>{db.eleves[k].voeuxBrouillon=null;});
+  saveDB(db); showNotif('Brouillons supprimés.');
+}
+function techResetAttestations() {
+  if(!confirm('Supprimer TOUTES les attestations ?')) return;
+  const db=getDB();
+  Object.keys(db.eleves).forEach(k=>{db.eleves[k].attestation=null;db.eleves[k].dossierStatus=db.eleves[k].voeux?'traitement':'attente';});
+  saveDB(db); showNotif('Attestations supprimées.');
+}
+function techResetMessages() {
+  if(!confirm('Vider la messagerie ?')) return;
+  const db=getDB(); db.messages=[];
+  saveDB(db); showNotif('Messagerie vidée.');
+}
+async function techResetAll() {
+  if(!confirm('ATTENTION : Tout réinitialiser ? Irréversible.')) return;
+  if(!confirm('Dernière confirmation : TOUT sera supprimé.')) return;
+  try {
+    const r=await api('/api/reset',{});
+    if(!r.ok){showNotif('Réinitialisation refusée.',true);return;}
+  } catch(e) { showNotif('Serveur injoignable.',true); return; }
+  doLogoutLocal(); showNotif('Système réinitialisé !');
+}
+
+function techRenderReclamations(db) {
+  return `<div class="card">
+    <div class="card-header"><div class="card-title">📣 Réclamations</div><div class="card-subtitle">Via sosup@gmail.com</div></div>
+    <p style="font-size:13.5px;color:#4a5568;margin-bottom:16px;">Les réclamations sont reçues via <a href="mailto:sosup@gmail.com" style="color:var(--green-mid);">sosup@gmail.com</a>. Traitées et notifiées via la messagerie interne.</p>
+    <div class="btn-row"><button class="btn btn-green" onclick="techShowPanel('messages')">💬 Notifier via messagerie</button></div>
+    <div style="margin-top:16px;padding:14px;background:var(--off-white);border-radius:8px;"><p style="font-size:13px;color:var(--gray-mid);">Aucune réclamation enregistrée. Les réclamations arrivent par email.</p></div>
+  </div>`;
+}
+
+function techRenderConfig(db) {
+  return `<div class="card">
+    <div class="card-header"><div class="card-title">⚙️ Configuration du système</div></div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(event,'tab-codes')">Codes d'accès</button>
+      <button class="tab-btn" onclick="switchTab(event,'tab-maintenance')">Maintenance</button>
+    </div>
+    <div class="tab-pane active" id="tab-codes">
+      <div class="form-group"><label>Code Technicien</label><input type="text" id="cfg-tech-code" value="${db.tech.code}"></div>
+      <div class="form-group"><label>Nom Technicien</label><input type="text" id="cfg-tech-nom" value="${db.tech.nom}"></div>
+      <div class="form-group"><label>Code Directeur</label><input type="text" id="cfg-dir-code" value="${db.directeur.code}"></div>
+      <div class="form-group"><label>Nom Directeur</label><input type="text" id="cfg-dir-nom" value="${db.directeur.nom}"></div>
+      <div class="btn-row"><button class="btn btn-green" onclick="techSaveConfig()">💾 Enregistrer</button></div>
+    </div>
+    <div class="tab-pane" id="tab-maintenance">
+      <p style="font-size:13.5px;color:#4a5568;margin-bottom:6px;">Outils de maintenance.</p>
+      <p style="font-size:12.5px;color:var(--gray-mid);margin-bottom:14px;">💾 Les données sont enregistrées sur le serveur et partagées entre tous les appareils. Sauvegardes automatiques chaque jour (dossier <code>data/backups</code> du serveur). Téléchargez aussi une sauvegarde complète régulièrement.</p>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="techExportData()">📥 Exporter (JSON)</button>
+        <button class="btn btn-outline" onclick="techImportData()">📤 Importer (JSON)</button>
+        <button class="btn btn-outline" onclick="showNotif('Rapport généré !')">📊 Générer rapport</button>
+      </div>
+    </div>
+  </div>`;
+}
+function techSaveConfig() {
+  const techCode=document.getElementById('cfg-tech-code')?.value.trim();
+  const techNom=clean(document.getElementById('cfg-tech-nom')?.value.trim());
+  const dirCode=document.getElementById('cfg-dir-code')?.value.trim();
+  const dirNom=clean(document.getElementById('cfg-dir-nom')?.value.trim());
+  if(!techCode||!dirCode){showNotif('Remplissez tous les champs.',true);return;}
+  if(!isSafeId(techCode)||!isSafeId(dirCode)){showNotif(ID_ERR,true);return;}
+  const db=getDB();
+  if(techCode===dirCode||db.eleves[techCode]||db.agents[techCode]||db.eleves[dirCode]||db.agents[dirCode]){showNotif('Ces codes sont déjà utilisés par un autre profil.',true);return;}
+  db.tech={code:techCode,nom:techNom,role:'Technicien',lastSeen:db.tech.lastSeen};
+  db.directeur={code:dirCode,nom:dirNom,role:'Directeur Général SOSUP',lastSeen:db.directeur.lastSeen};
+  saveDB(db); showNotif('Configuration enregistrée !');
+}
+async function techExportData() {
+  try {
+    const r=await api('/api/export');
+    if(!r.ok){showNotif('Export refusé.',true);return;}
+    const blob=new Blob([JSON.stringify(r.data)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    triggerDownload(url,'SOSUP_sauvegarde_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.json');
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    showNotif('✅ Sauvegarde complète téléchargée !');
+  } catch(e) { showNotif('Serveur injoignable.',true); }
+}
+function techImportData() {
+  const input=document.createElement('input'); input.type='file'; input.accept='.json';
+  input.onchange=e=>{
+    const file=e.target.files[0]; if(!file) return;
+    if(file.size>24*1024*1024){showNotif('Fichier trop volumineux.',true);return;}
+    const reader=new FileReader();
+    reader.onload=async ev=>{
+      let obj; try{obj=JSON.parse(ev.target.result);}catch(err){showNotif('Fichier invalide.',true);return;}
+      if(!confirm('Remplacer TOUTES les données du serveur par cette sauvegarde ? (une copie de sécurité est faite automatiquement)')) return;
+      try{
+        const r=await api('/api/import',obj);
+        if(!r.ok){showNotif('Import refusé : '+(r.data.error||'fichier non conforme'),true);return;}
+        await pull(true); showNotif('Données importées !'); techShowPanel('dashboard');
+      }catch(err){showNotif('Serveur injoignable.',true);}
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function switchTab(event,tabId) {
+  const parent=event.target.closest('.card');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  parent.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(tabId)?.classList.add('active');
+}
+
+// ===================== SESSION : déconnexion automatique après inactivité =====================
+const IDLE_MS = 20 * 60 * 1000; let lastActivity = Date.now();
+['click','keydown','mousemove','touchstart'].forEach(ev => document.addEventListener(ev, () => { lastActivity = Date.now(); }, {passive:true}));
+setInterval(() => {
+  if (currentUser && Date.now() - lastActivity > IDLE_MS) { closeModal(); logout(); showNotif('Session fermée après 20 minutes d\'inactivité.', true); }
+}, 30000);
+refreshLockUI();
+</script>
+</body>
+</html>
