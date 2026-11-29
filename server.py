@@ -33,9 +33,13 @@ from urllib.parse import parse_qs, urlsplit
 
 # ----------------------------------------------------------------------------- configuration
 BASE = os.path.dirname(os.path.abspath(__file__))
-HOST = os.environ.get('SOSUP_HOST', '127.0.0.1')
-PORT = int(os.environ.get('SOSUP_PORT', '3000'))
-DATA = os.path.abspath(os.environ.get('SOSUP_DATA', os.path.join(BASE, 'data')))
+# Hébergeur (Render, etc.) : il fournit la variable PORT et exige l'écoute sur 0.0.0.0.
+# Sur Ubuntu + Apache (sans PORT) on reste en interne sur 127.0.0.1.
+ON_RENDER = bool(os.environ.get('RENDER'))
+PORT = int(os.environ.get('PORT') or os.environ.get('SOSUP_PORT') or '3000')
+HOST = os.environ.get('SOSUP_HOST') or ('0.0.0.0' if os.environ.get('PORT') else '127.0.0.1')
+_default_data = '/var/data' if os.path.isdir('/var/data') else os.path.join(BASE, 'data')   # /var/data = disque persistant Render
+DATA = os.path.abspath(os.environ.get('SOSUP_DATA', _default_data))
 STATIC = os.path.abspath(os.environ.get('SOSUP_STATIC', os.path.join(BASE, 'public')))
 MAX_TRIES = int(os.environ.get('SOSUP_MAX_TRIES', '3'))            # essais de code ratés avant blocage
 LOCK_SEC = int(os.environ.get('SOSUP_LOCK_MIN', '15')) * 60        # durée du blocage
@@ -360,8 +364,12 @@ class Store:
         def rc(prefix, n):
             return prefix + ''.join(secrets.choice(alphabet) for _ in range(n))
 
-        db['tech']['code'] = rc('T-', 8)
-        db['directeur']['code'] = rc('D-', 8)
+        # Codes imposés par variables d'environnement (pratique sur Render) sinon codes aléatoires.
+        db['tech']['code'] = os.environ.get('SOSUP_TECH_CODE') or rc('T-', 8)
+        db['directeur']['code'] = os.environ.get('SOSUP_DIR_CODE') or rc('D-', 8)
+        for who in ADMIN:
+            if not SAFE_ID.fullmatch(db[who]['code']):
+                raise SystemExit('SOSUP_TECH_CODE / SOSUP_DIR_CODE : lettres, chiffres, - et _ uniquement (40 max).')
         lines = ['CODES DE PREMIÈRE CONNEXION SOSUP (à noter puis à changer dans Configuration > Codes d\'accès)',
                  '', 'Technicien : ' + db['tech']['code'], 'Directeur   : ' + db['directeur']['code']]
         if DEMO:
@@ -384,6 +392,9 @@ class Store:
             f.write('\n'.join(lines) + '\n')
         os.chmod(path, 0o600)
         log.warning('Première installation : codes écrits dans %s', path)
+        if ON_RENDER:      # pas d'accès shell sur l'offre gratuite : on les affiche dans les logs Render
+            for ln in lines:
+                log.warning('CODES | %s', ln)
         return db
 
     # -- pièces jointes
@@ -1065,10 +1076,12 @@ class Handler(BaseHTTPRequestHandler):
     # -- utilitaires
     def ip(self):
         peer = self.client_address[0]
-        if TRUST_PROXY and peer in ('127.0.0.1', '::1'):
+        if TRUST_PROXY and (ON_RENDER or peer in ('127.0.0.1', '::1')):
             xff = self.headers.get('X-Forwarded-For')
             if xff:
-                return xff.split(',')[-1].strip()[:64]
+                parts = xff.split(',')
+                # Render : l'IP du visiteur est en tête de liste ; Apache local : elle est ajoutée à la fin.
+                return (parts[0] if ON_RENDER else parts[-1]).strip()[:64]
         return peer
 
     def secure(self):
@@ -1152,6 +1165,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def static(self):
         path = os.path.join(STATIC, 'index.html')
+        if not os.path.isfile(path):
+            path = os.path.join(BASE, 'index.html')          # index.html posé à côté de server.py
         if not os.path.isfile(path):
             raise HttpError(404, 'index.html absent (dossier public/). Apache le sert normalement.')
         with open(path, 'rb') as f:
