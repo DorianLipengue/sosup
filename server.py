@@ -29,7 +29,9 @@ import threading
 import time
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlsplit
+import urllib.error
+import urllib.request
+from urllib.parse import parse_qs, quote, urlsplit
 
 # ----------------------------------------------------------------------------- configuration
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -49,13 +51,18 @@ BACKUP_KEEP = int(os.environ.get('SOSUP_BACKUP_KEEP', '30'))       # nombre de s
 TRUST_PROXY = os.environ.get('SOSUP_TRUST_PROXY', '1') == '1'      # lire X-Forwarded-For envoyé par Apache
 DEMO = os.environ.get('SOSUP_DEMO', '1') == '1'                    # créer un agent + un élève de démonstration
 
+# Supabase (facultatif) : double sauvegarde dans le cloud pour que les données survivent
+# aux redémarrages de Render. Si les 2 variables sont absentes, tout reste en local.
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '').strip().rstrip('/')
+SUPABASE_KEY = os.environ.get('SUPABASE_KEY', '').strip()      # clé « service_role » (secrète, serveur uniquement)
+
 MAX_FILE = 2 * 1024 * 1024        # 2 Mo par pièce jointe
 LIMIT_PATCH = 12 * 1024 * 1024    # taille max d'une requête /api/patch
 LIMIT_IMPORT = 40 * 1024 * 1024   # taille max d'une requête /api/import
 TZ = timezone(timedelta(hours=1))  # Gabon (UTC+1, pas d'heure d'été)
 
 log = logging.getLogger('sosup')
-SAFE_ID = re.compile(r'[A-Za-z0-9_-]{1,40}')
+SAFE_ID = re.compile(r'[A-Z0-9\-]+')
 BLOB_ID = re.compile(r'[0-9a-f]{32}')
 STATUSES = ('attente', 'traitement', 'traite')
 ADMIN = ('tech', 'directeur')
@@ -67,6 +74,59 @@ def now_dt():
 
 def now_date():
     return datetime.now(TZ).strftime('%d/%m/%Y')
+
+
+# ----------------------------------------------------------------------------- client Supabase (REST, sans dépendance)
+class _Exec(object):
+    def __init__(self, fn):
+        self.fn = fn
+
+    def execute(self):
+        return self.fn()
+
+
+class _Table(object):
+    def __init__(self, client, name):
+        self.c, self.name = client, name
+
+    def upsert(self, row):                     # sb.table("x").upsert({...}).execute()
+        body = json.dumps(row, ensure_ascii=False).encode('utf-8')
+        return _Exec(lambda: self.c.call('POST', self.name + '?on_conflict=id', body,
+                                         'resolution=merge-duplicates,return=minimal'))
+
+    def upsert_raw(self, rid, json_text):      # même chose, avec un JSON déjà sérialisé
+        body = ('{"id":%s,"data":%s}' % (json.dumps(rid), json_text)).encode('utf-8')
+        return self.c.call('POST', self.name + '?on_conflict=id', body, 'resolution=merge-duplicates,return=minimal')
+
+    def get(self, rid):                        # -> data, ou None si la ligne n'existe pas
+        rows = self.c.call('GET', '%s?id=eq.%s&select=data' % (self.name, quote(str(rid), safe='')))
+        return rows[0]['data'] if rows else None
+
+    def ids(self):
+        return [r['id'] for r in (self.c.call('GET', self.name + '?select=id') or [])]
+
+    def delete(self, rid):
+        self.c.call('DELETE', '%s?id=eq.%s' % (self.name, quote(str(rid), safe='')), None, 'return=minimal')
+
+
+class Supabase(object):
+    def __init__(self, url, key):
+        self.url, self.key = url, key
+
+    def table(self, name):
+        return _Table(self, name)
+
+    def call(self, method, path, body=None, prefer=None):
+        h = {'apikey': self.key, 'Authorization': 'Bearer ' + self.key, 'Content-Type': 'application/json'}
+        if prefer:
+            h['Prefer'] = prefer
+        req = urllib.request.Request(self.url + '/rest/v1/' + path, data=body, headers=h, method=method)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+        return json.loads(raw.decode('utf-8')) if raw else None
+
+
+sb = Supabase(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABASE_KEY else None
 
 
 # ----------------------------------------------------------------------------- nettoyage des entrées
@@ -302,6 +362,13 @@ class Store:
             os.makedirs(d, mode=0o700, exist_ok=True)
         self.lock = threading.RLock()
         self.recent = {}
+        self._cloud_lock = threading.Lock()
+        self._cloud_pending = None          # dernier état de la base à envoyer à Supabase
+        self._cloud_busy = False
+        self._cloud_evt = threading.Event()
+        if sb:
+            threading.Thread(target=self._cloud_loop, daemon=True).start()
+            log.info('Supabase activé : double sauvegarde cloud.')
         self.db = self._load()
 
     # -- lecture / écriture atomique
@@ -319,6 +386,18 @@ class Store:
                     return db
                 except Exception:
                     log.exception('Lecture de %s impossible', p)
+        if sb:                                  # disque vide (ex. Render redémarré) : on relit Supabase
+            try:
+                data = sb.table('sosup_db').get(1)
+            except Exception as e:
+                # On refuse de démarrer : sinon on créerait une base vide qui écraserait celle du cloud.
+                raise SystemExit('ERREUR : Supabase injoignable (%s). Démarrage annulé pour ne pas perdre les données.' % e)
+            if data:
+                for k, v in empty_db().items():
+                    data.setdefault(k, v)
+                self._write(data, cloud=False)
+                log.warning('Base restaurée depuis Supabase.')
+                return data
         if os.path.exists(self.dbfile) or os.path.exists(self.dbfile + '.bak'):
             raise SystemExit('ERREUR : data/db.json est corrompu et aucune copie lisible n\'existe. '
                              'Restaurez une sauvegarde de data/backups/ (voir le guide).')
@@ -330,15 +409,65 @@ class Store:
         with self.lock:
             self.db = self._load()
 
-    def _write(self, db):
+    def _write(self, db, cloud=True):
+        # 1. Sauvegarde locale (atomique)
+        text = json.dumps(db, ensure_ascii=False)
         tmp = self.dbfile + '.tmp'
         with open(tmp, 'w', encoding='utf-8') as f:
-            json.dump(db, f, ensure_ascii=False)
+            f.write(text)
             f.flush()
             os.fsync(f.fileno())
         if os.path.exists(self.dbfile):
             os.replace(self.dbfile, self.dbfile + '.bak')
         os.replace(tmp, self.dbfile)
+        # 2. Sauvegarde aussi dans Supabase (en arrière-plan : les requêtes des utilisateurs n'attendent pas)
+        if sb and cloud:
+            with self._cloud_lock:
+                self._cloud_pending = text
+            self._cloud_evt.set()
+
+    def _cloud_loop(self):
+        while True:
+            self._cloud_evt.wait()
+            self._cloud_evt.clear()
+            with self._cloud_lock:
+                text, self._cloud_pending = self._cloud_pending, None
+                self._cloud_busy = text is not None
+            if text is None:
+                continue
+            try:
+                sb.table('sosup_db').upsert_raw(1, text)
+            except Exception as e:
+                log.warning('Supabase save fail: %s', e)
+                with self._cloud_lock:
+                    if self._cloud_pending is None:
+                        self._cloud_pending = text          # on réessaie
+                time.sleep(5)
+                self._cloud_evt.set()
+            finally:
+                self._cloud_busy = False
+
+    def flush_cloud(self, timeout=20):
+        """Attend la fin des envois vers Supabase (appelé à l'arrêt du serveur)."""
+        end = time.time() + timeout
+        while sb and time.time() < end:
+            with self._cloud_lock:
+                if self._cloud_pending is None and not self._cloud_busy:
+                    return
+            self._cloud_evt.set()
+            time.sleep(0.2)
+
+    def cloud_gc(self):
+        """Supprime de Supabase les pièces jointes qui ne servent plus."""
+        if not sb:
+            return
+        try:
+            refs = self.referenced_blobs()
+            for bid in sb.table('sosup_blobs').ids():
+                if bid not in refs:
+                    sb.table('sosup_blobs').delete(bid)
+        except Exception as e:
+            log.warning('Supabase nettoyage fail: %s', e)
 
     def commit(self):
         self.db['rev'] += 1
@@ -401,18 +530,35 @@ class Store:
     def put_blob(self, mime, b64, nom):
         bid = secrets.token_hex(16)
         path = os.path.join(self.blobdir, bid + '.json')
+        blob = {'dataUrl': 'data:%s;base64,%s' % (mime, b64), 'nom': nom, 'type': mime}
         with open(path, 'w', encoding='utf-8') as f:
-            json.dump({'dataUrl': 'data:%s;base64,%s' % (mime, b64), 'nom': nom, 'type': mime}, f)
+            json.dump(blob, f)
+        if sb:
+            try:
+                sb.table("sosup_blobs").upsert({"id": bid, "data": blob}).execute()
+            except Exception as e:
+                log.warning('Supabase blob fail: %s', e)
         return bid
 
     def get_blob(self, bid):
         if not isinstance(bid, str) or not BLOB_ID.fullmatch(bid):
             return None
+        path = os.path.join(self.blobdir, bid + '.json')
         try:
-            with open(os.path.join(self.blobdir, bid + '.json'), 'r', encoding='utf-8') as f:
+            with open(path, 'r', encoding='utf-8') as f:
                 return json.load(f)
         except Exception:
-            return None
+            pass
+        if sb:                                  # fichier absent du disque : on le relit dans Supabase
+            try:
+                blob = sb.table('sosup_blobs').get(bid)
+                if blob:
+                    with open(path, 'w', encoding='utf-8') as f:
+                        json.dump(blob, f)
+                return blob
+            except Exception as e:
+                log.warning('Supabase lecture fichier fail: %s', e)
+        return None
 
     def get_blob_meta(self, bid):
         b = self.get_blob(bid)
@@ -1032,9 +1178,15 @@ def do_import(store, obj):
         for bid, b in blobs.items():
             with open(os.path.join(store.blobdir, bid + '.json'), 'w', encoding='utf-8') as f:
                 json.dump(b, f)
+            if sb:
+                try:
+                    sb.table("sosup_blobs").upsert({"id": bid, "data": b}).execute()
+                except Exception as e:
+                    log.warning('Supabase blob fail: %s', e)
         store.db = db
         store.gc_blobs()
         store._write(db)
+        store.cloud_gc()
     SESSIONS.kill_non_admin()
 
 
@@ -1050,6 +1202,7 @@ def do_reset(store):
         store.db = db
         store.gc_blobs()
         store._write(db)
+        store.cloud_gc()
     SESSIONS.kill_non_admin()
 
 
@@ -1297,6 +1450,7 @@ class Server(ThreadingHTTPServer):
 
 def maintenance():
     last_check = 0
+    last_gc = time.time()
     while True:
         time.sleep(30)
         try:
@@ -1304,6 +1458,10 @@ def maintenance():
             now = time.time()
             for k in [k for k, t in list(STORE.recent.items()) if t < now]:
                 STORE.recent.pop(k, None)
+            if sb and now - last_gc > 3600:
+                last_gc = now
+                with STORE.lock:
+                    STORE.cloud_gc()
             if now - last_check > 600:
                 last_check = now
                 p = STORE.backup('auto', daily=True)
@@ -1335,6 +1493,7 @@ def main():
         pass
     finally:
         httpd.server_close()
+        STORE.flush_cloud()
         log.info('Arrêt du serveur.')
 
 
