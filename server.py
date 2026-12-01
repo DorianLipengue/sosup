@@ -63,6 +63,18 @@ TZ = timezone(timedelta(hours=1))  # Gabon (UTC+1, pas d'heure d'été)
 
 log = logging.getLogger('sosup')
 SAFE_ID = re.compile(r'[A-Z0-9\-]+')
+
+# Politique de sécurité du navigateur (identique à la balise <meta> de index.html).
+CSP = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; "
+    "font-src 'self' data:; "
+    "frame-src data: blob:; "
+    "connect-src 'self' https://*.supabase.co wss://*.supabase.co; "
+    "object-src 'none'; base-uri 'self'; form-action 'none'"
+)
 BLOB_ID = re.compile(r'[0-9a-f]{32}')
 STATUSES = ('attente', 'traitement', 'traite')
 ADMIN = ('tech', 'directeur')
@@ -1330,6 +1342,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-cache')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Content-Security-Policy', CSP)
         self.end_headers()
         self.wfile.write(body)
 
