@@ -14,6 +14,7 @@ Commandes utiles :   python3 server.py --codes     (affiche les codes technicien
                      python3 server.py --backup    (crée une sauvegarde tout de suite)
 """
 import base64
+import hashlib
 import hmac
 import html
 import json
@@ -76,6 +77,14 @@ CSP = (
     "object-src 'none'; base-uri 'self'; form-action 'none'"
 )
 BLOB_ID = re.compile(r'[0-9a-f]{32}')
+STATIC_FILE_RE = re.compile(r'/[A-Za-z0-9_-]{1,60}\.(?:jpg|jpeg|png|webp|ico)')
+IMG_TYPES = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
+             '.ico': 'image/x-icon'}
+LOGIN_RE = re.compile(r'[A-Za-z0-9._@-]{3,60}')
+PWD_RE = re.compile(r'pbkdf2_sha256\$\d{4,7}\$[A-Za-z0-9+/=]{16,64}\$[A-Za-z0-9+/=]{40,64}')
+PROMPT_KEYS = ('permis', 'interdit', 'reponse', 'regles')
+PROMPT_TITLES = (('permis', 'CE QUE LE SYSTÈME A LE DROIT DE FAIRE'), ('interdit', 'CE QUE LE SYSTÈME NE DOIT JAMAIS FAIRE'),
+                 ('reponse', 'COMMENT LE SYSTÈME DOIT RÉPONDRE'), ('regles', "RÈGLES DE L'ADMINISTRATION"))
 STATUSES = ('attente', 'traitement', 'traite')
 ADMIN = ('tech', 'directeur')
 
@@ -173,6 +182,68 @@ def as_num(v, lo, hi):
     return v
 
 
+def raw_text(v, maxlen):
+    """Texte libre non transformé (prompt) : on retire seulement les caractères de contrôle."""
+    if v is None:
+        return ''
+    if not isinstance(v, str):
+        raise ValueError('Valeur invalide.')
+    return _CTRL_RE.sub('', v)[:maxlen].strip()
+
+
+def hash_password(pw, iterations=200000):
+    salt = secrets.token_bytes(16)
+    h = hashlib.pbkdf2_hmac('sha256', pw.encode('utf-8'), salt, iterations)
+    return 'pbkdf2_sha256$%d$%s$%s' % (iterations, base64.b64encode(salt).decode(), base64.b64encode(h).decode())
+
+
+def verify_password(pw, stored):
+    try:
+        _, it, salt, h = stored.split('$')
+        calc = hashlib.pbkdf2_hmac('sha256', pw.encode('utf-8'), base64.b64decode(salt), int(it))
+        return hmac.compare_digest(calc, base64.b64decode(h))
+    except Exception:
+        return False
+
+
+DUMMY_HASH = hash_password('mot-de-passe-factice')     # sert à égaliser le temps de réponse (identifiant inconnu)
+
+_DL_ISO = re.compile(r'(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?')
+_DL_FR = re.compile(r'(\d{2})/(\d{2})/(\d{4})[ ,à]*(\d{2}):(\d{2})(?::(\d{2}))?')
+
+
+def parse_deadline(s):
+    """Date limite saisie en heure du Gabon (UTC+1). Accepte 2026-12-30T10:00 et l'ancien format 30/12/2026 10:00:00."""
+    if not s or not isinstance(s, str):
+        return None
+    try:
+        m = _DL_ISO.fullmatch(s.strip())
+        if m:
+            y, mo, d, h, mi, sec = m.groups()
+        else:
+            m = _DL_FR.fullmatch(s.strip())
+            if not m:
+                return None
+            d, mo, y, h, mi, sec = m.groups()
+        return datetime(int(y), int(mo), int(d), int(h), int(mi), int(sec or 0), tzinfo=TZ)
+    except ValueError:
+        return None
+
+
+def deadline_passed(db, key):
+    d = parse_deadline((db.get('deadlines') or {}).get(key))
+    return bool(d and datetime.now(TZ) >= d)
+
+
+def compose_prompt(sp):
+    parts = []
+    for k, title in PROMPT_TITLES:
+        txt = (sp or {}).get(k, '')
+        if txt:
+            parts.append('## %s\n%s' % (title, txt))
+    return '\n\n'.join(parts)
+
+
 def as_bool(v):
     if not isinstance(v, bool):
         raise ValueError('Valeur invalide.')
@@ -240,8 +311,10 @@ def clean_filename(v):
 def empty_db():
     return {
         'rev': 1, 'seq': 1000, 'eleves': {}, 'agents': {},
-        'tech': {'code': '', 'nom': 'Technicien SOSUP', 'role': 'Technicien', 'lastSeen': None},
-        'directeur': {'code': '', 'nom': 'Directeur Général', 'role': 'Directeur Général SOSUP', 'lastSeen': None},
+        'tech': {'code': '', 'nom': 'Technicien SOSUP', 'role': 'Technicien', 'lastSeen': None, 'login': '', 'pwd': ''},
+        'directeur': {'code': '', 'nom': 'Directeur Général', 'role': 'Directeur Général SOSUP', 'lastSeen': None,
+                      'login': '', 'pwd': ''},
+        'systemPrompt': {'permis': '', 'interdit': '', 'reponse': '', 'regles': '', 'updatedAt': None, 'updatedBy': ''},
         'messages': [], 'reclamations': [],
         'deadlines': {'voeuxEleves': None, 'traitement': None, 'customMsg': ''},
     }
@@ -312,7 +385,9 @@ def norm_attestation(v):
     # NB : le code de connexion de l'agent n'est JAMAIS stocké dans l'attestation (l'élève la voit).
     return {'orientation': as_str(v.get('orientation'), 300), 'remarques': as_str(v.get('remarques'), 1000),
             'agentNom': as_str(v.get('agentNom'), 80), 'dateEmission': as_str(v.get('dateEmission'), 40),
-            'signature': as_str(v.get('signature'), 20)}
+            'signature': as_str(v.get('signature'), 20),
+            **({'modifieLe': as_str(v.get('modifieLe'), 40), 'modifiePar': as_str(v.get('modifiePar'), 80)}
+               if v.get('modifieLe') else {})}
 
 
 def norm_notifications(store, lst):
@@ -393,6 +468,12 @@ class Store:
                     base = empty_db()
                     for k, v in base.items():
                         db.setdefault(k, v)
+                    for who in ('tech', 'directeur'):
+                        db[who].setdefault('login', '')
+                        db[who].setdefault('pwd', '')
+                    for a in db['agents'].values():
+                        a.setdefault('login', '')
+                        a.setdefault('pwd', '')
                     if p != self.dbfile:
                         log.warning('db.json illisible : données restaurées depuis %s', p)
                     return db
@@ -407,6 +488,12 @@ class Store:
             if data:
                 for k, v in empty_db().items():
                     data.setdefault(k, v)
+                for who in ('tech', 'directeur'):
+                    data[who].setdefault('login', '')
+                    data[who].setdefault('pwd', '')
+                for a in data['agents'].values():
+                    a.setdefault('login', '')
+                    a.setdefault('pwd', '')
                 self._write(data, cloud=False)
                 log.warning('Base restaurée depuis Supabase.')
                 return data
@@ -510,13 +597,13 @@ class Store:
         db['directeur']['code'] = os.environ.get('SOSUP_DIR_CODE') or rc('D-', 8)
         for who in ADMIN:
             if not SAFE_ID.fullmatch(db[who]['code']):
-                raise SystemExit('SOSUP_TECH_CODE / SOSUP_DIR_CODE : lettres, chiffres, - et _ uniquement (40 max).')
+                raise SystemExit('SOSUP_TECH_CODE / SOSUP_DIR_CODE : lettres MAJUSCULES, chiffres et - uniquement (ex. TECH-2026).')
         lines = ['CODES DE PREMIÈRE CONNEXION SOSUP (à noter puis à changer dans Configuration > Codes d\'accès)',
                  '', 'Technicien : ' + db['tech']['code'], 'Directeur   : ' + db['directeur']['code']]
         if DEMO:
             ac, ec = rc('A-', 6), rc('E-', 6)
             db['agents'][ac] = {'code': ac, 'nom': 'Agent Démo', 'role': 'Agent SOSUP', 'initiales': 'AD',
-                                'blocked': False, 'lastSeen': None}
+                                'blocked': False, 'lastSeen': None, 'login': '', 'pwd': ''}
             e = blank_eleve(ec)
             e.update({'nom': 'DEMO', 'prenom': 'Élève', 'sexe': 'M', 'naissance': '01/01/2007',
                       'lieuNaissance': 'Libreville', 'lycee': 'Lycée de démonstration', 'serie': 'A1',
@@ -619,19 +706,41 @@ class Store:
                 pass
 
     # -- connexion
-    def find_login(self, code):
+    def find_login(self, code, kind=None):
+        """kind='eleve' : numéro de Bac seulement ; kind='admin' : codes de l'administration seulement."""
         db = self.db
         if not isinstance(code, str) or not SAFE_ID.fullmatch(code):
             return None
-        if db['tech']['code'] and hmac.compare_digest(code, db['tech']['code']):
-            return 'tech', 'tech'
-        if db['directeur']['code'] and hmac.compare_digest(code, db['directeur']['code']):
-            return 'directeur', 'directeur'
-        if code in db['agents']:
-            return 'agent', code
-        if code in db['eleves']:
+        if kind != 'eleve':
+            if db['tech']['code'] and hmac.compare_digest(code, db['tech']['code']):
+                return 'tech', 'tech'
+            if db['directeur']['code'] and hmac.compare_digest(code, db['directeur']['code']):
+                return 'directeur', 'directeur'
+            if code in db['agents']:
+                return 'agent', code
+        if kind != 'admin' and code in db['eleves']:
             return 'eleve', code
         return None
+
+    def admin_record(self, role, ref):
+        db = self.db
+        return db['agents'].get(ref) if role == 'agent' else db.get(role)
+
+    def find_by_login(self, login):
+        """Identifiant d'administration (insensible à la casse) -> (role, ref, enregistrement) ou None."""
+        db, login = self.db, login.lower()
+        for who in ADMIN:
+            if db[who].get('login') == login:
+                return who, who, db[who]
+        for code, a in db['agents'].items():
+            if a.get('login') == login:
+                return 'agent', code, a
+        return None
+
+    def login_in_use(self, login, exclude=None):
+        db = self.db
+        recs = [db['tech'], db['directeur']] + list(db['agents'].values())
+        return any(r is not exclude and r.get('login') == login for r in recs)
 
     def code_in_use(self, code):
         db = self.db
@@ -725,7 +834,30 @@ class Sessions:
 
 # ----------------------------------------------------------------------------- vue filtrée par rôle
 def agent_pub(a):
-    return {k: a.get(k) for k in ('code', 'nom', 'role', 'initiales', 'blocked', 'lastSeen')}
+    d = {k: a.get(k) for k in ('code', 'nom', 'role', 'initiales', 'blocked', 'lastSeen', 'login')}
+    d['hasPwd'] = bool(a.get('pwd'))
+    return d
+
+
+def admin_pub(a):
+    d = {k: a.get(k) for k in ('code', 'nom', 'role', 'lastSeen', 'login')}
+    d['hasPwd'] = bool(a.get('pwd'))
+    return d
+
+
+def access_info(db, sess):
+    """Etat d'accès de la personne connectée : ok / blocked / agents_closed (+ délai des vœux dépassé)."""
+    role, ref = sess['role'], sess['ref']
+    state = 'ok'
+    if role == 'eleve' and db['eleves'][ref]['blocked']:
+        state = 'blocked'
+    elif role == 'agent':
+        if db['agents'][ref]['blocked']:
+            state = 'blocked'
+        elif deadline_passed(db, 'traitement'):
+            state = 'agents_closed'
+    vc = role == 'eleve' and state == 'ok' and deadline_passed(db, 'voeuxEleves')
+    return {'state': state, 'voeuxClosed': vc, 'key': state + ('|vc' if vc else '')}
 
 
 def agent_can_see(m, code):
@@ -734,10 +866,17 @@ def agent_can_see(m, code):
 
 def build_view(db, sess):
     role, ref = sess['role'], sess['ref']
+    acc = access_info(db, sess) if role not in ADMIN else {'state': 'ok', 'voeuxClosed': False, 'key': 'ok'}
     view = {'eleves': {}, 'agents': {}, 'messages': [], 'reclamations': [], 'deadlines': db['deadlines'],
+            'access': acc,
             'tech': {'code': '', 'nom': db['tech']['nom'], 'role': db['tech']['role'], 'lastSeen': None},
             'directeur': {'code': '', 'nom': db['directeur']['nom'], 'role': db['directeur']['role'],
                           'lastSeen': None}}
+    if acc['state'] != 'ok':                      # bloqué / délai agents dépassé : aucune donnée n'est transmise
+        view['deadlines'] = {'voeuxEleves': None, 'traitement': None, 'customMsg': ''}
+        view['tech'] = {'code': '', 'nom': '', 'role': '', 'lastSeen': None}
+        view['directeur'] = {'code': '', 'nom': '', 'role': '', 'lastSeen': None}
+        return view
     if role == 'eleve':
         view['eleves'] = {ref: db['eleves'][ref]}
         view['tech'] = {'code': '', 'nom': '', 'role': '', 'lastSeen': None}
@@ -752,9 +891,10 @@ def build_view(db, sess):
     else:
         view['eleves'] = db['eleves']
         view['agents'] = {c: agent_pub(a) for c, a in db['agents'].items()}
-        view['tech'] = db['tech']
-        view['directeur'] = db['directeur']
+        view['tech'] = admin_pub(db['tech'])
+        view['directeur'] = admin_pub(db['directeur'])
         view['messages'] = db['messages']
+        view['systemPrompt'] = db['systemPrompt']
     return view
 
 
@@ -836,8 +976,12 @@ def apply_eleve_diff(store, sess, res, num, e, d, user):
     role = sess['role']
     admin, is_agent, is_eleve = role in ADMIN, role == 'agent', role == 'eleve'
     user_nom = user['nom'] if user else ''
+    vclosed = is_eleve and deadline_passed(store.db, 'voeuxEleves')
     for k, v in d.items():
         try:
+            if vclosed and k in ('voeux', 'voeuxBrouillon', 'docs'):
+                raise ValueError('Le délai de soumission des vœux est dépassé. Seuls le technicien et le directeur '
+                                 'peuvent encore intervenir.')
             if k in PROFILE_FIELDS:
                 if admin:
                     set_profile(e, k, v)
@@ -885,6 +1029,15 @@ def apply_eleve_diff(store, sess, res, num, e, d, user):
                     res.forbidden += 1
                 elif v is None:
                     e['attestation'] = None
+                elif admin:                                    # modification d'une attestation existante
+                    if e['attestation'] is None:
+                        res.forbidden += 1
+                    else:
+                        if not isinstance(v, dict) or not as_str(v.get('orientation'), 300):
+                            raise ValueError('Indiquez l\'orientation finale.')
+                        e['attestation'].update({'orientation': as_str(v.get('orientation'), 300),
+                                                 'remarques': as_str(v.get('remarques'), 1000),
+                                                 'modifieLe': now_dt(), 'modifiePar': user_nom})
                 elif not is_agent:
                     res.forbidden += 1
                 elif e['attestation'] is not None:
@@ -947,7 +1100,8 @@ def patch_agent(store, sess, res, code, d):
         if not nom:
             raise ValueError('Remplissez tous les champs.')
         db['agents'][code] = {'code': code, 'nom': nom, 'role': as_str(d.get('role'), 60) or 'Agent SOSUP',
-                              'initiales': initials(nom), 'blocked': d.get('blocked') is True, 'lastSeen': None}
+                              'initiales': initials(nom), 'blocked': d.get('blocked') is True, 'lastSeen': None,
+                              'login': '', 'pwd': ''}
         return
     if 'code' in d:
         raise ValueError('Code déjà existant.')
@@ -962,8 +1116,6 @@ def patch_agent(store, sess, res, code, d):
                 a['role'] = as_str(v, 60)
             elif k == 'blocked':
                 a['blocked'] = as_bool(v)
-                if a['blocked']:
-                    SESSIONS.kill_subject('agent', code)
         except ValueError as err:
             res.invalid = res.invalid or str(err)
 
@@ -1006,6 +1158,9 @@ def apply_patch(store, sess, patch):
     res = Result()
     if not isinstance(patch, dict):
         raise ValueError('Requête invalide.')
+    if not admin and access_info(db, sess)['state'] != 'ok':   # bloqué ou délai agents dépassé : plus aucune écriture
+        res.forbidden += 1
+        return res, False
     before = json.dumps(db, ensure_ascii=False)
     user = db['agents'].get(sess['ref']) if role == 'agent' else db.get(role) if admin else None
     user_nom = user['nom'] if user else ''
@@ -1065,16 +1220,33 @@ def apply_patch(store, sess, patch):
         except ValueError as err:
             res.invalid = res.invalid or str(err)
 
-    # --- délais
+    # --- délais (heure du Gabon)
     dl = patch.get('deadlines')
     if dl is not None:
         if not admin:
             res.forbidden += 1
         elif isinstance(dl, dict):
             try:
-                db['deadlines'] = {'voeuxEleves': opt_str(dl.get('voeuxEleves'), 60),
-                                   'traitement': opt_str(dl.get('traitement'), 60),
-                                   'customMsg': as_str(dl.get('customMsg'), 300)}
+                new = {'voeuxEleves': opt_str(dl.get('voeuxEleves'), 60), 'traitement': opt_str(dl.get('traitement'), 60),
+                       'customMsg': as_str(dl.get('customMsg'), 300)}
+                for k in ('voeuxEleves', 'traitement'):
+                    if new[k] and not parse_deadline(new[k]):
+                        raise ValueError('Date limite invalide.')
+                db['deadlines'] = new
+            except ValueError as err:
+                res.invalid = res.invalid or str(err)
+
+    # --- prompt système (administration uniquement)
+    sp = patch.get('systemPrompt')
+    if sp is not None:
+        if not admin:
+            res.forbidden += 1
+        elif isinstance(sp, dict):
+            try:
+                new = {k: raw_text(sp.get(k), 4000) for k in PROMPT_KEYS}
+                if any(new[k] != db['systemPrompt'].get(k) for k in PROMPT_KEYS):
+                    new.update({'updatedAt': now_dt(), 'updatedBy': user_nom})
+                    db['systemPrompt'] = new
             except ValueError as err:
                 res.invalid = res.invalid or str(err)
 
@@ -1116,6 +1288,16 @@ def export_all(store):
     return {'format': 'SOSUP-sauvegarde', 'version': 1, 'exportedAt': now_dt(), 'db': db, 'blobs': blobs}
 
 
+def norm_cred(src, used):
+    """Identifiant + empreinte de mot de passe d'une sauvegarde (jamais de mot de passe en clair)."""
+    login, pwd = src.get('login'), src.get('pwd')
+    if isinstance(login, str) and isinstance(pwd, str) and LOGIN_RE.fullmatch(login) and PWD_RE.fullmatch(pwd) \
+            and login.lower() not in used:
+        used.add(login.lower())
+        return {'login': login.lower(), 'pwd': pwd}
+    return {'login': '', 'pwd': ''}
+
+
 def build_db_from_import(store, obj):
     if not isinstance(obj, dict) or not isinstance(obj.get('db'), dict):
         raise ValueError('Fichier non conforme.')
@@ -1132,7 +1314,7 @@ def build_db_from_import(store, obj):
     db = empty_db()
     db['rev'] = store.db['rev'] + 1                  # la révision ne doit jamais revenir en arrière
     db['seq'] = max(1000, int(src.get('seq', 1000)) if isinstance(src.get('seq'), int) else 1000)
-    used = set()
+    used, used_logins = set(), set()
 
     def take(code):
         if not isinstance(code, str) or not SAFE_ID.fullmatch(code) or code in used:
@@ -1145,14 +1327,14 @@ def build_db_from_import(store, obj):
         if not isinstance(s, dict):
             raise ValueError('Fichier non conforme.')
         db[who] = {'code': take(s.get('code')), 'nom': as_str(s.get('nom'), 80) or role, 'role': role,
-                   'lastSeen': opt_str(s.get('lastSeen'), 40)}
+                   'lastSeen': opt_str(s.get('lastSeen'), 40), **norm_cred(s, used_logins)}
     for code, a in (src.get('agents') or {}).items():
         if not isinstance(a, dict):
             raise ValueError('Fichier non conforme.')
         nom = as_str(a.get('nom'), 80)
         db['agents'][take(code)] = {'code': code, 'nom': nom, 'role': as_str(a.get('role'), 60) or 'Agent SOSUP',
                                     'initiales': initials(nom), 'blocked': a.get('blocked') is True,
-                                    'lastSeen': opt_str(a.get('lastSeen'), 40)}
+                                    'lastSeen': opt_str(a.get('lastSeen'), 40), **norm_cred(a, used_logins)}
     lookup = lambda bid: ({'nom': blobs[bid]['nom'], 'type': blobs[bid]['type']} if bid in blobs else None)
     shadow = type('S', (), {'next_id': staticmethod(lambda: _bump(db))})
     for num, e in (src.get('eleves') or {}).items():
@@ -1170,6 +1352,9 @@ def build_db_from_import(store, obj):
                                'read': m.get('read') is True, 'fichier': fobj})
     ids = [m['id'] for m in db['messages']] + [n['id'] for e in db['eleves'].values() for n in e['notifications']]
     db['seq'] = max([db['seq']] + ids)
+    sp = src.get('systemPrompt') if isinstance(src.get('systemPrompt'), dict) else {}
+    db['systemPrompt'] = {**{k: raw_text(sp.get(k), 4000) for k in PROMPT_KEYS},
+                          'updatedAt': opt_str(sp.get('updatedAt'), 40), 'updatedBy': as_str(sp.get('updatedBy'), 80)}
     dl = src.get('deadlines') if isinstance(src.get('deadlines'), dict) else {}
     db['deadlines'] = {'voeuxEleves': opt_str(dl.get('voeuxEleves'), 60), 'traitement': opt_str(dl.get('traitement'), 60),
                        'customMsg': as_str(dl.get('customMsg'), 300)}
@@ -1210,7 +1395,8 @@ def do_reset(store):
         db['rev'] = old['rev'] + 1
         db['seq'] = old['seq']
         for who in ADMIN:
-            db[who] = {k: old[who].get(k) for k in ('code', 'nom', 'role', 'lastSeen')}
+            db[who] = {k: old[who].get(k) for k in ('code', 'nom', 'role', 'lastSeen', 'login', 'pwd')}
+        db['systemPrompt'] = old['systemPrompt']          # le prompt système est un réglage : on le conserve
         store.db = db
         store.gc_blobs()
         store._write(db)
@@ -1289,7 +1475,7 @@ class Handler(BaseHTTPRequestHandler):
                 db = STORE.db
                 if s['role'] == 'eleve' and s['ref'] not in db['eleves']:
                     return None, None
-                if s['role'] == 'agent' and (s['ref'] not in db['agents'] or db['agents'][s['ref']]['blocked']):
+                if s['role'] == 'agent' and s['ref'] not in db['agents']:
                     return None, None
                 return v, s
         return None, None
@@ -1316,6 +1502,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.api(method, u.path, parse_qs(u.query))
             if method == 'GET' and u.path in ('/', '/index.html'):
                 return self.static()
+            if method == 'GET' and STATIC_FILE_RE.fullmatch(u.path):
+                return self.static_file(u.path[1:])
             raise HttpError(404, 'Introuvable.')
         except HttpError as e:
             self.send_json(e.status, {'error': e.msg})
@@ -1346,6 +1534,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def static_file(self, name):
+        for d in (STATIC, BASE):
+            p = os.path.join(d, name)
+            if os.path.isfile(p):
+                with open(p, 'rb') as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header('Content-Type', IMG_TYPES[os.path.splitext(name)[1].lower()])
+                self.send_header('Content-Length', str(len(body)))
+                self.send_header('Cache-Control', 'public, max-age=86400')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.end_headers()
+                self.wfile.write(body)
+                return
+        raise HttpError(404, 'Introuvable.')
+
     def api(self, method, path, query):
         if path == '/api/health' and method == 'GET':
             return self.send_json(200, {'ok': True})
@@ -1368,9 +1572,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.patch(sess)
         if path.startswith('/api/blob/') and method == 'GET':
             return self.blob(sess, path[len('/api/blob/'):])
-        if path in ('/api/export', '/api/import', '/api/reset'):
+        if path in ('/api/export', '/api/import', '/api/reset', '/api/credentials', '/api/system-prompt'):
             if role not in ADMIN:
                 raise HttpError(403, 'Action non autorisée.')
+            if path == '/api/credentials' and method == 'POST':
+                return self.credentials(sess)
+            if path == '/api/system-prompt' and method == 'GET':
+                with STORE.lock:
+                    return self.send_json(200, {'prompt': compose_prompt(STORE.db['systemPrompt']),
+                                                'sections': STORE.db['systemPrompt']})
             if path == '/api/export' and method == 'GET':
                 with STORE.lock:
                     data = export_all(STORE)
@@ -1393,39 +1603,102 @@ class Handler(BaseHTTPRequestHandler):
     # -- connexion : le code est vérifié uniquement ici
     def login(self):
         ip = self.ip()
-        body = self.read_json(2048)
+        body = self.read_json(4096)
         left = SESSIONS.locked_for(ip)
         if left:
             return self.send_json(429, {'retry': left})
-        code = body.get('code') if isinstance(body, dict) else None
-        with STORE.lock:
-            found = STORE.find_login(code)
-            if found and found[0] == 'agent' and STORE.db['agents'][found[1]]['blocked']:
-                log.info('Connexion refusée (agent bloqué) depuis %s', ip)
-                return self.send_json(403, {'role': 'agent'})
-            if found:
-                role, ref = found
+        if not isinstance(body, dict):
+            body = {}
+        kind = body.get('kind') if body.get('kind') in ('eleve', 'admin') else None
+        found = None
+        if kind == 'admin' and 'login' in body:                      # identifiant + mot de passe
+            login, pwd = body.get('login'), body.get('password')
+            cand = None
+            if isinstance(login, str) and LOGIN_RE.fullmatch(login.strip()):
+                with STORE.lock:
+                    cand = STORE.find_by_login(login.strip())
+                    stored = cand[2].get('pwd') if cand else ''
+            else:
+                stored = ''
+            ok = verify_password(pwd if isinstance(pwd, str) and len(pwd) <= 128 else '', stored or DUMMY_HASH)
+            if cand and stored and ok:
+                found = (cand[0], cand[1])
+        else:                                                         # code (n° de Bac ou code d'accès)
+            with STORE.lock:
+                found = STORE.find_login(body.get('code'), kind)
+                if found and found[0] != 'eleve' and STORE.admin_record(*found).get('pwd'):
+                    return self.send_json(403, {'needsPassword': True,
+                                                'error': 'Ce compte est protégé : utilisez votre identifiant et votre mot de passe.'})
+        if found:
+            role, ref = found
+            with STORE.lock:
                 SESSIONS.ok(ip)
+                db = STORE.db
                 if role != 'eleve':
-                    rec = STORE.db['agents'][ref] if role == 'agent' else STORE.db[role]
-                    rec['lastSeen'] = now_dt()
+                    STORE.admin_record(role, ref)['lastSeen'] = now_dt()
                     STORE.commit()
+                blocked = (role == 'eleve' and db['eleves'][ref]['blocked']) or \
+                          (role == 'agent' and db['agents'][ref]['blocked'])
                 sid = SESSIONS.create(role, ref, ip)
-                log.info('Connexion %s depuis %s', role, ip)
-                return self.send_json(200, {'role': role, 'ref': ref}, self.cookie(sid))
+            log.info('Connexion %s depuis %s', role, ip)
+            return self.send_json(200, {'role': role, 'ref': ref, 'blocked': bool(blocked)}, self.cookie(sid))
         lock, remaining = SESSIONS.fail(ip)
-        log.warning('Code incorrect depuis %s', ip)
+        log.warning('Connexion refusée depuis %s', ip)
         if lock:
             return self.send_json(429, {'retry': lock})
         return self.send_json(401, {'left': remaining})
 
+    def credentials(self, sess):
+        """Identifiant + mot de passe d'un compte de l'administration (technicien, directeur ou agent)."""
+        body = self.read_json(4096)
+        if not isinstance(body, dict):
+            raise HttpError(400, 'Requête invalide.')
+        who, ref = body.get('who'), body.get('ref')
+        with STORE.lock:
+            db = STORE.db
+            if who in ADMIN:
+                rec, subj = db[who], (who, who)
+            elif who == 'agent' and isinstance(ref, str) and ref in db['agents']:
+                rec, subj = db['agents'][ref], ('agent', ref)
+            else:
+                raise HttpError(404, 'Compte introuvable.')
+            if body.get('clear') is True:
+                rec['login'], rec['pwd'] = '', ''
+            else:
+                login, pwd = body.get('login'), body.get('password')
+                if login is None and not pwd:
+                    raise HttpError(400, 'Rien à enregistrer.')
+                new_login, new_pwd = rec.get('login', ''), rec.get('pwd', '')
+                if login is not None:
+                    if not isinstance(login, str) or not LOGIN_RE.fullmatch(login.strip()):
+                        raise HttpError(400, 'Identifiant invalide : 3 à 60 caractères (lettres, chiffres, . _ - @).')
+                    new_login = login.strip().lower()
+                    if STORE.login_in_use(new_login, exclude=rec):
+                        raise HttpError(400, 'Cet identifiant est déjà utilisé.')
+                if pwd:
+                    if not isinstance(pwd, str) or not 8 <= len(pwd) <= 128:
+                        raise HttpError(400, 'Le mot de passe doit contenir au moins 8 caractères.')
+                    if pwd.lower() == new_login:
+                        raise HttpError(400, "Le mot de passe ne doit pas être identique à l'identifiant.")
+                    new_pwd = hash_password(pwd)
+                if not new_login or not new_pwd:
+                    raise HttpError(400, 'Définissez un identifiant ET un mot de passe.')
+                rec['login'], rec['pwd'] = new_login, new_pwd
+            STORE.commit()
+        if subj != (sess['role'], sess['ref']):                       # l'intéressé doit se reconnecter
+            SESSIONS.kill_subject(*subj)
+        log.warning('Identifiants modifiés pour %s par %s', who if who in ADMIN else 'agent ' + str(ref), sess['role'])
+        return self.send_json(200, {'ok': True})
+
     def state(self, sess, query):
         rev = (query.get('rev') or [None])[0]
+        now_ms = int(time.time() * 1000)
         with STORE.lock:
             db = STORE.db
             if rev is not None and rev.isdigit() and int(rev) == db['rev']:
-                return self.send_json(200, {'unchanged': True, 'rev': db['rev']})
-            return self.send_json(200, {'db': build_view(db, sess), 'rev': db['rev']})
+                key = 'ok' if sess['role'] in ADMIN else access_info(db, sess)['key']
+                return self.send_json(200, {'unchanged': True, 'rev': db['rev'], 'access': key, 'now': now_ms})
+            return self.send_json(200, {'db': build_view(db, sess), 'rev': db['rev'], 'now': now_ms})
 
     def patch(self, sess):
         patch = self.read_json(LIMIT_PATCH)
@@ -1448,6 +1721,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def blob(self, sess, bid):
         with STORE.lock:
+            if sess['role'] not in ADMIN and access_info(STORE.db, sess)['state'] != 'ok':
+                raise HttpError(404, 'Fichier introuvable.')
             if not BLOB_ID.fullmatch(bid) or not blob_allowed(STORE.db, sess, bid):
                 raise HttpError(404, 'Fichier introuvable.')
             b = STORE.get_blob(bid)
@@ -1489,6 +1764,25 @@ def main():
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s', stream=sys.stderr)
     os.umask(0o077)
     STORE = Store(DATA)
+    reset = os.environ.get('SOSUP_RESET_CREDS', '') + (',' + sys.argv[sys.argv.index('--reset-creds') + 1]
+                                                       if '--reset-creds' in sys.argv else '')
+    who_list = [w.strip() for w in reset.split(',') if w.strip()]
+    if who_list:
+        with STORE.lock:
+            for w in who_list:
+                if w in ADMIN:
+                    STORE.db[w]['login'] = STORE.db[w]['pwd'] = ''
+                elif w in ('agents', 'all'):
+                    for a in STORE.db['agents'].values():
+                        a['login'] = a['pwd'] = ''
+                    if w == 'all':
+                        for x in ADMIN:
+                            STORE.db[x]['login'] = STORE.db[x]['pwd'] = ''
+            STORE.commit()
+        log.warning('Identifiants / mots de passe effacés pour : %s (connexion par code de nouveau possible)', ', '.join(who_list))
+        if '--reset-creds' in sys.argv:
+            STORE.flush_cloud()
+            return
     if '--codes' in sys.argv:
         print('Technicien :', STORE.db['tech']['code'])
         print('Directeur  :', STORE.db['directeur']['code'])
