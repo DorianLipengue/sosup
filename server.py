@@ -456,50 +456,72 @@ class Store:
         if sb:
             threading.Thread(target=self._cloud_loop, daemon=True).start()
             log.info('Supabase activé : double sauvegarde cloud.')
-        self.db = self._load()
+        self.db = self._load(startup=True)      # EN PREMIER : Supabase fait foi, jamais écrasé
 
     # -- lecture / écriture atomique
-    def _load(self):
+    @staticmethod
+    def _normalize(db):
+        """Complète une base lue (disque ou cloud) avec les champs ajoutés par les versions récentes."""
+        for k, v in empty_db().items():
+            db.setdefault(k, v)
+        for who in ('tech', 'directeur'):
+            db[who].setdefault('login', '')
+            db[who].setdefault('pwd', '')
+        for a in db['agents'].values():
+            a.setdefault('login', '')
+            a.setdefault('pwd', '')
+        return db
+
+    def _read_local(self):
+        """Lit db.json (ou sa copie .bak). Renvoie la base, ou None si aucun fichier lisible."""
         for p in (self.dbfile, self.dbfile + '.bak'):
             if os.path.exists(p):
                 try:
                     with open(p, 'r', encoding='utf-8') as f:
-                        db = json.load(f)
-                    base = empty_db()
-                    for k, v in base.items():
-                        db.setdefault(k, v)
-                    for who in ('tech', 'directeur'):
-                        db[who].setdefault('login', '')
-                        db[who].setdefault('pwd', '')
-                    for a in db['agents'].values():
-                        a.setdefault('login', '')
-                        a.setdefault('pwd', '')
+                        db = self._normalize(json.load(f))
                     if p != self.dbfile:
                         log.warning('db.json illisible : données restaurées depuis %s', p)
                     return db
                 except Exception:
                     log.exception('Lecture de %s impossible', p)
-        if sb:                                  # disque vide (ex. Render redémarré) : on relit Supabase
-            try:
-                data = sb.table('sosup_db').get(1)
-            except Exception as e:
-                # On refuse de démarrer : sinon on créerait une base vide qui écraserait celle du cloud.
-                raise SystemExit('ERREUR : Supabase injoignable (%s). Démarrage annulé pour ne pas perdre les données.' % e)
+        return None
+
+    def _read_cloud(self):
+        """Lit la base dans Supabase. Renvoie None seulement si Supabase est VRAIMENT vide."""
+        try:
+            data = sb.table('sosup_db').get(1)
+        except Exception as e:
+            # On refuse de démarrer : sinon on créerait une base vide qui écraserait celle du cloud.
+            raise SystemExit('ERREUR : Supabase injoignable (%s). Démarrage annulé pour ne pas perdre les données.' % e)
+        return self._normalize(data) if data else None
+
+    def _load(self, startup=False):
+        # 1. Au démarrage, Supabase fait foi : on restaure le disque local à partir du cloud.
+        if sb and startup:
+            data = self._read_cloud()
             if data:
-                for k, v in empty_db().items():
-                    data.setdefault(k, v)
-                for who in ('tech', 'directeur'):
-                    data[who].setdefault('login', '')
-                    data[who].setdefault('pwd', '')
-                for a in data['agents'].values():
-                    a.setdefault('login', '')
-                    a.setdefault('pwd', '')
+                self._write(data, cloud=False)          # le cloud est déjà à jour : on ne le réécrit pas
+                log.info('Données restaurées depuis Supabase')
+                return data
+            log.info('Supabase vide')
+        # 2. Disque local (aussi utilisé par reload() : le cloud peut avoir un envoi en attente, donc plus ancien)
+        db = self._read_local()
+        if db:
+            if sb and startup:                          # Supabase vide mais le disque a des données : on les y envoie
+                self._write(db)
+                log.info('Données locales envoyées vers Supabase')
+            return db
+        if sb and not startup:                          # disque vide : on relit Supabase
+            data = self._read_cloud()
+            if data:
                 self._write(data, cloud=False)
                 log.warning('Base restaurée depuis Supabase.')
                 return data
         if os.path.exists(self.dbfile) or os.path.exists(self.dbfile + '.bak'):
             raise SystemExit('ERREUR : data/db.json est corrompu et aucune copie lisible n\'existe. '
                              'Restaurez une sauvegarde de data/backups/ (voir le guide).')
+        # 3. Seulement si Supabase ET le disque sont vides : données initiales
+        log.info('Supabase vide, création des données initiales')
         db = self._initial()
         self._write(db)
         return db
@@ -536,6 +558,7 @@ class Store:
                 continue
             try:
                 sb.table('sosup_db').upsert_raw(1, text)
+                log.info('Sauvegarde Supabase OK')
             except Exception as e:
                 log.warning('Supabase save fail: %s', e)
                 with self._cloud_lock:
