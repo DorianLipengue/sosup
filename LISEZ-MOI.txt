@@ -169,3 +169,48 @@ POINTS DE SÉCURITÉ À CONNAÎTRE
    agent qu'à des personnes de confiance, et bloquez-le dès qu'il n'est plus utile.
  * Les codes sont stockés en clair dans data/db.json (l'interface technicien doit pouvoir les afficher).
    Le dossier data/ n'est lisible que par le compte "sosup" ; ne le placez jamais dans le dossier web d'Apache.
+
+NOUVEAUTÉS DE CETTE VERSION
+---------------------------
+ Connexion
+   * Deux espaces : « Élève » (numéro de baccalauréat) et « Administration » (identifiant + mot de passe,
+     ou code d'accès pour la toute première connexion). Un numéro de bac ne marche pas côté administration,
+     et inversement.
+   * Les codes (numéros de bac, codes d'accès, codes agents) s'écrivent en MAJUSCULES, chiffres et tiret.
+     Si vous utilisez SOSUP_TECH_CODE / SOSUP_DIR_CODE, mettez-les en majuscules (ex. TECH-2026), sinon le
+     serveur refuse de démarrer.
+   * Image de fond : déposez votre photo sous le nom  fond.jpg  à côté de index.html (même dossier que le site,
+     ou dans /opt/sosup/public/). Sans photo, une illustration de secours s'affiche.
+
+ Identifiants et mots de passe de l'administration
+   * Après connexion : Configuration > « Identifiants et mots de passe ». Le technicien et le directeur
+     définissent un identifiant et un mot de passe pour chaque personne de l'administration, eux-mêmes compris.
+   * Dès qu'un mot de passe existe, le code d'accès de ce compte ne permet plus de se connecter.
+   * Les mots de passe sont chiffrés (PBKDF2) sur le serveur et ne s'affichent jamais.
+   * Mot de passe oublié : l'autre administrateur peut retirer les identifiants (bouton « Retirer »).
+     Si personne n'a plus accès :
+        Ubuntu :  sudo -u sosup python3 /opt/sosup/server.py --reset-creds tech      (ou directeur, ou all)
+        Render  :  variable  SOSUP_RESET_CREDS = tech   (ou directeur, ou all), redéployer, se connecter avec le
+                   code, puis SUPPRIMER la variable.
+
+ Délais (Délais & Alertes) — heure du Gabon
+   * Date limite des vœux dépassée : aucun élève ne peut plus soumettre, enregistrer un brouillon ni modifier ses
+     documents. Le serveur applique la règle (contourner l'interface ne sert à rien).
+   * Date limite de traitement dépassée : les agents voient une page « accès fermé » et ne peuvent plus rien faire.
+   * Technicien et directeur restent autorisés. Effacer ou repousser la date rouvre l'accès immédiatement.
+
+ Comptes bloqués
+   * Un élève ou un agent bloqué se connecte, mais ne voit qu'une page blanche lui disant que son compte est bloqué
+     et de contacter les administrateurs. Aucune donnée ne lui est envoyée. Débloqué, il retrouve son espace sans
+     se reconnecter.
+
+ Attestations d'orientation
+   * Orientations émises : boutons « Modifier » et « Supprimer » (technicien et directeur), avec fenêtre de
+     confirmation. L'élève est averti ; l'attestation modifiée porte la mention « modifiée le ... par ... ».
+
+ Prompt système
+   * Configuration > Maintenance : quatre zones (ce qu'il a le droit de faire, ce qu'il ne doit JAMAIS faire,
+     comment il répond, règles de l'administration). Réservé au technicien et au directeur, enregistré sur le
+     serveur, conservé lors d'une réinitialisation, inclus dans les sauvegardes.
+   * Le texte assemblé est disponible pour un assistant via  GET /api/system-prompt  (administrateurs seulement).
+     Attention : l'application ne contient pas encore d'assistant qui lit ce prompt ; il est prêt à être branché.
