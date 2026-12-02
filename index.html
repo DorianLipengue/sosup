@@ -11,20 +11,20 @@
 <style>
 
   :root {
-    --green-deep: #0a5c36;
-    --green-mid: #1a8754;
-    --green-light: #28a85a;
-    --gold: #c9a227;
-    --gold-light: #f0c444;
-    --navy: #0d1f3c;
+    --green-deep: #0b1d33;
+    --green-mid: #1b8cff;
+    --green-light: #4da3ff;
+    --gold: #f5a800;
+    --gold-light: #ffc247;
+    --navy: #0b1d33;
     --white: #ffffff;
-    --off-white: #f5f7f2;
-    --gray-light: #e8ede4;
-    --gray-mid: #9aab92;
+    --off-white: #f3f6fa;
+    --gray-light: #e3e9f1;
+    --gray-mid: #8794a8;
     --red-alert: #c0392b;
     --blue-info: #1565c0;
     --radius: 12px;
-    --shadow: 0 4px 24px rgba(10,92,54,0.13);
+    --shadow: 0 2px 14px rgba(11,29,51,0.10);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,59 +33,66 @@
   .screen { display: none; min-height: 100vh; }
   .screen.active { display: flex; flex-direction: column; }
 
-  /* ===== HERO ===== */
-  #screen-accueil {
-    background: linear-gradient(135deg, #0a5c36 0%, #0d1f3c 60%, #1a8754 100%);
-    position: relative; overflow: hidden;
-  }
-  #screen-accueil::before {
-    content: ''; position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='%23ffffff08' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23ffffff05' stroke-width='1'/%3E%3C/svg%3E") repeat;
-    pointer-events: none;
-  }
-  .accueil-bg-shapes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
-  .shape-circle { position: absolute; border-radius: 50%; opacity: 0.07; background: var(--gold-light); animation: float 6s ease-in-out infinite; }
-  .shape-circle:nth-child(1) { width:320px; height:320px; top:-80px; right:-80px; animation-delay:0s; }
-  .shape-circle:nth-child(2) { width:180px; height:180px; bottom:60px; left:-40px; animation-delay:2s; }
-  .shape-circle:nth-child(3) { width:100px; height:100px; top:40%; left:30%; animation-delay:4s; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  /* ===== CONNEXION ===== */
+  #screen-accueil { background:#26354a; min-height:100vh; }
+  .lg-top { background:#1b8cff; height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 7%; flex-shrink:0; }
+  .lg-brand { display:flex; align-items:center; gap:14px; color:#fff; }
+  .lg-mark { font-family:Georgia,'Times New Roman',serif; font-size:34px; font-weight:700; letter-spacing:1px; line-height:1; }
+  .lg-brand small { display:block; font-size:10.5px; opacity:.9; max-width:300px; line-height:1.3; border-left:1px solid rgba(255,255,255,.5); padding-left:14px; }
+  .lg-fb { color:#fff; width:30px; height:30px; display:flex; opacity:.95; }
+  .lg-fb svg { width:100%; height:100%; }
+  .lg-stage { flex:1; position:relative; display:flex; align-items:center; justify-content:center; padding:44px 7%;
+    background-color:#26354a; background-image:url('fond.jpg'), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='38'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23324259'/%3E%3Cg filter='url(%23b)'%3E%3Ccircle cx='240' cy='170' r='150' fill='%23566f93'/%3E%3Ccircle cx='620' cy='700' r='190' fill='%23415673'/%3E%3Ccircle cx='980' cy='160' r='120' fill='%236d86a8'/%3E%3Ccircle cx='1500' cy='120' r='160' fill='%23496286'/%3E%3C/g%3E%3Cg transform='translate(-440 0)'%3E%3Cpath d='M960 900C968 742 1090 678 1182 662L1288 662C1384 676 1492 742 1504 900Z' fill='%23b8643a'/%3E%3Cpath d='M1148 650L1322 650L1322 700C1290 742 1180 742 1148 700Z' fill='%23704331'/%3E%3Crect x='1190' y='560' width='96' height='112' rx='40' fill='%23704331'/%3E%3Cellipse cx='1238' cy='452' rx='108' ry='128' fill='%23825039'/%3E%3Cpath d='M1112 440C1100 300 1180 258 1240 258C1308 258 1384 300 1366 442C1346 392 1316 350 1240 346C1168 350 1132 392 1112 440Z' fill='%231b1411'/%3E%3C/g%3E%3C/svg%3E"); background-size:cover; background-position:center right; }
+  .lg-stage::before { content:''; position:absolute; top:0; right:0; bottom:0; left:0; background:rgba(12,22,36,.55); }
+  .lg-wrap { position:relative; z-index:2; width:100%; max-width:1120px; display:flex; gap:56px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .lg-left { flex:1 1 420px; color:#fff; max-width:560px; }
+  .lg-left h1 { font-size:34px; font-weight:500; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .lg-tag { background:#fff; color:#0b1d33; font-family:Georgia,'Times New Roman',serif; font-weight:700; padding:2px 16px; border-radius:4px; font-size:30px; }
+  .lg-rule { height:1px; background:rgba(255,255,255,.3); margin:22px 0; }
+  .lg-left h2 { color:#f5a800; font-size:21px; font-weight:700; text-align:center; margin-bottom:12px; line-height:1.3; }
+  .lg-left p { font-size:15px; line-height:1.6; text-align:justify; }
+  .lg-note { font-size:13px; color:#d6e6fb; line-height:1.5; }
+  .lg-note a { color:#7fbcff; }
+  .lg-card { flex:0 0 440px; max-width:100%; background:#eef5ff; border-radius:3px; box-shadow:0 10px 34px rgba(0,0,0,.38); overflow:hidden; }
+  .lg-card-head { background:#1b8cff; color:#fff; text-align:center; padding:22px 16px; font-size:19px; }
+  .lg-tabs { display:flex; background:#dbe8f9; }
+  .lg-tab { flex:1; padding:13px 8px; border:none; background:none; cursor:pointer; font-size:14px; font-weight:600; color:#44546b; border-bottom:3px solid transparent; font-family:inherit; }
+  .lg-tab.active { background:#eef5ff; color:#0b6fd6; border-bottom-color:#1b8cff; }
+  .lg-body { padding:26px 28px 28px; }
+  .lg-field { margin-bottom:16px; }
+  .lg-field label { display:block; font-size:14px; color:#2b3a4f; margin-bottom:6px; }
+  .lg-field label b { color:#d23b3b; margin-right:4px; }
+  .lg-input { position:relative; }
+  .lg-input input { width:100%; padding:11px 42px 11px 14px; border:1px solid #cdd7e4; border-radius:3px; background:#fff; font-size:15px; color:#1d2b3d; outline:none; font-family:inherit; }
+  .lg-input input:focus { border-color:#1b8cff; box-shadow:0 0 0 2px rgba(27,140,255,.18); }
+  .lg-input input:disabled { background:#eef1f5; }
+  .lg-eye { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#6b7a90; padding:6px; display:flex; }
+  .lg-eye svg { width:19px; height:19px; }
+  .lg-caps { display:none; color:#d23b3b; font-size:13px; margin:-6px 0 12px; }
+  .lg-caps.show { display:block; }
+  .lg-btn { width:100%; padding:12px; background:#1b8cff; color:#fff; border:none; border-radius:3px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .lg-btn:hover { background:#0f7de8; }
+  .lg-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .lg-link { display:block; text-align:center; margin-top:14px; color:#0b6fd6; font-size:13.5px; background:none; border:none; cursor:pointer; width:100%; font-family:inherit; }
+  .lg-link:hover { text-decoration:underline; }
+  .lg-err { display:none; margin-top:14px; padding:10px 12px; border-left:3px solid #d23b3b; background:#fdecec; color:#9b2222; font-size:13.5px; line-height:1.4; }
+  .lg-err.show { display:block; }
+  .lg-foot { background:rgba(38,38,38,.88); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:16px 7%; font-size:13px; gap:12px 24px; flex-wrap:wrap; flex-shrink:0; }
+  .lg-foot span.sep { opacity:.5; margin:0 8px; }
+  @media (max-width:900px) { .lg-card { flex:1 1 100%; } .lg-left h1 { font-size:26px; } .lg-tag { font-size:24px; } .lg-top { padding:0 5%; } .lg-stage { padding:30px 5%; } .lg-foot { padding:14px 5%; } }
 
-  .accueil-header { display:flex; align-items:center; justify-content:space-between; padding:22px 40px; position:relative; z-index:2; border-bottom:1px solid rgba(255,255,255,0.1); }
-  .logo-area { display:flex; align-items:center; gap:14px; }
-  .logo-icon { width:52px; height:52px; background:var(--gold); border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',Georgia,'Times New Roman',serif; font-size:22px; color:var(--navy); font-weight:700; box-shadow:0 4px 14px rgba(201,162,39,0.4); }
-  .logo-text { color:white; }
-  .logo-text .abbr { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:900; font-size:22px; letter-spacing:3px; }
-  .logo-text .full-name { font-size:10px; color:rgba(255,255,255,0.65); margin-top:2px; max-width:360px; line-height:1.3; }
-  .fb-badge { display:flex; align-items:center; gap:8px; background:rgba(24,119,242,0.25); border:1px solid rgba(24,119,242,0.5); border-radius:24px; padding:6px 14px; color:white; font-size:13px; cursor:pointer; transition:background 0.2s; text-decoration:none; }
-  .fb-badge:hover { background:rgba(24,119,242,0.45); }
-  .fb-badge svg { width:18px; height:18px; }
-  .clock-display { color:rgba(255,255,255,0.8); text-align:right; font-size:13px; }
-  .clock-time { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:20px; font-weight:700; color:var(--gold-light); }
-
-  .accueil-body { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; position:relative; z-index:2; }
-  .accueil-card { background:rgba(255,255,255,0.07); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:50px 48px; max-width:520px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
-  .accueil-card h2 { font-family:'Playfair Display',Georgia,'Times New Roman',serif; color:var(--gold-light); font-size:28px; margin-bottom:8px; text-align:center; }
-  .accueil-card p.sub { color:rgba(255,255,255,0.6); font-size:13px; text-align:center; margin-bottom:32px; line-height:1.5; }
-  .mission-badge { background:rgba(201,162,39,0.15); border:1px solid rgba(201,162,39,0.3); border-radius:8px; padding:10px 16px; margin-bottom:28px; text-align:center; color:var(--gold-light); font-size:12px; line-height:1.5; }
-  .mission-badge strong { font-weight:700; }
-  .input-group { margin-bottom:20px; }
-  .input-group label { display:block; color:rgba(255,255,255,0.75); font-size:13px; margin-bottom:6px; }
-  .input-group input { width:100%; padding:13px 16px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white; font-size:15px; outline:none; transition:border 0.2s; font-family:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif; }
-  .input-group input::placeholder { color:rgba(255,255,255,0.35); }
-  .input-group input:focus { border-color:var(--gold); background:rgba(255,255,255,0.15); }
-  .btn-primary { width:100%; padding:14px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:15px; border:none; border-radius:10px; cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; letter-spacing:1px; }
-  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,162,39,0.4); }
-  .btn-primary:active { transform:translateY(0); }
-  .error-msg { background:rgba(192,57,43,0.2); border:1px solid rgba(192,57,43,0.5); color:#ff8a7a; border-radius:8px; padding:10px 14px; font-size:13px; margin-top:12px; display:none; }
-  .error-msg.show { display:block; }
-  .accueil-footer { padding:16px 40px 24px; text-align:center; position:relative; z-index:2; border-top:1px solid rgba(255,255,255,0.08); }
-  .reclamation-note { color:rgba(255,255,255,0.55); font-size:12px; margin-bottom:8px; }
-  .reclamation-note a { color:var(--gold-light); }
-  .creator-note { color:rgba(255,255,255,0.3); font-size:11px; }
+  /* ===== COMPTE BLOQUÉ / ACCÈS FERMÉ : page blanche avec explication ===== */
+  #screen-restricted { background:#fff; align-items:center; justify-content:center; }
+  .rs-wrap { max-width:560px; width:90%; padding:8px 0 8px 28px; border-left:4px solid #1b8cff; }
+  .rs-wrap h1 { font-size:26px; font-weight:600; color:#0b1d33; margin-bottom:14px; }
+  .rs-wrap p { font-size:16px; line-height:1.6; color:#3a475a; margin-bottom:12px; }
+  .rs-wrap a { color:#0b6fd6; }
+  .rs-btn { margin-top:10px; padding:10px 22px; background:#fff; color:#0b1d33; border:1.5px solid #0b1d33; border-radius:4px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .rs-btn:hover { background:#f0f3f7; }
 
   /* ===== APP SHELL ===== */
   .app-shell { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
-  .topbar { background:linear-gradient(90deg,var(--green-deep),var(--navy)); padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 12px rgba(0,0,0,0.2); flex-shrink:0; z-index:100; }
+  .topbar { background:var(--green-deep); padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 12px rgba(0,0,0,0.2); flex-shrink:0; z-index:100; }
   .topbar-left { display:flex; align-items:center; gap:14px; }
   .topbar-logo { background:var(--gold); border-radius:8px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',Georgia,'Times New Roman',serif; font-weight:700; color:var(--navy); font-size:15px; }
   .topbar-title { color:white; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; }
@@ -97,7 +104,7 @@
   .btn-logout:hover { background:rgba(255,255,255,0.2); }
   .main-layout { display:flex; flex:1; overflow:hidden; }
   .sidebar { width:240px; background:white; border-right:1px solid var(--gray-light); display:flex; flex-direction:column; flex-shrink:0; overflow-y:auto; }
-  .sidebar-user { padding:20px 16px; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; }
+  .sidebar-user { padding:20px 16px; background:var(--green-deep); text-align:center; }
   .user-avatar { width:70px; height:70px; border-radius:50%; overflow:hidden; margin:0 auto 10px; border:3px solid var(--gold); background:var(--gray-mid); display:flex; align-items:center; justify-content:center; font-size:28px; color:white; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; }
   .user-name { color:white; font-weight:700; font-size:14px; }
   .user-role { color:rgba(255,255,255,0.65); font-size:11px; margin-top:2px; }
@@ -108,14 +115,14 @@
   .nav-section-label { padding:8px 16px; color:var(--gray-mid); font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
   .nav-item { display:flex; align-items:center; gap:10px; padding:11px 18px; color:#4a5568; font-size:13.5px; cursor:pointer; transition:all 0.18s; border-left:3px solid transparent; margin:1px 0; }
   .nav-item:hover { background:var(--gray-light); color:var(--green-deep); }
-  .nav-item.active { background:#e8f5ee; color:var(--green-deep); border-left-color:var(--green-mid); font-weight:600; }
+  .nav-item.active { background:#e8f1fb; color:var(--green-deep); border-left-color:var(--green-mid); font-weight:600; }
   .nav-item svg { width:17px; height:17px; flex-shrink:0; }
   .content-area { flex:1; overflow-y:auto; padding:28px 32px; background:var(--off-white); }
 
   /* ===== CARDS ===== */
   .card { background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; margin-bottom:20px; }
   .card-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--gray-light); }
-  .card-icon { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--green-light),var(--green-mid)); display:flex; align-items:center; justify-content:center; }
+  .card-icon { width:40px; height:40px; border-radius:10px; background:var(--green-light); display:flex; align-items:center; justify-content:center; }
   .card-icon svg { width:20px; height:20px; color:white; }
   .card-title { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; color:var(--navy); }
   .card-subtitle { font-size:12px; color:var(--gray-mid); }
@@ -138,7 +145,7 @@
   .notes-table th { background:var(--green-deep); color:white; padding:10px 14px; text-align:left; font-size:12px; }
   .notes-table td { padding:10px 14px; border-bottom:1px solid var(--gray-light); }
   .notes-table tr:hover td { background:var(--gray-light); }
-  .avg-row td { font-weight:700; background:#e8f5ee; color:var(--green-deep); }
+  .avg-row td { font-weight:700; background:#e8f1fb; color:var(--green-deep); }
 
   /* ===== BUTTONS ===== */
   .btn { padding:9px 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:600; transition:all 0.18s; border:none; display:inline-flex; align-items:center; gap:7px; }
@@ -171,7 +178,7 @@
 
   /* ===== DOCUMENT UPLOAD ===== */
   .upload-zone { border:2px dashed var(--gray-mid); border-radius:10px; padding:20px; text-align:center; cursor:pointer; transition:border 0.2s; background:var(--off-white); }
-  .upload-zone:hover { border-color:var(--green-mid); background:#e8f5ee; }
+  .upload-zone:hover { border-color:var(--green-mid); background:#e8f1fb; }
   .upload-zone p { font-size:13px; color:var(--gray-mid); margin-top:8px; }
 
   /* ===== MESSAGES ===== */
@@ -187,7 +194,7 @@
 
   /* ===== NOTIFICATIONS (in-app) ===== */
   .notif-item { background:white; border-left:4px solid var(--green-mid); border-radius:8px; padding:12px 16px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
-  .notif-item.unread { background:#e8f5ee; border-left-color:var(--gold); }
+  .notif-item.unread { background:#e8f1fb; border-left-color:var(--gold); }
   .notif-item .ntitle { font-weight:700; font-size:13px; color:var(--navy); }
   .notif-item .ntext { font-size:12.5px; color:#4a5568; margin-top:3px; }
   .notif-item .ndate { font-size:11px; color:var(--gray-mid); margin-top:4px; }
@@ -229,9 +236,9 @@
   .file-info .fmeta { font-size:11px; color:var(--gray-mid); }
 
   /* ===== DEADLINE ALERT ===== */
-  .deadline-banner { background:linear-gradient(135deg,#e74c3c,#c0392b); color:white; border-radius:10px; padding:14px 20px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
-  .deadline-banner.info { background:linear-gradient(135deg,#1565c0,#0d47a1); }
-  .deadline-banner.warning { background:linear-gradient(135deg,#e67e22,#d35400); }
+  .deadline-banner { background:#e74c3c; color:white; border-radius:10px; padding:14px 20px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+  .deadline-banner.info { background:#1565c0; }
+  .deadline-banner.warning { background:#e67e22; }
   .deadline-banner svg { width:22px; height:22px; flex-shrink:0; }
   .deadline-banner .dl-title { font-weight:700; font-size:14px; }
   .deadline-banner .dl-text { font-size:12px; opacity:0.9; margin-top:2px; }
@@ -244,13 +251,13 @@
   .presence-dot-gray { width:7px; height:7px; border-radius:50%; background:#95a5a6; display:inline-block; }
 
   /* ===== ELEVE CARD ===== */
-  .eleve-profile-card { display:flex; gap:20px; background:linear-gradient(135deg,var(--green-deep) 0%,var(--navy) 100%); border-radius:14px; padding:22px 26px; color:white; margin-bottom:20px; }
+  .eleve-profile-card { display:flex; gap:20px; background:var(--green-deep); border-radius:14px; padding:22px 26px; color:white; margin-bottom:20px; }
   .eleve-photo { width:80px; height:80px; border-radius:50%; overflow:hidden; border:3px solid var(--gold); flex-shrink:0; background:var(--gray-mid); display:flex; align-items:center; justify-content:center; font-size:30px; font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-weight:700; color:white; }
   .eleve-details h3 { font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:18px; font-weight:900; letter-spacing:0.5px; }
   .eleve-details .detail-row { font-size:13px; color:rgba(255,255,255,0.75); margin-top:5px; }
   .eleve-details .detail-row strong { color:var(--gold-light); margin-right:4px; }
 
-  .blocked-banner { background:linear-gradient(135deg,#c0392b,#a93226); color:white; padding:14px 20px; border-radius:10px; margin-bottom:16px; text-align:center; font-weight:700; font-size:14px; }
+  .blocked-banner { background:#c0392b; color:white; padding:14px 20px; border-radius:10px; margin-bottom:16px; text-align:center; font-weight:700; font-size:14px; }
 
   @media (max-width:768px) { .sidebar{display:none;} .content-area{padding:16px;} .accueil-card{padding:30px 22px;} .info-grid{grid-template-columns:1fr;} }
 
@@ -275,53 +282,88 @@
     .card { padding:18px 14px; overflow-x:auto; }
     .content-area { padding:12px; }
   }
+
+  /* ===== habillage bleu / marine / or ===== */
+  .topbar { background:#1b8cff; }
+  .topbar-logo { background:#fff; color:#0b1d33; }
+  .topbar-subtitle { color:rgba(255,255,255,.85); }
+  .topbar-clock .ttime { color:#fff; }
+  .sidebar { background:#0b1d33; border-right:none; }
+  .sidebar-user { background:#0b1d33; border-bottom:1px solid rgba(255,255,255,.1); }
+  .nav-section-label { color:#7f8ea6; }
+  .nav-item { color:#c9d4e4; }
+  .nav-item:hover { background:rgba(255,255,255,.07); color:#fff; }
+  .nav-item.active { background:rgba(27,140,255,.22); color:#fff; border-left-color:#f5a800; }
+  .card-icon { background:#1b8cff; }
+  .deadline-banner { background:#c0392b; }
+  .deadline-banner.info { background:#1b6fd0; }
+  .deadline-banner.warning { background:#d9822b; }
 </style>
 </head>
 <body>
 
 <!-- ===================== ACCUEIL ===================== -->
 <div id="screen-accueil" class="screen active">
-  <div class="accueil-bg-shapes">
-    <div class="shape-circle"></div><div class="shape-circle"></div><div class="shape-circle"></div>
+  <div class="lg-top">
+    <div class="lg-brand"><span class="lg-mark">SOSUP</span><small>Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</small></div>
+    <a href="#" class="lg-fb" onclick="return false;" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
   </div>
-  <div class="accueil-header">
-    <div class="logo-area">
-      <div class="logo-icon">S</div>
-      <div class="logo-text">
-        <div class="abbr">SOSUP</div>
-        <div class="full-name">Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</div>
+  <div class="lg-stage">
+    <div class="lg-wrap">
+      <div class="lg-left">
+        <h1>Bienvenue sur <span class="lg-tag">SOSUP</span></h1>
+        <div class="lg-rule"></div>
+        <h2>Secrétariat d'Orientation Scolaire, Universitaire et Professionnelle</h2>
+        <p>SOSUP accompagne l'orientation des bacheliers, des élèves de BEPC (entrée en 2nde) et de CEP (entrée en 6e). Formulez vos vœux, déposez vos attestations et suivez l'avancement de votre dossier : vous êtes informé par notification à chaque étape.</p>
+        <div class="lg-rule"></div>
+        <p class="lg-note">Les revendications se font via l'adresse mail <a href="mailto:sosup@gmail.com">sosup@gmail.com</a>. Chaque élève ne dispose que d'une seule revendication.</p>
+      </div>
+      <div class="lg-card">
+        <div class="lg-card-head">Connexion à mon compte</div>
+        <div class="lg-tabs">
+          <button type="button" class="lg-tab active" id="lg-tab-eleve" onclick="setLoginTab('eleve')">Élève</button>
+          <button type="button" class="lg-tab" id="lg-tab-admin" onclick="setLoginTab('admin')">Administration</button>
+        </div>
+        <div class="lg-body">
+          <div id="lg-pane-eleve">
+            <div class="lg-field"><label><b>*</b>Numéro de baccalauréat</label>
+              <div class="lg-input"><input type="text" id="login-eleve-code" placeholder="Saisissez votre numéro de bac" autocomplete="off" maxlength="40" autocapitalize="characters" autocorrect="off" spellcheck="false"></div></div>
+            <button type="button" class="lg-btn" id="lg-btn-eleve" onclick="handleLogin()">Se connecter</button>
+          </div>
+          <div id="lg-pane-admin" style="display:none;">
+            <div id="lg-admin-pwd">
+              <div class="lg-field"><label><b>*</b>Identifiant</label>
+                <div class="lg-input"><input type="text" id="login-admin-id" placeholder="Votre identifiant" autocomplete="username" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false"></div></div>
+              <div class="lg-field"><label><b>*</b>Mot de passe</label>
+                <div class="lg-input"><input type="password" id="login-admin-pwd" placeholder="Votre mot de passe" autocomplete="current-password" maxlength="128">
+                  <button type="button" class="lg-eye" onclick="togglePwd()" aria-label="Afficher ou masquer le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+            </div>
+            <div id="lg-admin-code" style="display:none;">
+              <div class="lg-field"><label><b>*</b>Code d'accès</label>
+                <div class="lg-input"><input type="password" id="login-admin-code" placeholder="Code d'accès administration" autocomplete="off" maxlength="40" autocapitalize="characters" spellcheck="false"></div></div>
+            </div>
+            <div class="lg-caps" id="lg-caps">Faites attention, la touche Verr. Maj. est activée.</div>
+            <button type="button" class="lg-btn" id="lg-btn-admin" onclick="handleLogin()">Se connecter</button>
+            <button type="button" class="lg-link" id="lg-switch" onclick="toggleAdminMode()">Première connexion : utiliser mon code d'accès</button>
+          </div>
+          <div class="lg-err" id="login-error"></div>
+        </div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:18px;">
-      <a href="#" class="fb-badge" onclick="return false;">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-        SOSUP Facebook
-      </a>
-      <div class="clock-display">
-        <div class="clock-time" id="accueil-clock">--:--:--</div>
-        <div id="accueil-date">-- -- ----</div>
-      </div>
-    </div>
   </div>
-  <div class="accueil-body">
-    <div class="accueil-card">
-      <h2>🎓 Bienvenue sur SOSUP</h2>
-      <p class="sub">Saisissez votre code ou numéro de baccalauréat pour accéder à votre espace personnel.</p>
-      <div class="mission-badge">
-        <strong>Mission :</strong> Orientation des Bacheliers, BEPC (entrée en 2nde) et CEP (entrée en 6e)
-      </div>
-      <div class="input-group">
-        <label>Code d'accès / Numéro de baccalauréat</label>
-        <input type="password" id="login-code" placeholder="Entrez votre code ou numéro..." autocomplete="off" maxlength="64" autocapitalize="off" autocorrect="off" spellcheck="false">
-      </div>
-      <button class="btn-primary" onclick="handleLogin()">➔ &nbsp;Accéder à mon espace</button>
-      <div class="error-msg" id="login-error">❌ Code introuvable ou compte bloqué. Veuillez réessayer.</div>
-      <p style="font-size:11px;color:rgba(255,255,255,0.35);text-align:center;margin-top:16px;">Saisissez votre numéro de bac, votre code d'accès selon votre profil.</p>
-    </div>
+  <div class="lg-foot">
+    <div>Espace réservé aux élèves et à l'administration SOSUP</div>
+    <div>Créé par : <strong>DorianLip</strong><span class="sep">|</span>Niveau : L3 Informatique<span class="sep">|</span>Date de création : 09/10/2026<span class="sep">|</span><span id="accueil-clock">--:--:--</span> &nbsp;<span id="accueil-date">-- -- ----</span></div>
   </div>
-  <div class="accueil-footer">
-    <div class="reclamation-note">⚠️ Les revendications se font via l'adresse mail : <a href="mailto:sosup@gmail.com">sosup@gmail.com</a> &nbsp;|&nbsp; Chaque élève ne dispose que d'une seule revendication.</div>
-    <div class="creator-note">Créé par : <strong>DorianLip</strong> &nbsp;|&nbsp; Niveau : L2 Génie Logiciel &nbsp;|&nbsp; Date de création : 09/10/2026</div>
+</div>
+
+<!-- ===================== COMPTE BLOQUÉ / ACCÈS FERMÉ ===================== -->
+<div id="screen-restricted" class="screen">
+  <div class="rs-wrap">
+    <h1 id="rs-title">Accès suspendu</h1>
+    <p id="rs-text"></p>
+    <p>Contact : <a href="mailto:sosup@gmail.com">sosup@gmail.com</a></p>
+    <button type="button" class="rs-btn" onclick="logout()">Se déconnecter</button>
   </div>
 </div>
 
@@ -338,7 +380,7 @@
           <div class="ttime" id="eleve-clock">--:--</div>
           <div id="eleve-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
         </div>
-        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+        <button class="btn-logout" onclick="logout()">Déconnexion</button>
       </div>
     </div>
     <div class="main-layout">
@@ -395,8 +437,8 @@
           <div class="ttime" id="agent-clock">--:--</div>
           <div id="agent-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
         </div>
-        <div id="agent-msg-badge" style="background:var(--gold);color:var(--navy);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;display:none;" onclick="agentShowPanel('messages')">💬 Messages</div>
-        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+        <div id="agent-msg-badge" style="background:var(--gold);color:var(--navy);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;display:none;" onclick="agentShowPanel('messages')">Messages</div>
+        <button class="btn-logout" onclick="logout()">Déconnexion</button>
       </div>
     </div>
     <div class="main-layout">
@@ -445,7 +487,7 @@
           <div class="ttime" id="tech-clock">--:--</div>
           <div id="tech-date" style="font-size:11px;color:rgba(255,255,255,0.5);"></div>
         </div>
-        <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+        <button class="btn-logout" onclick="logout()">Déconnexion</button>
       </div>
     </div>
     <div class="main-layout">
@@ -511,7 +553,7 @@
 <!-- ===== MODAL ===== -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" onclick="closeModal()">×</button>
     <div id="modal-content"></div>
   </div>
 </div>
@@ -532,8 +574,8 @@ function clean(v) {
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-function isSafeId(v) { return /^[A-Za-z0-9_-]{1,40}$/.test(String(v)); }
-const ID_ERR = 'Identifiant invalide : lettres, chiffres, - et _ uniquement (40 max).';
+function isSafeId(v) { return /^[A-Z0-9-]{1,40}$/.test(String(v)); }
+const ID_ERR = 'Code invalide : lettres MAJUSCULES, chiffres et - uniquement (40 max).';
 function codeInUse(db, code, except) {
   if (code === except) return false;
   return !!(db.eleves[code] || db.agents[code] || db.tech.code === code || db.directeur.code === code);
@@ -541,13 +583,14 @@ function codeInUse(db, code, except) {
 
 // ===================== DONNÉES PARTAGÉES : synchronisation avec le serveur =====================
 // Le serveur est la référence. Le navigateur garde un cache (memDB) et n'envoie que les différences.
-let memDB = null, serverSnap = null, serverRev = 0, localVersion = 0;
+let memDB = null, serverSnap = null, serverRev = 0, localVersion = 0, serverOffset = 0;
 let syncBusy = false, syncDirty = false, pollTimer = null, retryTimer = null, flushTimer = null;
 const jclone = o => JSON.parse(JSON.stringify(o));
 const sameJSON = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function emptyDB() {
   return {eleves:{}, agents:{}, tech:{code:'',nom:'',role:''}, directeur:{code:'',nom:'',role:''},
-          messages:[], reclamations:[], deadlines:{voeuxEleves:null, traitement:null}};
+          messages:[], reclamations:[], deadlines:{voeuxEleves:null, traitement:null},
+          access:{state:'ok', voeuxClosed:false, key:'ok'}};
 }
 function getDB() {                       // copie de travail (les fonctions modifient puis appellent saveDB)
   const d = jclone(memDB || emptyDB());
@@ -602,6 +645,7 @@ function computePatch(cur, snap) {
     if (Object.keys(d).length) p[who] = d;
   }
   if (!sameJSON(cur.deadlines, snap.deadlines)) p.deadlines = cur.deadlines;
+  if (cur.systemPrompt && snap.systemPrompt && !sameJSON(cur.systemPrompt, snap.systemPrompt)) p.systemPrompt = cur.systemPrompt;
   const sm = new Map((snap.messages || []).map(m => [m.id, m]));
   const madd = cur.messages.filter(m => !sm.has(m.id)).map(m => ({to:m.to, text:m.text,
     fichier:(m.fichier && m.fichier.dataUrl) ? {nom:m.fichier.nom, type:m.fichier.type, dataUrl:m.fichier.dataUrl} : null}));
@@ -626,9 +670,10 @@ async function flush() {
   try {
     const r = await api('/api/patch', patch);
     if (r.status === 401) { sessionLost(); return; }
-    if (!r.ok) showNotif('⚠️ ' + (r.status === 403 ? 'Action non autorisée.' : (r.data.error || 'Erreur du serveur.')), true);
+    if (!r.ok) showNotif('' + (r.status === 403 ? 'Action non autorisée.' : (r.data.error || 'Erreur du serveur.')), true);
     setOffline(false);
     const changed = await pull(true);   // adopte l'état officiel (corrige aussi ce que le serveur a refusé)
+    if (checkAccess()) return;
     if (changed) rerender();
   } catch(e) { setOffline(true); scheduleRetry(); }
   finally { syncBusy = false; if (syncDirty) { syncDirty = false; flush(); } }
@@ -637,7 +682,12 @@ async function pull(force) {
   const v = localVersion;
   const r = await api('/api/state' + (force ? '' : '?rev=' + serverRev));
   if (r.status === 401) { sessionLost(); return false; }
-  if (!r.ok || r.data.unchanged) return false;
+  if (!r.ok) return false;
+  if (r.data.now) serverOffset = r.data.now - Date.now();
+  if (r.data.unchanged) {                         // rien de nouveau, sauf si un délai vient d'expirer
+    if (memDB && memDB.access && r.data.access && r.data.access !== memDB.access.key) return pull(true);
+    return false;
+  }
   if (localVersion !== v) return false;           // une modification locale est survenue : on ne l'écrase pas
   const changed = !sameJSON(memDB, r.data.db);
   memDB = r.data.db; serverSnap = jclone(r.data.db); serverRev = r.data.rev;
@@ -646,7 +696,7 @@ async function pull(force) {
 async function pollTick() {
   if (!currentUser || syncBusy || document.hidden) return;
   if (hasPending()) { flush(); return; }
-  try { const changed = await pull(false); setOffline(false); if (changed) rerender(); }
+  try { const changed = await pull(false); setOffline(false); if (checkAccess()) return; if (changed) rerender(); }
   catch(e) { setOffline(true); }
 }
 function startPolling() { stopPolling(); pollTimer = setInterval(pollTick, 8000); }
@@ -654,7 +704,7 @@ function stopPolling() { clearInterval(pollTimer); clearTimeout(retryTimer); cle
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollTick(); });
 function rerender() {                              // rafraîchit l'écran sans gêner une saisie ou une fenêtre ouverte
   try {
-    if (!currentUser || !currentRole) return;
+    if (!currentUser || !currentRole || restrictedShown) return;
     if (document.getElementById('modal-overlay').classList.contains('show')) return;
     const a = document.activeElement;
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
@@ -668,7 +718,7 @@ function setOffline(off) {
   if (!el) {
     el = document.createElement('div'); el.id = 'sync-status';
     el.style.cssText = 'position:fixed;bottom:12px;left:12px;background:#b45309;color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;z-index:3000;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)';
-    el.textContent = '⚠️ Connexion au serveur perdue – modifications en attente';
+    el.textContent = 'Connexion au serveur perdue – modifications en attente';
     document.body.appendChild(el);
   }
   el.style.display = off ? 'block' : 'none';
@@ -698,6 +748,30 @@ async function downloadMsgFile(blob) {
 
 let currentUser = null;
 let currentRole = null;
+let currentRef = null;
+let restrictedShown = false;
+
+// ---- Délais (heure du Gabon, UTC+1). Le serveur est l'autorité ; ceci ne sert qu'à l'affichage. ----
+function parseDL(s) {
+  if (!s) return null;
+  let m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(s);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 1, +m[5]);
+  m = /^(\d{2})\/(\d{2})\/(\d{4})[ ,à]*(\d{2}):(\d{2})/.exec(s);
+  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4] - 1, +m[5]);
+  return null;
+}
+function nowMs() { return Date.now() + serverOffset; }
+function dlPassed(db, key) { const t = parseDL(db && db.deadlines && db.deadlines[key]); return t !== null && nowMs() >= t; }
+function fmtDL(s) {
+  const t = parseDL(s); if (t === null) return s || '';
+  const d = new Date(t + 3600000), p = n => String(n).padStart(2, '0');
+  return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear() + ' à ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+}
+function toInputDT(s) {
+  const t = parseDL(s); if (t === null) return '';
+  return new Date(t + 3600000).toISOString().slice(0, 16);
+}
+function accessState() { return (memDB && memDB.access && memDB.access.state) || 'ok'; }
 let currentPanel = 'dashboard';
 
 // ===================== CLOCK =====================
@@ -729,67 +803,130 @@ function fmtRemaining(ms) {
   return m > 0 ? m + ' min ' + String(sec % 60).padStart(2,'0') + ' s' : sec + ' s';
 }
 function refreshLockUI() {
-  const err = document.getElementById('login-error'), inp = document.getElementById('login-code');
-  const btn = document.querySelector('#screen-accueil .btn-primary');
-  if (!err || !inp || !btn) return;
+  const err = document.getElementById('login-error');
+  const fields = ['login-eleve-code','login-admin-id','login-admin-pwd','login-admin-code','lg-btn-eleve','lg-btn-admin'].map(id => document.getElementById(id));
+  if (!err || fields.some(f => !f)) return;
   const rem = lockRemaining();
   if (rem > 0) {
-    inp.disabled = true; btn.disabled = true;
-    err.textContent = '🔒 Trop de tentatives. Accès bloqué encore ' + fmtRemaining(rem) + '.';
+    fields.forEach(f => { f.disabled = true; });
+    err.textContent = 'Trop de tentatives. Accès bloqué encore ' + fmtRemaining(rem) + '.';
     err.classList.add('show');
     if (!lockTimer) lockTimer = setInterval(refreshLockUI, 1000);
   } else {
     if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
-    if (inp.disabled) { inp.disabled = false; btn.disabled = false; err.classList.remove('show'); setGuard({n:0, until:0}); inp.focus(); }
+    if (fields[0].disabled) { fields.forEach(f => { f.disabled = false; }); err.classList.remove('show'); setGuard({n:0, until:0}); }
   }
 }
 // ===================== LOGIN =====================
-let loginBusy = false;
+let loginBusy = false, loginTab = 'eleve', adminMode = 'pwd';
+const $v = id => (document.getElementById(id) || {}).value || '';
+function showLoginErr(msg) { const e = document.getElementById('login-error'); e.textContent = msg; e.classList.add('show'); }
+function setLoginTab(t) {
+  loginTab = t;
+  document.getElementById('lg-pane-eleve').style.display = t === 'eleve' ? 'block' : 'none';
+  document.getElementById('lg-pane-admin').style.display = t === 'admin' ? 'block' : 'none';
+  document.getElementById('lg-tab-eleve').classList.toggle('active', t === 'eleve');
+  document.getElementById('lg-tab-admin').classList.toggle('active', t === 'admin');
+  document.getElementById('login-error').classList.remove('show');
+  refreshLockUI();
+}
+function setAdminMode(m) {
+  adminMode = m;
+  document.getElementById('lg-admin-pwd').style.display = m === 'pwd' ? 'block' : 'none';
+  document.getElementById('lg-admin-code').style.display = m === 'code' ? 'block' : 'none';
+  document.getElementById('lg-switch').textContent = m === 'pwd' ? "Première connexion : utiliser mon code d'accès" : 'Utiliser mon identifiant et mon mot de passe';
+  document.getElementById('login-error').classList.remove('show');
+}
+function toggleAdminMode() { setAdminMode(adminMode === 'pwd' ? 'code' : 'pwd'); }
+function togglePwd() { const i = document.getElementById('login-admin-pwd'); i.type = i.type === 'password' ? 'text' : 'password'; }
+document.addEventListener('keydown', e => {
+  const caps = document.getElementById('lg-caps'); if (!caps || typeof e.getModifierState !== 'function') return;
+  const id = (document.activeElement || {}).id;
+  caps.classList.toggle('show', e.getModifierState('CapsLock') && (id === 'login-admin-pwd' || id === 'login-admin-code'));
+});
+function clearLoginFields() { ['login-eleve-code','login-admin-id','login-admin-pwd','login-admin-code'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); }
+
 async function handleLogin() {
   if (loginBusy) return;
   if (lockRemaining() > 0) { refreshLockUI(); return; }
-  const inp = document.getElementById('login-code'), err = document.getElementById('login-error');
-  const code = inp.value.trim();
-  err.classList.remove('show');
-  if (!code) { err.textContent = '⚠️ Veuillez saisir votre code.'; err.classList.add('show'); return; }
+  document.getElementById('login-error').classList.remove('show');
+  let body;
+  if (loginTab === 'eleve') {
+    const code = $v('login-eleve-code').trim().toUpperCase();
+    if (!code) { showLoginErr('Veuillez saisir votre numéro de baccalauréat.'); return; }
+    body = {kind:'eleve', code};
+  } else if (adminMode === 'pwd') {
+    const login = $v('login-admin-id').trim(), password = $v('login-admin-pwd');
+    if (!login || !password) { showLoginErr('Veuillez saisir votre identifiant et votre mot de passe.'); return; }
+    body = {kind:'admin', login, password};
+  } else {
+    const code = $v('login-admin-code').trim().toUpperCase();
+    if (!code) { showLoginErr("Veuillez saisir votre code d'accès."); return; }
+    body = {kind:'admin', code};
+  }
   loginBusy = true;
   try {
-    const r = await api('/api/login', {code});
-    if (r.status === 429) { setGuard({n:0, until:Date.now() + (r.data.retry || 900) * 1000}); inp.value = ''; refreshLockUI(); return; }
+    const r = await api('/api/login', body);
+    if (r.status === 429) { setGuard({n:0, until:Date.now() + (r.data.retry || 900) * 1000}); clearLoginFields(); refreshLockUI(); return; }
     if (r.status === 401) {
-      inp.value = ''; const left = r.data.left;
-      err.textContent = '❌ Code introuvable.' + (left ? ' Il vous reste ' + left + ' tentative' + (left > 1 ? 's' : '') + '.' : '');
-      err.classList.add('show'); return;
+      clearLoginFields(); const left = r.data.left;
+      const base = loginTab === 'eleve' ? 'Numéro de baccalauréat introuvable.' : (adminMode === 'pwd' ? 'Identifiant ou mot de passe incorrect.' : "Code d'accès incorrect.");
+      showLoginErr(base + (left ? ' Il vous reste ' + left + ' tentative' + (left > 1 ? 's' : '') + '.' : '')); return;
     }
     if (r.status === 403) {
-      err.textContent = r.data.role === 'agent' ? '🚫 Ce compte agent est bloqué. Contactez l\'administration.' : '🚫 Votre compte est bloqué. Contactez sosup@gmail.com';
-      err.classList.add('show'); return;
+      if (r.data.needsPassword) { setAdminMode('pwd'); $v('login-admin-code'); document.getElementById('login-admin-code').value = ''; }
+      showLoginErr(r.data.error || 'Accès refusé.'); return;
     }
-    if (!r.ok) { err.textContent = '⚠️ Erreur du serveur. Réessayez.'; err.classList.add('show'); return; }
+    if (!r.ok) { showLoginErr('Erreur du serveur. Réessayez.'); return; }
     setGuard({n:0, until:0});
     memDB = null; serverRev = 0;
     await pull(true);
     if (!memDB) throw new Error('état indisponible');
     const role = r.data.role, ref = r.data.ref;
-    currentRole = role; currentPanel = 'dashboard';
-    inp.value = '';
-    if (role === 'eleve') { currentUser = memDB.eleves[ref]; showScreen('screen-eleve'); initEleveSpace(); }
-    else if (role === 'agent') { currentUser = memDB.agents[ref]; showScreen('screen-agent'); initAgentSpace(); }
-    else {
-      currentUser = memDB[role]; showScreen('screen-tech');
-      document.getElementById('tech-role-label').textContent = role === 'tech' ? 'Espace Technicien' : 'Espace Directeur Général';
-      document.getElementById('tech-role-sb').textContent = role === 'tech' ? 'Technicien' : 'Directeur Général';
-      initTechSpace();
-    }
+    currentRole = role; currentRef = ref; restrictedShown = false;
+    clearLoginFields();
+    currentUser = role === 'eleve' ? (memDB.eleves[ref] || {num:ref, nom:'', prenom:''})
+                : role === 'agent' ? (memDB.agents[ref] || {code:ref, nom:''}) : memDB[role];
     lastActivity = Date.now();
     startPolling();
+    if (accessState() !== 'ok') showRestricted(); else enterSpace();
   } catch(e) {
     console.warn(e);
-    err.textContent = '⚠️ Serveur injoignable. Vérifiez la connexion réseau.'; err.classList.add('show');
+    showLoginErr('Serveur injoignable. Vérifiez la connexion réseau.');
   } finally { loginBusy = false; }
 }
 
-document.getElementById('login-code').addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); });
+function enterSpace() {
+  const role = currentRole, ref = currentRef;
+  currentPanel = 'dashboard';
+  if (role === 'eleve') { currentUser = memDB.eleves[ref]; showScreen('screen-eleve'); initEleveSpace(); }
+  else if (role === 'agent') { currentUser = memDB.agents[ref]; showScreen('screen-agent'); initAgentSpace(); }
+  else {
+    currentUser = memDB[role]; showScreen('screen-tech');
+    document.getElementById('tech-role-label').textContent = role === 'tech' ? 'Espace Technicien' : 'Espace Directeur Général';
+    document.getElementById('tech-role-sb').textContent = role === 'tech' ? 'Technicien' : 'Directeur Général';
+    initTechSpace();
+  }
+}
+// Compte bloqué ou délai agents dépassé : page blanche avec explication (le serveur n'envoie plus aucune donnée)
+function showRestricted() {
+  restrictedShown = true; closeModal();
+  const st = accessState();
+  document.getElementById('rs-title').textContent = st === 'blocked' ? 'Compte bloqué' : 'Accès fermé';
+  document.getElementById('rs-text').textContent = st === 'blocked'
+    ? "Votre compte a été bloqué par l'administration. Vous ne pouvez plus consulter ni modifier votre espace. Veuillez contacter les administrateurs (technicien ou directeur) pour le réactiver."
+    : "Le délai de traitement des dossiers est dépassé. Vous ne pouvez plus effectuer aucune action. Seuls le technicien et le directeur peuvent encore intervenir : veuillez les contacter.";
+  showScreen('screen-restricted');
+}
+function checkAccess() {
+  if (!currentUser || !currentRole) return false;
+  if (accessState() !== 'ok') { if (!restrictedShown) showRestricted(); return true; }
+  if (restrictedShown) { restrictedShown = false; enterSpace(); return true; }
+  return false;
+}
+
+document.getElementById('login-eleve-code').addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); });
+['login-admin-id','login-admin-pwd','login-admin-code'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); }));
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -800,7 +937,8 @@ function doLogoutLocal() {
   currentUser = null; currentRole = null; currentPanel = 'dashboard';
   memDB = null; serverSnap = null; serverRev = 0; localVersion++; syncBusy = false; syncDirty = false;
   stopPolling(); setOffline(false);
-  document.getElementById('login-code').value = '';
+  currentRef = null; restrictedShown = false;
+  clearLoginFields(); setLoginTab('eleve'); setAdminMode('pwd');
   document.getElementById('login-error').classList.remove('show');
   pendingMsgFile = null;
   showScreen('screen-accueil');
@@ -842,9 +980,9 @@ function getStatutBadgeClass(statut) {
   return 'status-admis';
 }
 function getDossierBadge(status) {
-  if(status==='attente') return '<span class="status-badge status-attente">⏳ En attente</span>';
-  if(status==='traitement') return '<span class="status-badge status-traitement">🔄 En traitement</span>';
-  if(status==='traite') return '<span class="status-badge status-traite">✅ Traité</span>';
+  if(status==='attente') return '<span class="status-badge status-attente">En attente</span>';
+  if(status==='traitement') return '<span class="status-badge status-traitement">En traitement</span>';
+  if(status==='traite') return '<span class="status-badge status-traite">Traité</span>';
   return '';
 }
 function statCard(label,val,icon,bg,color) {
@@ -868,9 +1006,10 @@ function getDeadlineBanner(db) {
   const dl = db.deadlines;
   let html = '';
   if(dl && dl.voeuxEleves) {
-    html += `<div class="deadline-banner warning">
+    const over = dlPassed(db, 'voeuxEleves');
+    html += `<div class="deadline-banner ${over ? '' : 'warning'}">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <div><div class="dl-title">⏰ Délai de soumission des vœux</div><div class="dl-text">Date limite : <strong>${dl.voeuxEleves}</strong></div></div>
+      <div><div class="dl-title">${over ? 'Délai de soumission des vœux dépassé' : 'Délai de soumission des vœux'}</div><div class="dl-text">${over ? 'La date limite était le' : 'Date limite :'} <strong>${fmtDL(dl.voeuxEleves)}</strong>${over ? '. Les dossiers ne peuvent plus être soumis.' : ''}</div></div>
     </div>`;
   }
   return html;
@@ -881,7 +1020,7 @@ function getAgentDeadlineBanner(db) {
   if(dl && dl.traitement) {
     html += `<div class="deadline-banner info">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <div><div class="dl-title">📋 Délai de traitement des dossiers</div><div class="dl-text">Tous les dossiers doivent être traités avant le : <strong>${dl.traitement}</strong></div></div>
+      <div><div class="dl-title">Délai de traitement des dossiers</div><div class="dl-text">Tous les dossiers doivent être traités avant le : <strong>${fmtDL(dl.traitement)}</strong>. Passé ce délai, les agents ne peuvent plus agir.</div></div>
     </div>`;
   }
   return html;
@@ -933,7 +1072,7 @@ function markNotificationsRead() {
 function eleveRenderDashboard(el) {
   const db=getDB();
   const initiales=(el.prenom[0]+el.nom[0]).toUpperCase();
-  const blockedBanner=el.blocked?`<div class="blocked-banner">🚫 Votre compte est en lecture seule. Contactez SOSUP pour plus d'informations.</div>`:'';
+  const blockedBanner=el.blocked?`<div class="blocked-banner">Votre compte est en lecture seule. Contactez SOSUP pour plus d'informations.</div>`:'';
   return `
     ${blockedBanner}
     ${getDeadlineBanner(db)}
@@ -963,12 +1102,12 @@ function eleveRenderDashboard(el) {
       </div>
       <div class="card" style="margin:0;">
         <div class="card-header">
-          <div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg></div>
+          <div class="card-icon" style="background:var(--gold)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg></div>
           <div><div class="card-title">Dossier</div><div class="card-subtitle">État de traitement</div></div>
         </div>
         <div style="text-align:center;padding:10px 0;">
           ${getDossierBadge(el.dossierStatus)}
-          ${el.voeuxBrouillon&&!el.voeux?'<div style="font-size:12px;color:var(--gold);margin-top:8px;">📝 Brouillon de vœux enregistré</div>':''}
+          ${el.voeuxBrouillon&&!el.voeux?'<div style="font-size:12px;color:var(--gold);margin-top:8px;">Brouillon de vœux enregistré</div>':''}
           ${el.voeux?`<div style="font-size:12px;color:var(--gray-mid);margin-top:10px;">Vœux soumis</div>`:'<div style="font-size:12px;color:var(--gray-mid);margin-top:10px;">Aucun vœu soumis</div>'}
         </div>
       </div>
@@ -976,10 +1115,10 @@ function eleveRenderDashboard(el) {
     <div class="card">
       <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="card-title">Informations importantes</div></div></div>
       <p style="font-size:13.5px;color:#4a5568;line-height:1.7;">
-        📧 Votre email enregistré : <strong>${el.email}</strong><br>
-        📝 Les revendications via : <a href="mailto:sosup@gmail.com" style="color:var(--green-mid);">sosup@gmail.com</a> (1 revendication autorisée)<br>
-        📄 3 attestations d'inscription/préinscription requises au format PDF ou image.<br>
-        🔒 Une fois vos vœux soumis définitivement, vous ne pouvez plus les modifier.
+        Votre email enregistré : <strong>${el.email}</strong><br>
+        Les revendications via : <a href="mailto:sosup@gmail.com" style="color:var(--green-mid);">sosup@gmail.com</a> (1 revendication autorisée)<br>
+        3 attestations d'inscription/préinscription requises au format PDF ou image.<br>
+        Une fois vos vœux soumis définitivement, vous ne pouvez plus les modifier.
       </p>
     </div>`;
 }
@@ -992,13 +1131,13 @@ function eleveRenderNotifications(el) {
       <div><div class="card-title">Mes notifications</div><div class="card-subtitle">${notifs.length} notification(s)</div></div>
     </div>`;
   if(notifs.length===0) {
-    html+='<div style="text-align:center;padding:30px;color:var(--gray-mid);">🔔 Aucune notification pour le moment.</div>';
+    html+='<div style="text-align:center;padding:30px;color:var(--gray-mid);">Aucune notification pour le moment.</div>';
   } else {
     notifs.forEach(n=>{
       html+=`<div class="notif-item ${n.read?'':'unread'}">
         <div class="ntitle">${n.title||'Message de SOSUP'}</div>
         <div class="ntext">${n.text}</div>
-        <div class="ndate">📅 ${n.date} — De : ${n.from||'Agent SOSUP'}</div>
+        <div class="ndate">${n.date} — De : ${n.from||'Agent SOSUP'}</div>
       </div>`;
     });
   }
@@ -1014,7 +1153,7 @@ function eleveRenderNotes(el) {
     <h4 style="color:var(--green-deep);margin-bottom:10px;">1er Tour</h4>
     ${renderNotesTable(el.notes1erTour)}`;
   if(el.notes2ndTour) { html+=`<h4 style="color:var(--blue-info);margin:18px 0 10px;">2nd Tour</h4>${renderNotesTable(el.notes2ndTour)}`; }
-  html+=`<div style="margin-top:18px;padding:14px;background:#e8f5ee;border-radius:8px;">
+  html+=`<div style="margin-top:18px;padding:14px;background:#e8f1fb;border-radius:8px;">
     <strong>Statut final :</strong> <span class="status-badge ${getStatutBadgeClass(el.statut)}">${el.statut}</span>
     &nbsp;&nbsp;<strong>Mention :</strong> ${el.mention}
     &nbsp;&nbsp;<strong>Moyenne :</strong> <span style="color:var(--green-deep);font-weight:700;">${el.moyenneGenerale.toFixed(2)}/20</span>
@@ -1025,13 +1164,14 @@ function eleveRenderNotes(el) {
 function eleveRenderVoeux(el) {
   const db=getDB();
   const blocked=el.blocked;
+  const closed=dlPassed(db,'voeuxEleves');
   if(el.voeux) {
     return `<div class="card">
       <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5"/></svg></div>
       <div><div class="card-title">Mes Vœux</div><div class="card-subtitle">${getDossierBadge(el.dossierStatus)}</div></div></div>
       ${getDeadlineBanner(db)}
       <div style="background:#fff3cd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#856404;">
-        ⚠️ Vos vœux ont été soumis définitivement. Attendez la réponse des agents SOSUP.
+        Vos vœux ont été soumis définitivement. Attendez la réponse des agents SOSUP.
       </div>
       <div class="voeu-card"><span class="voeu-label">VOEU G1 – GABON</span><div style="padding-top:6px;"><strong>${el.voeux.g1||'—'}</strong></div></div>
       <div class="voeu-card"><span class="voeu-label">VOEU G2 – GABON</span><div style="padding-top:6px;"><strong>${el.voeux.g2||'—'}</strong></div></div>
@@ -1042,15 +1182,15 @@ function eleveRenderVoeux(el) {
 
   const brouillon=el.voeuxBrouillon||{};
   const isBrouillon=!!el.voeuxBrouillon;
-  const readOnly=blocked?'disabled':'' ;
+  const readOnly=(blocked||closed)?'disabled':'';
 
   return `<div class="card">
     <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
     <div><div class="card-title">Formuler mes 3 Vœux</div><div class="card-subtitle">2 au Gabon (G1, G2) + 1 à l'étranger (EX)</div></div></div>
     ${getDeadlineBanner(db)}
-    ${isBrouillon?'<div style="background:#e8f5ee;border:1px solid var(--green-mid);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--green-deep);">📝 Brouillon enregistré. Vous pouvez modifier avant soumission définitive.</div>':''}
-    <div style="background:#cce5ff;border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#004085;">ℹ️ Vous pouvez sauvegarder un brouillon. Une fois soumis définitivement, plus de modification possible.</div>
-    ${blocked?'<div class="blocked-banner">🚫 Votre compte est en lecture seule. Modification non autorisée.</div>':''}
+    ${isBrouillon?'<div style="background:#e8f1fb;border:1px solid var(--green-mid);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--green-deep);">Brouillon enregistré. Vous pouvez modifier avant soumission définitive.</div>':''}
+    <div style="background:#cce5ff;border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#004085;">Vous pouvez sauvegarder un brouillon. Une fois soumis définitivement, plus de modification possible.</div>
+    ${closed?'<div class="blocked-banner">Le délai de soumission est dépassé : vous ne pouvez plus enregistrer ni soumettre vos vœux.</div>':''}
     <div class="voeu-card"><span class="voeu-label">VOEU G1 – GABON (1er choix)</span>
       <div class="form-group" style="margin-top:10px;margin-bottom:0"><input type="text" id="voeu-g1" value="${brouillon.g1||''}" placeholder="Ex: Université Omar Bongo – Licence Informatique" ${readOnly}></div>
     </div>
@@ -1060,14 +1200,15 @@ function eleveRenderVoeux(el) {
     <div class="voeu-card"><span class="voeu-label">VOEU EX – ÉTRANGER</span>
       <div class="form-group" style="margin-top:10px;margin-bottom:0"><input type="text" id="voeu-ex" value="${brouillon.ex||''}" placeholder="Ex: Université Paris-Saclay – Master Sciences" ${readOnly}></div>
     </div>
-    ${!blocked?`<div class="btn-row">
-      <button class="btn btn-outline" onclick="eleveSaveBrouillon()">💾 Sauvegarder brouillon</button>
-      <button class="btn btn-green" onclick="eleveSubmitVoeux()">✔ Soumettre définitivement</button>
+    ${!blocked&&!closed?`<div class="btn-row">
+      <button class="btn btn-outline" onclick="eleveSaveBrouillon()">Sauvegarder brouillon</button>
+      <button class="btn btn-green" onclick="eleveSubmitVoeux()">Soumettre définitivement</button>
     </div>`:''}
   </div>`;
 }
 
 function eleveSaveBrouillon() {
+  if(dlPassed(getDB(),'voeuxEleves')){showNotif('Le délai de soumission des vœux est dépassé.',true);return;}
   const g1=clean(document.getElementById('voeu-g1')?.value.trim());
   const g2=clean(document.getElementById('voeu-g2')?.value.trim());
   const ex=clean(document.getElementById('voeu-ex')?.value.trim());
@@ -1075,11 +1216,12 @@ function eleveSaveBrouillon() {
   db.eleves[currentUser.num].voeuxBrouillon={g1,g2,ex,dateSave:new Date().toLocaleString('fr-FR')};
   saveDB(db);
   currentUser=db.eleves[currentUser.num];
-  showNotif('📝 Brouillon enregistré !');
+  showNotif('Brouillon enregistré !');
   eleveShowPanel('voeux');
 }
 
 function eleveSubmitVoeux() {
+  if(dlPassed(getDB(),'voeuxEleves')){showNotif('Le délai de soumission des vœux est dépassé.',true);return;}
   const g1=clean(document.getElementById('voeu-g1')?.value.trim());
   const g2=clean(document.getElementById('voeu-g2')?.value.trim());
   const ex=clean(document.getElementById('voeu-ex')?.value.trim());
@@ -1096,27 +1238,28 @@ function eleveSubmitVoeux() {
   });
   saveDB(db);
   currentUser=db.eleves[currentUser.num];
-  showNotif('✅ Vœux soumis avec succès !');
+  showNotif('Vœux soumis avec succès !');
   eleveShowPanel('voeux');
 }
 
 function eleveRenderDocs(el) {
   const db=getDB();
-  const locked=el.voeux!==null;
+  const closed=dlPassed(db,'voeuxEleves');
+  const locked=el.voeux!==null||closed;
   const blocked=el.blocked;
   let html=`<div class="card">
     <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
     <div><div class="card-title">Attestations d'inscription / préinscription</div><div class="card-subtitle">3 attestations requises (PDF ou image)</div></div></div>
     ${getDeadlineBanner(db)}
-    ${locked?'<div style="background:#fff3cd;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#856404;">⚠️ Dossier soumis – suppression des documents non autorisée.</div>':''}
+    ${locked?'<div style="background:#fff3cd;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#856404;">' + (closed&&el.voeux===null?'Délai de soumission dépassé – dépôt de documents fermé.':'Dossier soumis – suppression des documents non autorisée.') + '</div>':''}
     <p style="font-size:13px;color:#4a5568;margin-bottom:16px;">Veuillez joindre vos <strong>3 attestations d'inscription ou de préinscription</strong> (1 par vœu). Format accepté : PDF, JPG, PNG.</p>`;
   if(el.docs.length>0) {
     el.docs.forEach((d,i)=>{
       html+=`<div class="file-item">
         <div class="file-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
         <div class="file-info"><div class="fname">${d.nom}</div><div class="fmeta">${d.type} – ${d.date}</div></div>
-        <button class="btn btn-sm btn-outline" onclick="eleveViewDoc(${i})">👁 Voir</button>
-        ${!locked&&!blocked?`<button class="btn btn-sm btn-red" onclick="eleveDeleteDoc(${i})">🗑</button>`:''}
+        <button class="btn btn-sm btn-outline" onclick="eleveViewDoc(${i})">Voir</button>
+        ${!locked&&!blocked?`<button class="btn btn-sm btn-red" onclick="eleveDeleteDoc(${i})">Supprimer</button>`:''}
       </div>`;
     });
   } else {
@@ -1129,13 +1272,14 @@ function eleveRenderDocs(el) {
     </div>
     <input type="file" id="doc-upload" style="display:none;" accept=".pdf,.jpg,.jpeg,.png" onchange="eleveUploadDoc(event)">`;
   } else if(!locked&&!blocked) {
-    html+='<p style="color:var(--green-mid);font-weight:600;font-size:13px;">✅ 3 attestations téléversées.</p>';
+    html+='<p style="color:var(--green-mid);font-weight:600;font-size:13px;">3 attestations téléversées.</p>';
   }
   html+='</div>';
   return html;
 }
 
 function eleveDeleteDoc(i) {
+  if(dlPassed(getDB(),'voeuxEleves')){showNotif('Le délai de soumission des vœux est dépassé.',true);return;}
   if(!confirm('Supprimer ce document ?')) return;
   const db=getDB();
   db.eleves[currentUser.num].docs.splice(i,1);
@@ -1150,14 +1294,15 @@ async function eleveViewDoc(i) {
   const doc=db.eleves[currentUser.num].docs[i];
   const du=await loadDocData(doc);
   if(!du){showNotif('Aperçu non disponible.',true);return;}
-  openModal(`<h3>📄 ${doc.nom}</h3>
+  openModal(`<h3>${doc.nom}</h3>
     <div style="margin-top:14px;text-align:center;">
       ${doc.type.includes('image')?`<img src="${du}" style="max-width:100%;border-radius:8px;">`:`<iframe src="${du}" style="width:100%;height:400px;border:none;border-radius:8px;"></iframe>`}
     </div>
-    <div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">⬇ Télécharger</a></div>`);
+    <div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">Télécharger</a></div>`);
 }
 
 function eleveUploadDoc(event) {
+  if(dlPassed(getDB(),'voeuxEleves')){showNotif('Le délai de soumission des vœux est dépassé.',true);return;}
   const file=event.target.files[0];
   if(!file) return;
   const allowed=['application/pdf','image/jpeg','image/jpg','image/png'];
@@ -1169,7 +1314,7 @@ function eleveUploadDoc(event) {
     db.eleves[currentUser.num].docs.push({nom:clean(file.name),type:file.type,date:new Date().toLocaleDateString('fr-FR'),dataUrl:e.target.result});
     if(!saveDB(db)){ db.eleves[currentUser.num].docs.pop(); saveDB(db); showNotif('Espace de stockage plein : fichier non enregistré.',true); return; }
     currentUser=db.eleves[currentUser.num];
-    showNotif('✅ Attestation téléversée !');
+    showNotif('Attestation téléversée !');
     eleveShowPanel('docs');
   };
   reader.readAsDataURL(file);
@@ -1178,26 +1323,26 @@ function eleveUploadDoc(event) {
 function eleveRenderAttestation(el) {
   if(!el.attestation) {
     return `<div class="card">
-      <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+      <div class="card-header"><div class="card-icon" style="background:var(--gold)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
       <div><div class="card-title">Attestation d'Orientation</div></div></div>
       <div style="text-align:center;padding:40px 0;">
-        <div style="font-size:48px;margin-bottom:12px;">📋</div>
+        <div style="font-size:48px;margin-bottom:12px;"></div>
         <p style="color:var(--gray-mid);font-size:14px;">Votre attestation n'est pas encore disponible.<br>Elle sera délivrée après traitement de votre dossier.</p>
         <div style="margin-top:16px;">${getDossierBadge(el.dossierStatus)}</div>
       </div>
     </div>`;
   }
   return `<div class="card">
-    <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
-    <div><div class="card-title">Attestation d'Orientation</div><div class="card-subtitle" style="color:var(--green-mid);">✅ Disponible</div></div></div>
+    <div class="card-header"><div class="card-icon" style="background:var(--gold)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+    <div><div class="card-title">Attestation d'Orientation</div><div class="card-subtitle" style="color:var(--green-mid);">Disponible</div></div></div>
     <div style="background:#d4edda;border-radius:8px;padding:14px 18px;margin-bottom:18px;">
-      <strong style="color:#155724;">🎉 Votre attestation a été émise !</strong><br>
+      <strong style="color:#155724;">Votre attestation a été émise !</strong><br>
       <span style="font-size:13px;color:#155724;">Orientation : <strong>${el.attestation.orientation}</strong></span><br>
       <span style="font-size:12px;color:#155724;">Émise le : ${el.attestation.dateEmission} par ${el.attestation.agentNom}</span>
     </div>
     <div class="btn-row">
-      <button class="btn btn-green" onclick="eleveViewAttestation()">👁 Visualiser</button>
-      <button class="btn btn-gold" onclick="eleveDownloadAttestation()">⬇ Télécharger</button>
+      <button class="btn btn-green" onclick="eleveViewAttestation()">Visualiser</button>
+      <button class="btn btn-gold" onclick="eleveDownloadAttestation()">Télécharger</button>
     </div>
   </div>`;
 }
@@ -1205,7 +1350,7 @@ function eleveRenderAttestation(el) {
 function eleveViewAttestation() {
   const db=getDB(); const el=db.eleves[currentUser.num];
   const html=generateAttestationHTML(el);
-  openModal(`<h3>📄 Attestation d'Orientation</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="eleveDownloadAttestation()">⬇ Télécharger</button></div>`);
+  openModal(`<h3>Attestation d'Orientation</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="eleveDownloadAttestation()">Télécharger</button></div>`);
 }
 function eleveDownloadAttestation() { const db=getDB(); downloadAttestationPDF(db.eleves[currentUser.num]); }
 
@@ -1215,14 +1360,14 @@ function initAgentSpace() {
   const initiales=a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
   document.getElementById('agent-avatar-sb').textContent=initiales;
   document.getElementById('agent-name-sb').textContent=a.nom;
-  document.getElementById('agent-presence-sb').textContent='🟢 Connecté maintenant';
+  document.getElementById('agent-presence-sb').textContent='Connecté maintenant';
   agentShowPanel('dashboard');
   const db=getDB();
   const unread=db.messages.filter(m=>(m.to==='agents'||m.to===a.code)&&!m.read);
   if(unread.length>0) {
     const b=document.getElementById('agent-msg-badge');
     b.style.display='block';
-    b.textContent=`💬 ${unread.length} message(s)`;
+    b.textContent=`${unread.length} message(s)`;
   }
 }
 
@@ -1248,15 +1393,15 @@ function agentRenderDashboard(db) {
   return `<h2 style="font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--navy);margin-bottom:20px;">Tableau de bord Agent</h2>
     ${getAgentDeadlineBanner(db)}
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
-      ${statCard('En attente',nbAttente,'⏳','#fff3cd','#856404')}
-      ${statCard('En traitement',nbTraitement,'🔄','#cce5ff','#004085')}
-      ${statCard('Dossiers traités',nbTraite,'✅','#d4edda','#155724')}
+      ${statCard('En attente',nbAttente,'','#fff3cd','#856404')}
+      ${statCard('En traitement',nbTraitement,'','#cce5ff','#004085')}
+      ${statCard('Dossiers traités',nbTraite,'','#d4edda','#155724')}
     </div>
     <div class="card">
       <div class="card-header"><div class="card-title">Actions rapides</div></div>
       <div class="btn-row">
-        <button class="btn btn-green" onclick="agentShowPanel('eleves')">📂 Dossiers élèves</button>
-        <button class="btn btn-gold" onclick="agentShowPanel('messages')">💬 Messagerie</button>
+        <button class="btn btn-green" onclick="agentShowPanel('eleves')">Dossiers élèves</button>
+        <button class="btn btn-gold" onclick="agentShowPanel('messages')">Messagerie</button>
       </div>
     </div>`;
 }
@@ -1268,16 +1413,16 @@ function agentRenderEleves(db) {
     html+=`<div class="agent-row">
       <div class="agent-avatar-sm">${el.prenom[0]}${el.nom[0]}</div>
       <div class="agent-info">
-        <div class="aname">${el.nom} ${el.prenom} ${el.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="aname">${el.nom} ${el.prenom} ${el.blocked?'<span class="status-badge status-blocked">Bloqué</span>':''}</div>
         <div class="arole">N° ${el.num} | ${el.serie} | ${getDossierBadge(el.dossierStatus)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">👁 Voir</button>
-        <button class="btn btn-sm btn-green" onclick="agentEditVoeux('${el.num}')">✏️ Vœux</button>
-        <button class="btn btn-sm btn-gold" onclick="agentSendAttestation('${el.num}')">📤 Attestation</button>
-        ${el.attestation?`<button class="btn btn-sm btn-outline" onclick="agentViewAttestationAgent('${el.num}')">📄 Voir att.</button><button class="btn btn-sm btn-outline" onclick="agentDownloadAttestation('${el.num}')">⬇ PDF</button><button class="btn btn-sm btn-red" onclick="agentDeleteAttestation('${el.num}')">🗑</button>`:''}
-        <button class="btn btn-sm btn-blue" onclick="agentSendRemarque('${el.num}')">💬 Remarque</button>
-        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">📎 Docs(${el.docs.length})</button>`:''}
+        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">Voir</button>
+        <button class="btn btn-sm btn-green" onclick="agentEditVoeux('${el.num}')">Vœux</button>
+        <button class="btn btn-sm btn-gold" onclick="agentSendAttestation('${el.num}')">Attestation</button>
+        ${el.attestation?`<button class="btn btn-sm btn-outline" onclick="agentViewAttestationAgent('${el.num}')">Voir att.</button><button class="btn btn-sm btn-outline" onclick="agentDownloadAttestation('${el.num}')">PDF</button><button class="btn btn-sm btn-red" onclick="agentDeleteAttestation('${el.num}')">Supprimer</button>`:''}
+        <button class="btn btn-sm btn-blue" onclick="agentSendRemarque('${el.num}')">Remarque</button>
+        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">Docs(${el.docs.length})</button>`:''}
       </div>
     </div>`;
   });
@@ -1289,16 +1434,16 @@ function agentViewAttestationAgent(num) {
   const db=getDB(); const el=db.eleves[num];
   if(!el.attestation){showNotif('Aucune attestation disponible.',true);return;}
   const html=generateAttestationHTML(el);
-  openModal(`<h3>📄 Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="agentDownloadAttestation('${num}');closeModal()">⬇ Télécharger</button></div>`);
+  openModal(`<h3>Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="agentDownloadAttestation('${num}');closeModal()">Télécharger</button></div>`);
 }
 function agentDownloadAttestation(num) { const db=getDB(); downloadAttestationPDF(db.eleves[num]); }
 
 function agentSendRemarque(num) {
   const db=getDB(); const el=db.eleves[num];
-  openModal(`<h3>💬 Envoyer une remarque à ${el.nom} ${el.prenom}</h3>
+  openModal(`<h3>Envoyer une remarque à ${el.nom} ${el.prenom}</h3>
     <div class="form-group" style="margin-top:14px;"><label>Titre</label><input type="text" id="rq-title" placeholder="Ex: Mise à jour de votre dossier"></div>
     <div class="form-group"><label>Remarque / Message</label><textarea id="rq-text" placeholder="Écrivez votre remarque..." rows="4"></textarea></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="agentConfirmRemarque('${num}')">📤 Envoyer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="agentConfirmRemarque('${num}')">Envoyer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button></div>`);
 }
 function agentConfirmRemarque(num) {
   const title=clean(document.getElementById('rq-title').value.trim());
@@ -1312,19 +1457,19 @@ function agentConfirmRemarque(num) {
   });
   saveDB(db);
   closeModal();
-  showNotif('✅ Remarque envoyée à l\'élève !');
+  showNotif('Remarque envoyée à l\'élève !');
 }
 
 function agentViewDocs(num) {
   const db=getDB(); const el=db.eleves[num];
-  let html=`<h3>📎 Documents de ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;">`;
+  let html=`<h3>Documents de ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;">`;
   if(el.docs.length===0) html+='<p style="color:var(--gray-mid);">Aucun document.</p>';
   el.docs.forEach((d,i)=>{
     html+=`<div class="file-item">
       <div class="file-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
       <div class="file-info"><div class="fname">${d.nom}</div><div class="fmeta">${d.date}</div></div>
-      <button class="btn btn-sm btn-outline" onclick="agentViewDocSingle('${num}',${i})">👁</button>
-      <button class="btn btn-sm btn-red" onclick="agentDeleteDocEleve('${num}',${i})">🗑</button>
+      <button class="btn btn-sm btn-outline" onclick="agentViewDocSingle('${num}',${i})">Voir</button>
+      <button class="btn btn-sm btn-red" onclick="agentDeleteDocEleve('${num}',${i})">Supprimer</button>
     </div>`;
   });
   html+='</div>';
@@ -1346,7 +1491,7 @@ async function agentViewDocSingle(num,i) {
   const du=await loadDocData(doc);
   if(!du){showNotif('Document non disponible.',true);return;}
   closeModal();
-  openModal(`<h3>📄 ${doc.nom}</h3><div style="margin-top:14px;">${doc.type.includes('image')?`<img src="${du}" style="max-width:100%;border-radius:8px;">`:`<iframe src="${du}" style="width:100%;height:380px;border:none;border-radius:8px;"></iframe>`}</div><div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">⬇ Télécharger</a></div>`);
+  openModal(`<h3>${doc.nom}</h3><div style="margin-top:14px;">${doc.type.includes('image')?`<img src="${du}" style="max-width:100%;border-radius:8px;">`:`<iframe src="${du}" style="width:100%;height:380px;border:none;border-radius:8px;"></iframe>`}</div><div class="btn-row"><a href="${du}" download="${doc.nom}" class="btn btn-green">Télécharger</a></div>`);
 }
 
 function agentViewEleve(num) {
@@ -1369,13 +1514,13 @@ function agentViewEleve(num) {
 
 function agentEditVoeux(num) {
   const db=getDB(); const el=db.eleves[num];
-  openModal(`<h3>✏️ Modifier les vœux – ${el.nom} ${el.prenom}</h3>
+  openModal(`<h3>Modifier les vœux – ${el.nom} ${el.prenom}</h3>
     <div class="form-group" style="margin-top:14px;"><label>Vœu G1 (Gabon)</label><input type="text" id="ag-g1" value="${el.voeux?.g1||''}"></div>
     <div class="form-group"><label>Vœu G2 (Gabon)</label><input type="text" id="ag-g2" value="${el.voeux?.g2||''}"></div>
     <div class="form-group"><label>Vœu EX (Étranger)</label><input type="text" id="ag-ex" value="${el.voeux?.ex||''}"></div>
     <div class="btn-row">
-      <button class="btn btn-green" onclick="agentSaveVoeux('${num}')">💾 Enregistrer</button>
-      <button class="btn btn-outline" onclick="agentDeleteVoeux('${num}')">🗑 Supprimer</button>
+      <button class="btn btn-green" onclick="agentSaveVoeux('${num}')">Enregistrer</button>
+      <button class="btn btn-outline" onclick="agentDeleteVoeux('${num}')">Supprimer</button>
     </div>`);
 }
 function agentSaveVoeux(num) {
@@ -1385,7 +1530,7 @@ function agentSaveVoeux(num) {
   const db=getDB();
   db.eleves[num].voeux={g1,g2,ex,dateSubmit:new Date().toLocaleString('fr-FR')};
   db.eleves[num].dossierStatus='traitement';
-  saveDB(db); closeModal(); showNotif('✅ Vœux mis à jour !'); agentShowPanel('eleves');
+  saveDB(db); closeModal(); showNotif('Vœux mis à jour !'); agentShowPanel('eleves');
 }
 function agentDeleteVoeux(num) {
   if(!confirm('Supprimer les vœux ?')) return;
@@ -1397,11 +1542,11 @@ function agentDeleteVoeux(num) {
 function agentSendAttestation(num) {
   const db=getDB(); const el=db.eleves[num];
   if(el.attestation){showNotif('Attestation déjà envoyée. Supprimez d\'abord.',true);return;}
-  openModal(`<h3>📤 Envoyer l'attestation – ${el.nom} ${el.prenom}</h3>
+  openModal(`<h3>Envoyer l'attestation – ${el.nom} ${el.prenom}</h3>
     <div class="form-group" style="margin-top:14px;"><label>Orientation finale</label><input type="text" id="att-orient" value="${el.voeux?.g1||''}" placeholder="Orientation attribuée"></div>
     <div class="form-group"><label>Remarques (optionnel)</label><textarea id="att-note" placeholder="Notes..."></textarea></div>
     <div class="btn-row">
-      <button class="btn btn-green" onclick="agentConfirmSendAttestation('${num}')">📤 Envoyer</button>
+      <button class="btn btn-green" onclick="agentConfirmSendAttestation('${num}')">Envoyer</button>
       <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
     </div>`);
 }
@@ -1418,11 +1563,11 @@ function agentConfirmSendAttestation(num) {
   // Notify student
   if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
   db.eleves[num].notifications.push({
-    id:Date.now(),title:'🎉 Attestation d\'orientation disponible',
+    id:Date.now(),title:'Attestation d\'orientation disponible',
     text:`Votre attestation d'orientation a été émise. Orientation attribuée : ${orient}`,
     from:currentUser.nom,date:new Date().toLocaleString('fr-FR'),read:false
   });
-  saveDB(db); closeModal(); showNotif('✅ Attestation envoyée !'); agentShowPanel('eleves');
+  saveDB(db); closeModal(); showNotif('Attestation envoyée !'); agentShowPanel('eleves');
 }
 function agentDeleteAttestation(num) {
   if(!confirm('Supprimer l\'attestation ?')) return;
@@ -1448,54 +1593,54 @@ function generateAttestationHTML(el) {
   return `<!DOCTYPE html><html><head><meta charset='UTF-8'>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Source Sans 3',Arial,sans-serif;background:#f0f4f0;min-height:100vh;padding:30px;}
+    body{font-family:'Source Sans 3',Arial,sans-serif;background:#f1f4f8;min-height:100vh;padding:30px;}
     .page{max-width:740px;margin:0 auto;background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.18);}
-    .header-top{background:linear-gradient(135deg,#0a5c36 0%,#0d1f3c 60%,#1a8754 100%);padding:32px 40px;position:relative;overflow:hidden;}
+    .header-top{background:#0b1d33;padding:32px 40px;position:relative;overflow:hidden;}
     .header-top::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,162,39,0.12);}
     .header-top::before{content:'';position:absolute;bottom:-60px;left:20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.04);}
     .logo-area{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
-    .logo-box{width:56px;height:56px;background:#c9a227;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0d1f3c;flex-shrink:0;}
+    .logo-box{width:56px;height:56px;background:#f5a800;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0b1d33;flex-shrink:0;}
     .logo-text-h{color:white;}
-    .logo-abbr{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:4px;color:#f0c444;}
+    .logo-abbr{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:4px;color:#ffc247;}
     .logo-full{font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px;}
     .doc-title{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:900;color:white;text-align:center;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1;}
     .doc-subtitle{font-size:12px;color:rgba(255,255,255,0.65);text-align:center;margin-top:4px;position:relative;z-index:1;}
-    .year-badge{display:inline-block;background:rgba(201,162,39,0.3);border:1px solid rgba(201,162,39,0.5);border-radius:20px;padding:4px 16px;font-size:12px;color:#f0c444;margin-top:8px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:700;}
-    .gold-bar{height:5px;background:linear-gradient(90deg,#c9a227,#f0c444,#c9a227);}
+    .year-badge{display:inline-block;background:rgba(201,162,39,0.3);border:1px solid rgba(201,162,39,0.5);border-radius:20px;padding:4px 16px;font-size:12px;color:#ffc247;margin-top:8px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:700;}
+    .gold-bar{height:5px;background:#f5a800;}
     .body{padding:32px 40px;}
     .certif-text{font-size:13px;color:#4a5568;text-align:center;margin-bottom:24px;font-style:italic;}
-    .profile-section{display:flex;gap:20px;background:linear-gradient(135deg,#0a5c36,#0d1f3c);border-radius:12px;padding:20px 24px;color:white;margin-bottom:24px;}
-    .profile-initials{width:64px;height:64px;border-radius:50%;background:#c9a227;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0d1f3c;flex-shrink:0;}
+    .profile-section{display:flex;gap:20px;background:#0b1d33;border-radius:12px;padding:20px 24px;color:white;margin-bottom:24px;}
+    .profile-initials{width:64px;height:64px;border-radius:50%;background:#f5a800;display:flex;align-items:center;justify-content:center;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:900;color:#0b1d33;flex-shrink:0;}
     .profile-info h3{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:900;letter-spacing:0.5px;}
     .profile-detail{font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;}
-    .profile-detail strong{color:#f0c444;}
-    .section-title{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0a5c36;text-transform:uppercase;letter-spacing:1.5px;border-left:4px solid #c9a227;padding-left:10px;margin:22px 0 12px;}
+    .profile-detail strong{color:#ffc247;}
+    .section-title{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0b1d33;text-transform:uppercase;letter-spacing:1.5px;border-left:4px solid #f5a800;padding-left:10px;margin:22px 0 12px;}
     .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
-    .info-cell{background:#f5f7f2;border-radius:8px;padding:10px 14px;border-left:3px solid #e8ede4;}
-    .info-cell label{display:block;font-size:10px;color:#9aab92;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
-    .info-cell span{font-size:13.5px;color:#0d1f3c;font-weight:700;}
+    .info-cell{background:#f3f6fa;border-radius:8px;padding:10px 14px;border-left:3px solid #e3e9f1;}
+    .info-cell label{display:block;font-size:10px;color:#8794a8;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
+    .info-cell span{font-size:13.5px;color:#0b1d33;font-weight:700;}
     table{width:100%;border-collapse:collapse;font-size:13px;}
-    th{background:#0a5c36;color:white;padding:9px 14px;text-align:left;font-size:11.5px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:0.5px;}
-    td{padding:9px 14px;border-bottom:1px solid #e8ede4;}
+    th{background:#0b1d33;color:white;padding:9px 14px;text-align:left;font-size:11.5px;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:0.5px;}
+    td{padding:9px 14px;border-bottom:1px solid #e3e9f1;}
     tr:nth-child(even) td{background:#f9fafb;}
-    .avg-row td{background:#e8f5ee!important;font-weight:700;color:#0a5c36;}
-    .orientation-box{background:linear-gradient(135deg,#0a5c36,#1a8754);border-radius:12px;padding:20px 24px;margin:22px 0;text-align:center;position:relative;overflow:hidden;}
-    .orientation-box::before{content:'🎓';position:absolute;top:-10px;right:14px;font-size:60px;opacity:0.12;}
+    .avg-row td{background:#e8f1fb!important;font-weight:700;color:#0b1d33;}
+    .orientation-box{background:#0b1d33;border-radius:12px;padding:20px 24px;margin:22px 0;text-align:center;position:relative;overflow:hidden;}
+    .orientation-box::before{content:'';position:absolute;top:-10px;right:14px;font-size:60px;opacity:0.12;}
     .o-label{font-size:12px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px;}
-    .o-value{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:900;color:#f0c444;margin-top:8px;line-height:1.3;}
+    .o-value{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:900;color:#ffc247;margin-top:8px;line-height:1.3;}
     .voeux-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
-    .voeu-tag{background:#0a5c36;color:white;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
-    .voeu-val{font-size:13px;color:#0d1f3c;font-weight:600;}
-    .meta-row{background:#f5f7f2;border-radius:8px;padding:12px 16px;font-size:12px;color:#4a5568;margin-bottom:20px;}
-    .signatures{display:flex;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:2px solid #e8ede4;}
+    .voeu-tag{background:#0b1d33;color:white;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+    .voeu-val{font-size:13px;color:#0b1d33;font-weight:600;}
+    .meta-row{background:#f3f6fa;border-radius:8px;padding:12px 16px;font-size:12px;color:#4a5568;margin-bottom:20px;}
+    .signatures{display:flex;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:2px solid #e3e9f1;}
     .sig-box{text-align:center;width:44%;}
-    .sig-role{font-size:11px;color:#9aab92;text-transform:uppercase;letter-spacing:1px;}
-    .sig-name{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0d1f3c;margin-top:4px;}
-    .sig-code{font-family:monospace;font-size:14px;color:#0a5c36;font-weight:700;margin:14px 0 8px;background:#e8f5ee;border-radius:6px;padding:6px 12px;display:inline-block;}
-    .sig-line{border-top:1.5px solid #0a5c36;padding-top:6px;font-size:11px;color:#9aab92;}
-    .footer{background:#0d1f3c;padding:14px 24px;text-align:center;font-size:11px;color:rgba(255,255,255,0.45);}
-    .footer a{color:#c9a227;}
-    .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:80px;color:rgba(10,92,54,0.04);font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;pointer-events:none;z-index:0;letter-spacing:8px;}
+    .sig-role{font-size:11px;color:#8794a8;text-transform:uppercase;letter-spacing:1px;}
+    .sig-name{font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:#0b1d33;margin-top:4px;}
+    .sig-code{font-family:monospace;font-size:14px;color:#0b1d33;font-weight:700;margin:14px 0 8px;background:#e8f1fb;border-radius:6px;padding:6px 12px;display:inline-block;}
+    .sig-line{border-top:1.5px solid #0b1d33;padding-top:6px;font-size:11px;color:#8794a8;}
+    .footer{background:#0b1d33;padding:14px 24px;text-align:center;font-size:11px;color:rgba(255,255,255,0.45);}
+    .footer a{color:#f5a800;}
+    .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:80px;color:rgba(11,29,51,0.04);font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:900;pointer-events:none;z-index:0;letter-spacing:8px;}
   </style></head><body>
   <div class="watermark">SOSUP</div>
   <div class="page">
@@ -1520,7 +1665,7 @@ function generateAttestationHTML(el) {
           <h3>${el.nom} ${el.prenom}</h3>
           <div class="profile-detail"><strong>N° Bac :</strong> ${el.num} &nbsp;|&nbsp; <strong>Série :</strong> ${el.serie}</div>
           <div class="profile-detail"><strong>Lycée :</strong> ${el.lycee}</div>
-          <div class="profile-detail" style="margin-top:8px;"><span style="background:rgba(255,255,255,0.15);border-radius:20px;padding:3px 12px;font-size:12px;">${el.statut}</span> &nbsp; Mention : <strong style="color:#f0c444;">${el.mention}</strong> &nbsp; Moy : <strong style="color:#f0c444;">${el.moyenneGenerale.toFixed(2)}/20</strong></div>
+          <div class="profile-detail" style="margin-top:8px;"><span style="background:rgba(255,255,255,0.15);border-radius:20px;padding:3px 12px;font-size:12px;">${el.statut}</span> &nbsp; Mention : <strong style="color:#ffc247;">${el.mention}</strong> &nbsp; Moy : <strong style="color:#ffc247;">${el.moyenneGenerale.toFixed(2)}/20</strong></div>
         </div>
       </div>
       <div class="section-title">Informations personnelles</div>
@@ -1543,7 +1688,7 @@ function generateAttestationHTML(el) {
         <div class="o-label">Orientation Finale Attribuée</div>
         <div class="o-value">${orientation}</div>
       </div>
-      <div class="meta-row">📅 Émis le : <strong>${now}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 👔 Agent traitant : <strong>${agent}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 🏛 Directeur : <strong>${dirNom}</strong></div>
+      <div class="meta-row">Émis le : <strong>${now}</strong>${el.attestation?.modifieLe?` &nbsp;(modifiée le <strong>${el.attestation.modifieLe}</strong> par ${el.attestation.modifiePar})`:''} &nbsp;&nbsp;|&nbsp;&nbsp; Agent traitant : <strong>${agent}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Directeur : <strong>${dirNom}</strong></div>
       <div class="signatures">
         <div class="sig-box">
           <div class="sig-role">L'Agent Traitant</div>
@@ -1571,7 +1716,7 @@ function downloadAttestationPDF(el) {
   const a=document.createElement('a');
   a.href=url; a.download=`Attestation_${el.nom}_${el.prenom}_${el.num}.html`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  showNotif('✅ Attestation téléchargée !');
+  showNotif('Attestation téléchargée !');
 }
 
 // ===================== MESSAGES =====================
@@ -1602,7 +1747,7 @@ function renderMessages(db, role) {
   }
 
   let html=`<div class="card">
-    <div class="card-header"><div class="card-title">💬 Messagerie Interne SOSUP</div><div class="card-subtitle">Communication entre membres du SOSUP</div></div>
+    <div class="card-header"><div class="card-title">Messagerie Interne SOSUP</div><div class="card-subtitle">Communication entre membres du SOSUP</div></div>
     <div class="msg-container">
       <div class="msg-list" id="msg-list">`;
 
@@ -1612,7 +1757,7 @@ function renderMessages(db, role) {
       const isSent=m.from===myCode||m.from===(role==='tech'?'tech':role==='directeur'?'directeur':currentUser.code);
       html+=`<div><div class="msg-bubble ${isSent?'sent':'received'}">
         <div>${m.text}</div>
-        ${m.fichier?`<div style="margin-top:6px;"><a href="#" ${m.fichier.blob?`onclick="downloadMsgFile('${m.fichier.blob}');return false;"`:`onclick="return false;"`} style="color:inherit;font-size:12px;">📎 ${m.fichier.nom}</a></div>`:''}
+        ${m.fichier?`<div style="margin-top:6px;"><a href="#" ${m.fichier.blob?`onclick="downloadMsgFile('${m.fichier.blob}');return false;"`:`onclick="return false;"`} style="color:inherit;font-size:12px;">${m.fichier.nom}</a></div>`:''}
         <div class="msg-meta">${m.fromLabel} → ${m.toLabel} · ${m.date}</div>
       </div></div>`;
     });
@@ -1627,10 +1772,10 @@ function renderMessages(db, role) {
       <div class="msg-input-row">
         <input type="text" id="msg-input" placeholder="Écrire un message...">
         <label style="cursor:pointer;" title="Joindre un fichier">
-          <span style="background:var(--gray-light);border-radius:8px;padding:8px 12px;font-size:13px;">📎</span>
+          <span style="background:var(--gray-light);border-radius:8px;padding:8px 12px;font-size:13px;"></span>
           <input type="file" id="msg-file" style="display:none;" onchange="previewMsgFile(event)">
         </label>
-        <button class="btn btn-green" onclick="sendMessage('${role}')">Envoyer ▶</button>
+        <button class="btn btn-green" onclick="sendMessage('${role}')">Envoyer </button>
       </div>
       <div id="msg-file-preview" style="font-size:12px;color:var(--green-mid);margin-top:4px;"></div>
     </div>
@@ -1643,7 +1788,7 @@ function previewMsgFile(event) {
   const file=event.target.files[0]; if(!file) return;
   if(file.size>MAX_FILE){showNotif('Fichier trop volumineux (2 Mo maximum).',true);event.target.value='';return;}
   const reader=new FileReader();
-  reader.onload=e=>{ pendingMsgFile={nom:clean(file.name),type:clean(file.type),dataUrl:e.target.result}; const p=document.getElementById('msg-file-preview'); if(p) p.textContent='📎 '+file.name; };
+  reader.onload=e=>{ pendingMsgFile={nom:clean(file.name),type:clean(file.type),dataUrl:e.target.result}; const p=document.getElementById('msg-file-preview'); if(p) p.textContent=''+file.name; };
   reader.readAsDataURL(file);
 }
 function sendMessage(role) {
@@ -1667,7 +1812,7 @@ function sendMessage(role) {
     if(db.eleves[num]) {
       if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
       db.eleves[num].notifications.push({
-        id:Date.now(),title:'📩 Message de SOSUP',text:text||'(fichier joint)',
+        id:Date.now(),title:'Message de SOSUP',text:text||'(fichier joint)',
         from:fromLabel,date:new Date().toLocaleString('fr-FR'),read:false
       });
     }
@@ -1689,11 +1834,11 @@ function renderXGEST() {
   return `<div class="card">
     <div class="card-header"><div class="card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></div>
     <div><div class="card-title">Import XGEST – Ministère de l'Éducation</div><div class="card-subtitle">Importer des données depuis le site XGEST</div></div></div>
-    <div style="background:#fff3cd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#856404;">⚠️ Récupère les données depuis le portail XGEST du Ministère de l'Éducation Nationale du Gabon.</div>
+    <div style="background:#fff3cd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#856404;">Récupère les données depuis le portail XGEST du Ministère de l'Éducation Nationale du Gabon.</div>
     <div class="form-group"><label>URL XGEST ou code établissement</label><input type="text" placeholder="Ex: https://xgest.education.gouv.ga/..."></div>
     <div class="form-group"><label>Type de diplôme</label><select><option>Baccalauréat</option><option>BEPC</option><option>CEP</option></select></div>
     <div class="form-group"><label>Année scolaire</label><input type="text" value="2026"></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="showNotif('Connexion XGEST simulée.')">🔗 Connecter et Importer</button></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="showNotif('Connexion XGEST simulée.')">Connecter et Importer</button></div>
   </div>`;
 }
 
@@ -1734,20 +1879,20 @@ function techRenderDashboard(db) {
   return `<h2 style="font-family:'Montserrat','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--navy);margin-bottom:20px;">Tableau de bord – ${currentRole==='directeur'?'Directeur Général':'Technicien'}</h2>
     ${getAgentDeadlineBanner(db)}${getDeadlineBanner(db)}
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;">
-      ${statCard('Élèves',eleves.length,'🎓','#e8f5ee','#155724')}
-      ${statCard('Agents',agents.length,'👔','#cce5ff','#004085')}
-      ${statCard('Traités',eleves.filter(e=>e.dossierStatus==='traite').length,'✅','#d4edda','#155724')}
-      ${statCard('Bloqués',blockedEleves+blockedAgents,'🚫','#f8d7da','#721c24')}
+      ${statCard('Élèves',eleves.length,'','#e8f1fb','#155724')}
+      ${statCard('Agents',agents.length,'','#cce5ff','#004085')}
+      ${statCard('Traités',eleves.filter(e=>e.dossierStatus==='traite').length,'','#d4edda','#155724')}
+      ${statCard('Bloqués',blockedEleves+blockedAgents,'','#f8d7da','#721c24')}
     </div>
     <div class="card">
       <div class="card-header"><div class="card-title">Accès rapide</div></div>
       <div class="btn-row">
-        <button class="btn btn-green" onclick="techShowPanel('agents')">👔 Agents</button>
-        <button class="btn btn-gold" onclick="techShowPanel('eleves')">🎓 Élèves</button>
-        <button class="btn btn-blue" onclick="techShowPanel('deadlines')">⏰ Délais</button>
-        <button class="btn btn-outline" onclick="techShowPanel('presence')">📊 Présences</button>
-        <button class="btn btn-outline" onclick="techShowPanel('orientations')">📄 Orientations</button>
-        <button class="btn btn-red" onclick="techShowPanel('reset')">🔄 Réinitialiser</button>
+        <button class="btn btn-green" onclick="techShowPanel('agents')">Agents</button>
+        <button class="btn btn-gold" onclick="techShowPanel('eleves')">Élèves</button>
+        <button class="btn btn-blue" onclick="techShowPanel('deadlines')">Délais</button>
+        <button class="btn btn-outline" onclick="techShowPanel('presence')">Présences</button>
+        <button class="btn btn-outline" onclick="techShowPanel('orientations')">Orientations</button>
+        <button class="btn btn-red" onclick="techShowPanel('reset')">Réinitialiser</button>
       </div>
     </div>`;
 }
@@ -1757,63 +1902,58 @@ function techRenderDeadlines(db) {
   const dl=db.deadlines||{};
   return `<div class="card">
     <div class="card-header">
-      <div class="card-icon" style="background:linear-gradient(135deg,#e67e22,#d35400)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="card-icon" style="background:#e67e22"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
       <div><div class="card-title">Délais & Alertes</div><div class="card-subtitle">Définir les dates limites visibles par agents et élèves</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
       <div style="background:#fff3cd;border-radius:10px;padding:16px;">
-        <div style="font-weight:700;color:#856404;font-size:13px;margin-bottom:4px;">⏰ Délai vœux élèves</div>
-        <div style="font-size:12px;color:#856404;">Actuellement : <strong>${dl.voeuxEleves||'Non défini'}</strong></div>
+        <div style="font-weight:700;color:#856404;font-size:13px;margin-bottom:4px;">Délai vœux élèves</div>
+        <div style="font-size:12px;color:#856404;">Actuellement : <strong>${dl.voeuxEleves?fmtDL(dl.voeuxEleves)+(dlPassed(db,'voeuxEleves')?' (dépassée)':''):'Non défini'}</strong></div>
       </div>
       <div style="background:#cce5ff;border-radius:10px;padding:16px;">
-        <div style="font-weight:700;color:#004085;font-size:13px;margin-bottom:4px;">📋 Délai traitement agents</div>
-        <div style="font-size:12px;color:#004085;">Actuellement : <strong>${dl.traitement||'Non défini'}</strong></div>
+        <div style="font-weight:700;color:#004085;font-size:13px;margin-bottom:4px;">Délai traitement agents</div>
+        <div style="font-size:12px;color:#004085;">Actuellement : <strong>${dl.traitement?fmtDL(dl.traitement)+(dlPassed(db,'traitement')?' (dépassée)':''):'Non défini'}</strong></div>
       </div>
     </div>
-    <div class="form-group"><label>📅 Date limite de soumission des vœux (élèves)</label>
-      <input type="datetime-local" id="dl-voeux" value="${dl.voeuxEleves||''}">
-      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Affiché comme alerte sur le tableau de bord et la page vœux des élèves.</p>
+    <div class="form-group"><label>Date limite de soumission des vœux (élèves)</label>
+      <input type="datetime-local" id="dl-voeux" value="${toInputDT(dl.voeuxEleves)}">
+      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Heure du Gabon. Passé cette date, plus aucun élève ne peut soumettre ses vœux ni modifier ses documents. Seuls le technicien et le directeur peuvent encore intervenir.</p>
     </div>
-    <div class="form-group"><label>📅 Date limite de traitement des dossiers (agents)</label>
-      <input type="datetime-local" id="dl-traitement" value="${dl.traitement||''}">
-      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Affiché comme alerte sur le tableau de bord des agents.</p>
+    <div class="form-group"><label>Date limite de traitement des dossiers (agents)</label>
+      <input type="datetime-local" id="dl-traitement" value="${toInputDT(dl.traitement)}">
+      <p style="font-size:11px;color:var(--gray-mid);margin-top:4px;">Heure du Gabon. Passé cette date, les agents SOSUP ne peuvent plus rien faire : ils voient une page d'accès fermé. Seuls le technicien et le directeur peuvent encore intervenir.</p>
     </div>
-    <div class="form-group"><label>📢 Message d'alerte personnalisé (optionnel)</label>
+    <div class="form-group"><label>Message d'alerte personnalisé (optionnel)</label>
       <input type="text" id="dl-msg" value="${dl.customMsg||''}" placeholder="Ex: Tous les dossiers doivent être finalisés avant la date...">
     </div>
     <div class="btn-row">
-      <button class="btn btn-green" onclick="techSaveDeadlines()">💾 Enregistrer les délais</button>
-      <button class="btn btn-red" onclick="techClearDeadlines()">🗑 Effacer les délais</button>
+      <button class="btn btn-green" onclick="techSaveDeadlines()">Enregistrer les délais</button>
+      <button class="btn btn-red" onclick="techClearDeadlines()">Effacer les délais</button>
     </div>
   </div>`;
 }
 
 function techSaveDeadlines() {
-  const voeuxEleves=document.getElementById('dl-voeux').value;
-  const traitement=document.getElementById('dl-traitement').value;
+  const voeuxEleves=document.getElementById('dl-voeux').value||null;
+  const traitement=document.getElementById('dl-traitement').value||null;
   const customMsg=clean(document.getElementById('dl-msg').value.trim());
-  const db=getDB();
-  db.deadlines={
-    voeuxEleves:voeuxEleves?new Date(voeuxEleves).toLocaleString('fr-FR'):null,
-    traitement:traitement?new Date(traitement).toLocaleString('fr-FR'):null,
-    customMsg
-  };
-  // Notify all agents
-  const agentMsg=traitement?`Date limite de traitement des dossiers fixée au : ${new Date(traitement).toLocaleString('fr-FR')}`:'';
-  if(agentMsg) {
+  const db=getDB(); const prev=db.deadlines||{};
+  db.deadlines={voeuxEleves,traitement,customMsg};
+  const stamp=new Date().toLocaleString('fr-FR');
+  if(traitement && traitement!==toInputDT(prev.traitement)) {
     db.messages.push({id:Date.now(),from:'system',fromLabel:'Administration',to:'agents',toLabel:'Tous les agents',
-      text:agentMsg,date:new Date().toLocaleString('fr-FR'),read:false,fichier:null});
+      text:`Date limite de traitement des dossiers fixée au : ${fmtDL(traitement)}. Passé ce délai, les agents ne pourront plus agir.`,date:stamp,read:false,fichier:null});
   }
-  // Notify all eleves
-  const elevMsg=voeuxEleves?`Date limite de soumission de vos vœux fixée au : ${new Date(voeuxEleves).toLocaleString('fr-FR')}`:'';
-  if(elevMsg) {
+  if(voeuxEleves && voeuxEleves!==toInputDT(prev.voeuxEleves)) {
     Object.keys(db.eleves).forEach(num=>{
       if(!db.eleves[num].notifications) db.eleves[num].notifications=[];
-      db.eleves[num].notifications.push({id:Date.now(),title:'⏰ Date limite de vœux',text:elevMsg,from:'Administration SOSUP',date:new Date().toLocaleString('fr-FR'),read:false});
+      db.eleves[num].notifications.push({id:Date.now(),title:'Date limite de vœux',
+        text:`Date limite de soumission de vos vœux fixée au : ${fmtDL(voeuxEleves)}. Passé ce délai, vous ne pourrez plus les soumettre.`,
+        from:'Administration SOSUP',date:stamp,read:false});
     });
   }
   saveDB(db);
-  showNotif('✅ Délais enregistrés et notifications envoyées !');
+  showNotif('Délais enregistrés et notifications envoyées !');
   techShowPanel('deadlines');
 }
 
@@ -1829,7 +1969,7 @@ function techRenderPresence(db) {
   const now=new Date().toLocaleString('fr-FR');
   let html=`<div class="card">
     <div class="card-header">
-      <div class="card-icon" style="background:linear-gradient(135deg,#1565c0,#0d47a1)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div class="card-icon" style="background:#1565c0"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
       <div><div class="card-title">Présences & Dernière connexion</div><div class="card-subtitle">Membres administratifs</div></div>
     </div>
     <h4 style="color:var(--navy);margin-bottom:12px;">Agents SOSUP</h4>`;
@@ -1838,7 +1978,7 @@ function techRenderPresence(db) {
     html+=`<div class="agent-row">
       <div class="agent-avatar-sm">${a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
       <div class="agent-info">
-        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked" style="font-size:10px;">🚫 Bloqué</span>':''}</div>
+        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked" style="font-size:10px;">Bloqué</span>':''}</div>
         <div class="arole">${a.role}</div>
       </div>
       <div>
@@ -1879,15 +2019,15 @@ function techRenderAgents(db) {
     html+=`<div class="agent-row">
       <div class="agent-avatar-sm" style="${a.blocked?'background:var(--red-alert);':''}">${a.initiales||a.nom.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
       <div class="agent-info">
-        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="aname">${a.nom} ${a.blocked?'<span class="status-badge status-blocked">Bloqué</span>':''}</div>
         <div class="arole">Code : ${a.code} | ${a.role}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-outline" onclick="techEditAgent('${a.code}')">✏️ Modifier</button>
+        <button class="btn btn-sm btn-outline" onclick="techEditAgent('${a.code}')">Modifier</button>
         ${a.blocked
-          ?`<button class="btn btn-sm btn-green" onclick="techUnblockAgent('${a.code}')">🔓 Débloquer</button>`
-          :`<button class="btn btn-sm btn-orange" onclick="techBlockAgent('${a.code}')">🚫 Bloquer</button>`}
-        <button class="btn btn-sm btn-red" onclick="techDeleteAgent('${a.code}')">🗑 Suppr.</button>
+          ?`<button class="btn btn-sm btn-green" onclick="techUnblockAgent('${a.code}')">Débloquer</button>`
+          :`<button class="btn btn-sm btn-orange" onclick="techBlockAgent('${a.code}')">Bloquer</button>`}
+        <button class="btn btn-sm btn-red" onclick="techDeleteAgent('${a.code}')">Suppr.</button>
       </div>
     </div>`;
   });
@@ -1896,7 +2036,7 @@ function techRenderAgents(db) {
 }
 
 function techBlockAgent(code) {
-  if(!confirm('Bloquer cet agent ? Il ne pourra plus accéder à son compte.')) return;
+  if(!confirm('Bloquer cet agent ? À sa prochaine connexion, il ne verra qu\'une page l\'informant que son compte est bloqué.')) return;
   const db=getDB();
   db.agents[code].blocked=true;
   saveDB(db); showNotif('Agent bloqué.'); techShowPanel('agents');
@@ -1911,11 +2051,11 @@ function techAddAgentModal() {
     <div class="form-group" style="margin-top:14px;"><label>Nom complet</label><input type="text" id="new-agent-nom" placeholder="Dr NOM Prénom"></div>
     <div class="form-group"><label>Code de connexion</label><input type="text" id="new-agent-code" placeholder="Ex: X00X000X"></div>
     <div class="form-group"><label>Rôle</label><input type="text" id="new-agent-role" value="Agent SOSUP"></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddAgent()">✔ Créer</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddAgent()">Créer</button></div>`);
 }
 function techConfirmAddAgent() {
   const nom=clean(document.getElementById('new-agent-nom').value.trim());
-  const code=document.getElementById('new-agent-code').value.trim();
+  const code=document.getElementById('new-agent-code').value.trim().toUpperCase();
   const role=clean(document.getElementById('new-agent-role').value.trim());
   if(!nom||!code){showNotif('Remplissez tous les champs.',true);return;}
   if(!isSafeId(code)){showNotif(ID_ERR,true);return;}
@@ -1926,15 +2066,15 @@ function techConfirmAddAgent() {
 }
 function techEditAgent(code) {
   const db=getDB(); const a=db.agents[code];
-  openModal(`<h3>✏️ Modifier – ${a.nom}</h3>
+  openModal(`<h3>Modifier – ${a.nom}</h3>
     <div class="form-group" style="margin-top:14px;"><label>Nom</label><input type="text" id="ea-nom" value="${a.nom}"></div>
     <div class="form-group"><label>Code</label><input type="text" id="ea-code" value="${a.code}"></div>
     <div class="form-group"><label>Rôle</label><input type="text" id="ea-role" value="${a.role}"></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="techSaveAgent('${code}')">💾 Enregistrer</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="techSaveAgent('${code}')">Enregistrer</button></div>`);
 }
 function techSaveAgent(oldCode) {
   const nom=clean(document.getElementById('ea-nom').value.trim());
-  const code=document.getElementById('ea-code').value.trim();
+  const code=document.getElementById('ea-code').value.trim().toUpperCase();
   const role=clean(document.getElementById('ea-role').value.trim());
   if(!isSafeId(code)){showNotif(ID_ERR,true);return;}
   const db=getDB(); const old=db.agents[oldCode];
@@ -1959,18 +2099,18 @@ function techRenderEleves(db) {
     html+=`<div class="agent-row">
       <div class="agent-avatar-sm" style="${el.blocked?'background:var(--red-alert);':''}">${el.prenom[0]}${el.nom[0]}</div>
       <div class="agent-info">
-        <div class="aname">${el.nom} ${el.prenom} (N° ${el.num}) ${el.blocked?'<span class="status-badge status-blocked">🚫 Bloqué</span>':''}</div>
+        <div class="aname">${el.nom} ${el.prenom} (N° ${el.num}) ${el.blocked?'<span class="status-badge status-blocked">Bloqué</span>':''}</div>
         <div class="arole">${el.serie} – ${el.statut} – ${getDossierBadge(el.dossierStatus)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">👁 Voir</button>
-        <button class="btn btn-sm btn-outline" onclick="techEditEleve('${el.num}')">✏️ Modif.</button>
+        <button class="btn btn-sm btn-outline" onclick="agentViewEleve('${el.num}')">Voir</button>
+        <button class="btn btn-sm btn-outline" onclick="techEditEleve('${el.num}')">Modif.</button>
         ${el.blocked
-          ?`<button class="btn btn-sm btn-green" onclick="techUnblockEleve('${el.num}')">🔓 Débloquer</button>`
-          :`<button class="btn btn-sm btn-orange" onclick="techBlockEleve('${el.num}')">🚫 Bloquer</button>`}
-        ${el.attestation?`<button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">📄 PDF</button>`:''}
-        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">📎 Docs(${el.docs.length})</button>`:''}
-        <button class="btn btn-sm btn-red" onclick="techDeleteEleve('${el.num}')">🗑</button>
+          ?`<button class="btn btn-sm btn-green" onclick="techUnblockEleve('${el.num}')">Débloquer</button>`
+          :`<button class="btn btn-sm btn-orange" onclick="techBlockEleve('${el.num}')">Bloquer</button>`}
+        ${el.attestation?`<button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">PDF</button>`:''}
+        ${el.docs.length>0?`<button class="btn btn-sm btn-outline" onclick="agentViewDocs('${el.num}')">Docs(${el.docs.length})</button>`:''}
+        <button class="btn btn-sm btn-red" onclick="techDeleteEleve('${el.num}')">Supprimer</button>
       </div>
     </div>`;
   });
@@ -1979,9 +2119,9 @@ function techRenderEleves(db) {
 }
 
 function techBlockEleve(num) {
-  if(!confirm('Bloquer cet élève ? Il pourra se connecter mais ne pourra plus rien modifier.')) return;
+  if(!confirm('Bloquer cet élève ? À sa prochaine connexion, il ne verra qu\'une page l\'informant que son compte est bloqué.')) return;
   const db=getDB(); db.eleves[num].blocked=true;
-  saveDB(db); showNotif('Élève bloqué (lecture seule).'); techShowPanel('eleves');
+  saveDB(db); showNotif('Élève bloqué.'); techShowPanel('eleves');
 }
 function techUnblockEleve(num) {
   const db=getDB(); db.eleves[num].blocked=false;
@@ -2000,10 +2140,10 @@ function techAddEleveModal() {
     <div class="form-group"><label>Série</label><input type="text" id="nel-serie"></div>
     <div class="form-group"><label>Moyenne générale /20</label><input type="number" id="nel-moy" step="0.01" min="0" max="20"></div>
     <div class="form-group"><label>Email</label><input type="email" id="nel-email"></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddEleve()">✔ Créer</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="techConfirmAddEleve()">Créer</button></div>`);
 }
 function techConfirmAddEleve() {
-  const num=document.getElementById('nel-num').value.trim();
+  const num=document.getElementById('nel-num').value.trim().toUpperCase();
   const nom=clean(document.getElementById('nel-nom').value.trim().toUpperCase());
   const prenom=clean(document.getElementById('nel-prenom').value.trim());
   const sexe=document.getElementById('nel-sexe').value;
@@ -2030,7 +2170,7 @@ function techConfirmAddEleve() {
 }
 function techEditEleve(num) {
   const db=getDB(); const el=db.eleves[num];
-  openModal(`<h3>✏️ Modifier – ${el.nom} ${el.prenom}</h3>
+  openModal(`<h3>Modifier – ${el.nom} ${el.prenom}</h3>
     <div class="form-group" style="margin-top:14px;"><label>Nom</label><input type="text" id="eel-nom" value="${el.nom}"></div>
     <div class="form-group"><label>Prénom</label><input type="text" id="eel-prenom" value="${el.prenom}"></div>
     <div class="form-group"><label>Email</label><input type="email" id="eel-email" value="${el.email}"></div>
@@ -2038,7 +2178,7 @@ function techEditEleve(num) {
     <div class="form-group"><label>Lycée</label><input type="text" id="eel-lycee" value="${el.lycee}"></div>
     <div class="form-group"><label>Moyenne /20</label><input type="number" id="eel-moy" value="${el.moyenneGenerale}" step="0.01" min="0" max="20"></div>
     <div class="form-group"><label>Numéro de Bac</label><input type="text" id="eel-num" value="${el.num}"></div>
-    <div class="btn-row"><button class="btn btn-green" onclick="techSaveEleve('${num}')">💾 Enregistrer</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="techSaveEleve('${num}')">Enregistrer</button></div>`);
 }
 function techSaveEleve(oldNum) {
   const nom=clean(document.getElementById('eel-nom').value.trim().toUpperCase());
@@ -2047,7 +2187,7 @@ function techSaveEleve(oldNum) {
   const serie=clean(document.getElementById('eel-serie').value.trim());
   const lycee=clean(document.getElementById('eel-lycee').value.trim());
   const moy=parseFloat(document.getElementById('eel-moy').value);
-  const newNum=document.getElementById('eel-num').value.trim();
+  const newNum=document.getElementById('eel-num').value.trim().toUpperCase();
   if(!isSafeId(newNum)){showNotif(ID_ERR,true);return;}
   if(isNaN(moy)||moy<0||moy>20){showNotif('Moyenne invalide (entre 0 et 20).',true);return;}
   const db=getDB(); const old=db.eleves[oldNum];
@@ -2071,18 +2211,20 @@ function techDownloadEleve(num) {
 
 function techRenderOrientations(db) {
   const eleves=Object.values(db.eleves).filter(e=>e.attestation);
-  let html=`<div class="card"><div class="card-header"><div class="card-title">📄 Orientations émises</div><div class="card-subtitle">${eleves.length} attestation(s)</div></div>`;
+  let html=`<div class="card"><div class="card-header"><div class="card-title">Orientations émises</div><div class="card-subtitle">${eleves.length} attestation(s)</div></div>`;
   if(eleves.length===0) html+='<p style="color:var(--gray-mid);">Aucune attestation émise.</p>';
   eleves.forEach(el=>{
     html+=`<div class="agent-row">
       <div class="agent-avatar-sm">${el.prenom[0]}${el.nom[0]}</div>
       <div class="agent-info">
         <div class="aname">${el.nom} ${el.prenom}</div>
-        <div class="arole">Orientation : ${el.attestation.orientation} | ${el.attestation.dateEmission}</div>
+        <div class="arole">Orientation : ${el.attestation.orientation} | ${el.attestation.dateEmission}${el.attestation.modifieLe?' | modifiée le '+el.attestation.modifieLe:''}</div>
       </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn btn-sm btn-outline" onclick="techViewAttestation('${el.num}')">👁 Voir</button>
-        <button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">⬇ PDF</button>
+        <button class="btn btn-sm btn-outline" onclick="techViewAttestation('${el.num}')">Voir</button>
+        <button class="btn btn-sm btn-gold" onclick="techDownloadEleve('${el.num}')">PDF</button>
+        <button class="btn btn-sm btn-green" onclick="techEditAttestation('${el.num}')">Modifier</button>
+        <button class="btn btn-sm btn-red" onclick="techDeleteAttestation('${el.num}')">Supprimer</button>
       </div>
     </div>`;
   });
@@ -2092,22 +2234,81 @@ function techRenderOrientations(db) {
 function techViewAttestation(num) {
   const db=getDB(); const el=db.eleves[num];
   const html=generateAttestationHTML(el);
-  openModal(`<h3>📄 Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="techDownloadEleve('${num}');closeModal()">⬇ Télécharger</button></div>`);
+  openModal(`<h3>Attestation – ${el.nom} ${el.prenom}</h3><div style="margin-top:14px;border:1px solid #ddd;border-radius:8px;overflow:hidden;"><iframe srcdoc="${html.replace(/"/g,'&quot;')}" style="width:100%;height:480px;border:none;"></iframe></div><div class="btn-row"><button class="btn btn-gold" onclick="techDownloadEleve('${num}');closeModal()">Télécharger</button></div>`);
+}
+
+let pendingAttEdit = null;
+function techEditAttestation(num) {
+  const el = getDB().eleves[num]; if (!el || !el.attestation) { showNotif('Attestation introuvable.', true); return; }
+  const e = pendingAttEdit && pendingAttEdit.num === num ? pendingAttEdit : null;
+  openModal(`<h3>Modifier l'attestation – ${el.nom} ${el.prenom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Orientation finale</label><input type="text" id="att-edit-orient" value="${e ? e.orient : el.attestation.orientation}"></div>
+    <div class="form-group"><label>Remarques (optionnel)</label><textarea id="att-edit-note">${e ? e.note : (el.attestation.remarques || '')}</textarea></div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="techReviewAttestation('${num}')">Continuer</button>
+      <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
+    </div>`);
+}
+function techReviewAttestation(num) {
+  const orient = clean(document.getElementById('att-edit-orient').value.trim());
+  const note = clean(document.getElementById('att-edit-note').value.trim());
+  if (!orient) { showNotif("Indiquez l'orientation finale.", true); return; }
+  const el = getDB().eleves[num]; if (!el || !el.attestation) { closeModal(); return; }
+  pendingAttEdit = {num, orient, note};
+  openModal(`<h3>Confirmer la modification</h3>
+    <p style="margin:12px 0;font-size:14px;color:#4a5568;">Vous allez modifier l'attestation d'orientation de <strong>${el.nom} ${el.prenom}</strong>. L'élève en sera informé.</p>
+    <div style="background:#f3f6fa;border-radius:8px;padding:12px 16px;font-size:13.5px;line-height:1.7;">
+      <div><span style="color:var(--gray-mid)">Avant :</span> ${el.attestation.orientation}</div>
+      <div><span style="color:var(--gray-mid)">Après :</span> <strong>${orient}</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="techApplyAttestation()">Oui, modifier</button>
+      <button class="btn btn-outline" onclick="techEditAttestation('${num}')">Retour</button>
+    </div>`);
+}
+function techApplyAttestation() {
+  if (!pendingAttEdit) return;
+  const {num, orient, note} = pendingAttEdit; pendingAttEdit = null;
+  const db = getDB(); const el = db.eleves[num];
+  if (!el || !el.attestation) { closeModal(); showNotif('Attestation introuvable.', true); return; }
+  el.attestation = Object.assign({}, el.attestation, {orientation:orient, remarques:note, modifieLe:new Date().toLocaleString('fr-FR'), modifiePar:currentUser.nom});
+  if (!el.notifications) el.notifications = [];
+  el.notifications.push({id:Date.now(), title:"Attestation d'orientation modifiée", text:`Votre attestation d'orientation a été mise à jour. Orientation : ${orient}`,
+    from:currentUser.nom, date:new Date().toLocaleString('fr-FR'), read:false});
+  saveDB(db); closeModal(); showNotif('Attestation modifiée.'); techShowPanel('orientations');
+}
+function techDeleteAttestation(num) {
+  const el = getDB().eleves[num]; if (!el || !el.attestation) return;
+  openModal(`<h3>Supprimer l'attestation</h3>
+    <p style="margin:12px 0;font-size:14px;color:#4a5568;">Supprimer définitivement l'attestation d'orientation de <strong>${el.nom} ${el.prenom}</strong> (${el.attestation.orientation}) ? Le dossier repassera « en traitement » et l'élève en sera informé.</p>
+    <div class="btn-row">
+      <button class="btn btn-red" onclick="techApplyDeleteAttestation('${num}')">Oui, supprimer</button>
+      <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
+    </div>`);
+}
+function techApplyDeleteAttestation(num) {
+  const db = getDB(); const el = db.eleves[num];
+  if (!el || !el.attestation) { closeModal(); return; }
+  el.attestation = null; el.dossierStatus = 'traitement';
+  if (!el.notifications) el.notifications = [];
+  el.notifications.push({id:Date.now(), title:"Attestation d'orientation retirée", text:"Votre attestation d'orientation a été retirée par l'administration. Votre dossier est de nouveau en cours de traitement.",
+    from:currentUser.nom, date:new Date().toLocaleString('fr-FR'), read:false});
+  saveDB(db); closeModal(); showNotif('Attestation supprimée.'); techShowPanel('orientations');
 }
 
 function techRenderReset() {
   return `<div class="card">
     <div class="card-header">
-      <div class="card-icon" style="background:linear-gradient(135deg,var(--red-alert),#e74c3c)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
-      <div><div class="card-title">Réinitialisation du système</div><div class="card-subtitle" style="color:var(--red-alert);">⚠️ Action irréversible</div></div>
+      <div class="card-icon" style="background:var(--red-alert)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
+      <div><div class="card-title">Réinitialisation du système</div><div class="card-subtitle" style="color:var(--red-alert);">Action irréversible</div></div>
     </div>
     <p style="font-size:14px;color:#4a5568;margin-bottom:20px;">Ces actions effacent définitivement les données. Procédez avec précaution.</p>
     <div class="btn-row">
-      <button class="btn btn-red" onclick="techResetVoeuxEleves()">🔄 Réinit. vœux élèves</button>
-      <button class="btn btn-red" onclick="techResetAttestations()">🔄 Réinit. attestations</button>
-      <button class="btn btn-red" onclick="techResetMessages()">🔄 Vider messagerie</button>
-      <button class="btn btn-red" onclick="techResetBrouillons()">🔄 Réinit. brouillons</button>
-      <button class="btn btn-red" onclick="techResetAll()">💣 TOUT RÉINITIALISER</button>
+      <button class="btn btn-red" onclick="techResetVoeuxEleves()">Réinit. vœux élèves</button>
+      <button class="btn btn-red" onclick="techResetAttestations()">Réinit. attestations</button>
+      <button class="btn btn-red" onclick="techResetMessages()">Vider messagerie</button>
+      <button class="btn btn-red" onclick="techResetBrouillons()">Réinit. brouillons</button>
+      <button class="btn btn-red" onclick="techResetAll()">TOUT RÉINITIALISER</button>
     </div>
   </div>`;
 }
@@ -2146,42 +2347,128 @@ async function techResetAll() {
 
 function techRenderReclamations(db) {
   return `<div class="card">
-    <div class="card-header"><div class="card-title">📣 Réclamations</div><div class="card-subtitle">Via sosup@gmail.com</div></div>
+    <div class="card-header"><div class="card-title">Réclamations</div><div class="card-subtitle">Via sosup@gmail.com</div></div>
     <p style="font-size:13.5px;color:#4a5568;margin-bottom:16px;">Les réclamations sont reçues via <a href="mailto:sosup@gmail.com" style="color:var(--green-mid);">sosup@gmail.com</a>. Traitées et notifiées via la messagerie interne.</p>
-    <div class="btn-row"><button class="btn btn-green" onclick="techShowPanel('messages')">💬 Notifier via messagerie</button></div>
+    <div class="btn-row"><button class="btn btn-green" onclick="techShowPanel('messages')">Notifier via messagerie</button></div>
     <div style="margin-top:16px;padding:14px;background:var(--off-white);border-radius:8px;"><p style="font-size:13px;color:var(--gray-mid);">Aucune réclamation enregistrée. Les réclamations arrivent par email.</p></div>
   </div>`;
 }
 
+let cfgTab = 'tab-codes';
+function composePrompt(sp) {
+  sp = sp || {};
+  return [['permis','CE QUE LE SYSTÈME A LE DROIT DE FAIRE'],['interdit','CE QUE LE SYSTÈME NE DOIT JAMAIS FAIRE'],['reponse','COMMENT LE SYSTÈME DOIT RÉPONDRE'],['regles',"RÈGLES DE L'ADMINISTRATION"]]
+    .filter(k => sp[k[0]]).map(k => '## ' + k[1] + '\n' + sp[k[0]]).join('\n\n');
+}
 function techRenderConfig(db) {
+  const tabs = [['tab-codes', "Codes d'accès"], ['tab-access', 'Identifiants et mots de passe'], ['tab-maintenance', 'Maintenance']];
+  const act = id => cfgTab === id ? ' active' : '';
+  const sp = db.systemPrompt || {};
+  const ta = (id, label, hint) => `<div class="form-group"><label>${label}</label><textarea id="${id}" rows="5" maxlength="4000" placeholder="${hint}">${clean(sp[id.slice(3)] || '')}</textarea></div>`;
   return `<div class="card">
-    <div class="card-header"><div class="card-title">⚙️ Configuration du système</div></div>
-    <div class="tab-bar">
-      <button class="tab-btn active" onclick="switchTab(event,'tab-codes')">Codes d'accès</button>
-      <button class="tab-btn" onclick="switchTab(event,'tab-maintenance')">Maintenance</button>
-    </div>
-    <div class="tab-pane active" id="tab-codes">
+    <div class="card-header"><div class="card-title">Configuration du système</div></div>
+    <div class="tab-bar">${tabs.map(t => `<button class="tab-btn${act(t[0])}" onclick="switchTab(event,'${t[0]}')">${t[1]}</button>`).join('')}</div>
+    <div class="tab-pane${act('tab-codes')}" id="tab-codes">
       <div class="form-group"><label>Code Technicien</label><input type="text" id="cfg-tech-code" value="${db.tech.code}"></div>
       <div class="form-group"><label>Nom Technicien</label><input type="text" id="cfg-tech-nom" value="${db.tech.nom}"></div>
       <div class="form-group"><label>Code Directeur</label><input type="text" id="cfg-dir-code" value="${db.directeur.code}"></div>
       <div class="form-group"><label>Nom Directeur</label><input type="text" id="cfg-dir-nom" value="${db.directeur.nom}"></div>
-      <div class="btn-row"><button class="btn btn-green" onclick="techSaveConfig()">💾 Enregistrer</button></div>
+      <div class="btn-row"><button class="btn btn-green" onclick="techSaveConfig()">Enregistrer</button></div>
     </div>
-    <div class="tab-pane" id="tab-maintenance">
+    <div class="tab-pane${act('tab-access')}" id="tab-access">${techRenderAccess(db)}</div>
+    <div class="tab-pane${act('tab-maintenance')}" id="tab-maintenance">
       <p style="font-size:13.5px;color:#4a5568;margin-bottom:6px;">Outils de maintenance.</p>
-      <p style="font-size:12.5px;color:var(--gray-mid);margin-bottom:14px;">💾 Les données sont enregistrées sur le serveur et partagées entre tous les appareils. Sauvegardes automatiques chaque jour (dossier <code>data/backups</code> du serveur). Téléchargez aussi une sauvegarde complète régulièrement.</p>
+      <p style="font-size:12.5px;color:var(--gray-mid);margin-bottom:14px;">Les données sont enregistrées sur le serveur et partagées entre tous les appareils. Sauvegardes automatiques chaque jour (dossier <code>data/backups</code> du serveur). Téléchargez aussi une sauvegarde complète régulièrement.</p>
       <div class="btn-row">
-        <button class="btn btn-outline" onclick="techExportData()">📥 Exporter (JSON)</button>
-        <button class="btn btn-outline" onclick="techImportData()">📤 Importer (JSON)</button>
-        <button class="btn btn-outline" onclick="showNotif('Rapport généré !')">📊 Générer rapport</button>
+        <button class="btn btn-outline" onclick="techExportData()">Exporter (JSON)</button>
+        <button class="btn btn-outline" onclick="techImportData()">Importer (JSON)</button>
+        <button class="btn btn-outline" onclick="showNotif('Rapport généré !')">Générer rapport</button>
+      </div>
+      <div style="border-top:1px solid var(--gray-light);margin-top:26px;padding-top:20px;">
+        <div class="card-title" style="font-size:15px;">Prompt système</div>
+        <p style="font-size:12.5px;color:var(--gray-mid);margin:4px 0 16px;">Le cerveau de l'application : ces instructions décrivent en permanence comment le système doit se comporter. Elles sont enregistrées sur le serveur et réservées au technicien et au directeur.</p>
+        ${ta('sp-permis', 'Ce que le système a le droit de faire', "Ex. : expliquer les étapes d'orientation, rappeler les dates limites, aider à remplir les vœux…")}
+        ${ta('sp-interdit', 'Ce que le système ne doit JAMAIS faire', "Ex. : ne jamais donner le code d'un autre utilisateur, ne jamais promettre une orientation, ne jamais modifier un dossier…")}
+        ${ta('sp-reponse', 'Comment le système doit répondre', "Ex. : en français, ton courtois et professionnel, réponses courtes et claires…")}
+        ${ta('sp-regles', "Règles de l'administration", "Ex. : un seul recours par élève, délais fixés par le directeur, seuls le technicien et le directeur peuvent débloquer un compte…")}
+        <div class="btn-row">
+          <button class="btn btn-green" onclick="techSavePrompt()">Enregistrer le prompt</button>
+          <button class="btn btn-outline" onclick="techCopyPrompt()">Copier le prompt complet</button>
+        </div>
+        <p style="font-size:12px;color:var(--gray-mid);margin-top:10px;">${sp.updatedAt ? 'Dernière modification : ' + sp.updatedAt + (sp.updatedBy ? ' par ' + sp.updatedBy : '') : 'Aucun prompt enregistré pour le moment.'}</p>
       </div>
     </div>
   </div>`;
 }
+function techSavePrompt() {
+  const g = id => $v(id).trim();
+  const db = getDB();
+  db.systemPrompt = Object.assign({}, db.systemPrompt || {}, {permis:g('sp-permis'), interdit:g('sp-interdit'), reponse:g('sp-reponse'), regles:g('sp-regles')});
+  saveDB(db); showNotif('Prompt système enregistré.');
+}
+function techCopyPrompt() {
+  const t = composePrompt(getDB().systemPrompt);
+  if (!t) { showNotif("Le prompt est vide.", true); return; }
+  try { navigator.clipboard.writeText(t).then(() => showNotif('Prompt copié.'), () => showNotif('Copie impossible.', true)); }
+  catch(e) { showNotif('Copie impossible.', true); }
+}
+function techRenderAccess(db) {
+  const rows = [{who:'tech', ref:'', nom:db.tech.nom, role:'Technicien', login:db.tech.login, hasPwd:db.tech.hasPwd},
+                {who:'directeur', ref:'', nom:db.directeur.nom, role:'Directeur Général', login:db.directeur.login, hasPwd:db.directeur.hasPwd}]
+    .concat(Object.values(db.agents).map(a => ({who:'agent', ref:a.code, nom:a.nom, role:a.role || 'Agent SOSUP', login:a.login, hasPwd:a.hasPwd})));
+  let html = `<p style="font-size:13.5px;color:#4a5568;margin-bottom:6px;">Attribuez à chaque membre de l'administration, vous compris, un identifiant et un mot de passe personnels pour une connexion plus sûre.</p>
+    <p style="font-size:12.5px;color:var(--gray-mid);margin-bottom:16px;">Dès qu'un mot de passe est défini, le code d'accès de ce compte ne permet plus de se connecter. Le mot de passe est stocké chiffré sur le serveur et n'est jamais affiché.</p>`;
+  rows.forEach(r => {
+    const self = r.who === currentRole;
+    const ini = (r.nom || '?').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    html += `<div class="agent-row">
+      <div class="agent-avatar-sm">${ini}</div>
+      <div class="agent-info"><div class="aname">${r.nom}${self ? ' (vous)' : ''}</div>
+        <div class="arole">${r.role} | Identifiant : ${r.login ? '<strong>' + r.login + '</strong>' : 'non défini'} | ${r.hasPwd ? 'Mot de passe défini' : 'Connexion par code seulement'}</div></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm btn-green" onclick="techEditCred('${r.who}','${r.ref}')">${r.hasPwd ? 'Modifier' : 'Définir'}</button>
+        ${r.hasPwd ? `<button class="btn btn-sm btn-outline" onclick="techClearCred('${r.who}','${r.ref}')">Retirer</button>` : ''}
+      </div></div>`;
+  });
+  return html;
+}
+function credTarget(who, ref) { const db = getDB(); return who === 'agent' ? db.agents[ref] : db[who]; }
+function techEditCred(who, ref) {
+  const t = credTarget(who, ref); if (!t) return;
+  openModal(`<h3>Identifiants – ${t.nom}</h3>
+    <div class="form-group" style="margin-top:14px;"><label>Identifiant (nom d'utilisateur)</label><input type="text" id="ec-login" value="${t.login || ''}" placeholder="Ex. prenom.nom" autocomplete="off" autocapitalize="off"></div>
+    <div class="form-group"><label>Mot de passe (8 caractères minimum)</label><input type="password" id="ec-pwd" autocomplete="new-password"></div>
+    <div class="form-group"><label>Confirmer le mot de passe</label><input type="password" id="ec-pwd2" autocomplete="new-password"></div>
+    <p style="font-size:12px;color:var(--gray-mid);">Lettres, chiffres et . _ - @ pour l'identifiant. La personne devra se reconnecter avec ces identifiants.</p>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="techSaveCred('${who}','${ref}')">Enregistrer</button>
+      <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
+    </div>`);
+}
+async function techSaveCred(who, ref) {
+  const login = $v('ec-login').trim().toLowerCase(), pwd = $v('ec-pwd'), pwd2 = $v('ec-pwd2');
+  if (!/^[a-z0-9._@-]{3,60}$/.test(login)) { showNotif('Identifiant invalide : 3 à 60 caractères (lettres, chiffres, . _ - @).', true); return; }
+  if (pwd.length < 8) { showNotif('Le mot de passe doit contenir au moins 8 caractères.', true); return; }
+  if (pwd !== pwd2) { showNotif('Les deux mots de passe ne correspondent pas.', true); return; }
+  try {
+    const r = await api('/api/credentials', {who, ref, login, password:pwd});
+    if (!r.ok) { showNotif(r.data.error || 'Enregistrement refusé.', true); return; }
+    closeModal(); await pull(true); cfgTab = 'tab-access'; showNotif('Identifiants enregistrés.'); techShowPanel('config');
+  } catch(e) { showNotif('Serveur injoignable.', true); }
+}
+async function techClearCred(who, ref) {
+  const t = credTarget(who, ref); if (!t) return;
+  if (!confirm('Retirer l\'identifiant et le mot de passe de ' + t.nom + ' ? Cette personne se connectera de nouveau avec son code d\'accès.')) return;
+  try {
+    const r = await api('/api/credentials', {who, ref, clear:true});
+    if (!r.ok) { showNotif(r.data.error || 'Action refusée.', true); return; }
+    await pull(true); cfgTab = 'tab-access'; showNotif('Identifiants retirés.'); techShowPanel('config');
+  } catch(e) { showNotif('Serveur injoignable.', true); }
+}
 function techSaveConfig() {
-  const techCode=document.getElementById('cfg-tech-code')?.value.trim();
+  const techCode=document.getElementById('cfg-tech-code')?.value.trim().toUpperCase();
   const techNom=clean(document.getElementById('cfg-tech-nom')?.value.trim());
-  const dirCode=document.getElementById('cfg-dir-code')?.value.trim();
+  const dirCode=document.getElementById('cfg-dir-code')?.value.trim().toUpperCase();
   const dirNom=clean(document.getElementById('cfg-dir-nom')?.value.trim());
   if(!techCode||!dirCode){showNotif('Remplissez tous les champs.',true);return;}
   if(!isSafeId(techCode)||!isSafeId(dirCode)){showNotif(ID_ERR,true);return;}
@@ -2200,7 +2487,7 @@ async function techExportData() {
     const d=new Date(), p=n=>String(n).padStart(2,'0');
     triggerDownload(url,'SOSUP_sauvegarde_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.json');
     setTimeout(()=>URL.revokeObjectURL(url),1500);
-    showNotif('✅ Sauvegarde complète téléchargée !');
+    showNotif('Sauvegarde complète téléchargée !');
   } catch(e) { showNotif('Serveur injoignable.',true); }
 }
 function techImportData() {
@@ -2228,6 +2515,7 @@ function switchTab(event,tabId) {
   parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   parent.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
   event.target.classList.add('active');
+  if (/^tab-/.test(tabId)) cfgTab = tabId;
   document.getElementById(tabId)?.classList.add('active');
 }
 
